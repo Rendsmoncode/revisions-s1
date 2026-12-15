@@ -1,6 +1,6 @@
 /* Révisions S1 – appli de révision hors ligne (sans framework) */
 "use strict";
-const APP_VERSION = "1.1.0";
+const APP_VERSION = "1.2.0";
 const MATS = {FIN:"Finance", CDG:"Contrôle de gestion", MSI:"Management des SI"};
 const FILE_OF = {fin:"FIN", cdg:"CDG", msi:"MSI"};
 const $ = (s, el = document) => el.querySelector(s);

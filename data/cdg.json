@@ -22,6 +22,10 @@
 {
 "id": "calc",
 "t": "Calculs"
+},
+{
+"id": "perf",
+"t": "Performance et modes de contrôle"
 }
 ],
 "cartes": [
@@ -376,6 +380,150 @@
 "v": "Global = coût réel − coût préétabli de la production réelle (= prix + quantité). Total = coût réel − coût prévu au budget (= global + volume).",
 "p": "Corrigé 2025",
 "prio": 1
+},
+{
+"id": "cdg-c45",
+"ch": "calc",
+"r": "Point mort (date) ?",
+"v": "360 × SR / CA jours (activité régulière). Plus il est tardif, plus le risque est grand.",
+"p": "C1 p90",
+"prio": 1
+},
+{
+"id": "cdg-c46",
+"ch": "calc",
+"r": "Levier opérationnel ?",
+"v": "LO = MCV / résultat = 1 / TxMS = élasticité du résultat au CA. Élevé si charges fixes lourdes.",
+"p": "C1 p91",
+"prio": 1
+},
+{
+"id": "cdg-c47",
+"ch": "calc",
+"r": "Règle de valorisation des écarts ?",
+"v": "Écart sur grandeur physique × prix prévu ; écart sur prix × quantité réelle.",
+"p": "C2 p93",
+"prio": 1
+},
+{
+"id": "cdg-c48",
+"ch": "calc",
+"r": "Écarts sur charges indirectes ?",
+"v": "Budget, activité (les deux forment l'écart sur coût d'UO), rendement, volume.",
+"p": "C2 p99-100",
+"prio": 2
+},
+{
+"id": "cdg-c49",
+"ch": "calc",
+"r": "Écart sur CA ?",
+"v": "Prix = (Pr − Pp) × Vr ; volume = (Vr − Vp) × Pp. Positif = favorable.",
+"p": "C2 p102",
+"prio": 2
+},
+{
+"id": "cdg-c50",
+"ch": "calc",
+"r": "Qui est responsable de quel écart ?",
+"v": "Prix : acheteurs. Quantité / temps : exécutants. Budget : ceux qui ont fait les prévisions. Volume : niveau de production.",
+"p": "C2 p95, p98-99",
+"prio": 2
+},
+{
+"id": "cdg-c51",
+"ch": "perf",
+"r": "ROI ?",
+"v": "REX après IS / actifs investis = taux de marge × rotation des actifs.",
+"p": "C1 p49-51",
+"prio": 1
+},
+{
+"id": "cdg-c52",
+"ch": "perf",
+"r": "ROE et effet de levier ?",
+"v": "ROE = résultat net / capitaux propres. Levier positif si ROI > taux de la dette.",
+"p": "C1 p52-53",
+"prio": 1
+},
+{
+"id": "cdg-c53",
+"ch": "perf",
+"r": "Bénéfice résiduel ?",
+"v": "REX après IS − actifs investis × CMPC. Création de valeur si ROI > CMPC.",
+"p": "C1 p54-55",
+"prio": 1
+},
+{
+"id": "cdg-c54",
+"ch": "perf",
+"r": "Défaut du ROI pour piloter un manager ?",
+"v": "Il refuse un projet rentable (ROI > CMPC) qui ferait baisser son ROI moyen. Le BR corrige ce biais.",
+"p": "C1 p56",
+"prio": 1
+},
+{
+"id": "cdg-c55",
+"ch": "perf",
+"r": "Limites du bénéfice résiduel ?",
+"v": "Dépend du Medaf et du β ; ne compare pas des entités de tailles différentes.",
+"p": "C1 p57",
+"prio": 2
+},
+{
+"id": "cdg-c56",
+"ch": "perf",
+"r": "Etzioni ?",
+"v": "Contrôle coercitif, rémunérateur, normatif. Le normatif (valeurs) est le plus efficace car non ressenti.",
+"p": "C1 p40-41",
+"prio": 2
+},
+{
+"id": "cdg-c57",
+"ch": "perf",
+"r": "Ouchi et Merchant : 3 modes de contrôle ?",
+"v": "Par la bureaucratie, par les résultats, par les normes.",
+"p": "C1 p41-42",
+"prio": 2
+},
+{
+"id": "cdg-c58",
+"ch": "perf",
+"r": "Les 5 composantes de Mintzberg ?",
+"v": "Sommet stratégique, ligne hiérarchique, centre opérationnel, technostructure, support logistique.",
+"p": "C1 p105-106",
+"prio": 2
+},
+{
+"id": "cdg-c59",
+"ch": "perf",
+"r": "Le contrôleur de gestion appartient à…",
+"v": "La technostructure.",
+"p": "C1 p105-106",
+"prio": 2
+},
+{
+"id": "cdg-c60",
+"ch": "perf",
+"r": "Goold et Campbell : 3 styles ?",
+"v": "Planification stratégique, contrôle stratégique, contrôle financier.",
+"p": "C2 p36-38",
+"prio": 1
+},
+{
+"id": "cdg-c61",
+"ch": "perf",
+"r": "Contrôle financier (Goold et Campbell) ?",
+"v": "Siège réduit : approuve budgets et investissements, objectifs de résultat exigeants ; pas de recherche de synergie (ex. Valeo).",
+"p": "C2 p37",
+"prio": 2
+},
+{
+"id": "cdg-c62",
+"ch": "perf",
+"r": "Contrôle stratégique ?",
+"v": "Les divisions proposent, le siège cadre et approuve ; équilibre indicateurs stratégiques / financiers ; métiers aux FCS proches.",
+"p": "C2 p37-38",
+"prio": 2
 }
 ],
 "qcm": [
@@ -801,6 +949,136 @@
 "e": "6 000 000 / 1 510 000 ≈ 3,9735.",
 "p": "Corrigé 2026",
 "src": "Corrigé 2026"
+},
+{
+"id": "cdg-q30",
+"ch": "calc",
+"q": "CA 800 000, MCV 320 000, CF 240 000. Levier opérationnel ?",
+"o": [
+"2",
+"3",
+"4",
+"0,25"
+],
+"a": 2,
+"e": "R = 80 000 ; LO = 320 000 / 80 000 = 4.",
+"p": "C1 p91",
+"src": "[proposition personnelle]"
+},
+{
+"id": "cdg-q31",
+"ch": "calc",
+"q": "SR 600 000, CA 800 000. Point mort ?",
+"o": [
+"Fin juin",
+"Fin septembre",
+"Fin octobre",
+"Fin août"
+],
+"a": 1,
+"e": "360 × 600/800 = 270 jours.",
+"p": "C1 p90",
+"src": "[proposition personnelle]"
+},
+{
+"id": "cdg-q32",
+"ch": "calc",
+"q": "L'écart sur quantité de matières se valorise…",
+"o": [
+"Au prix réel",
+"Au prix prévu",
+"Au prix moyen",
+"À la quantité prévue"
+],
+"a": 1,
+"e": "Grandeur physique → prix prévu.",
+"p": "C2 p93"
+},
+{
+"id": "cdg-q33",
+"ch": "calc",
+"q": "Prévu 1 000 × 2 kg × 10 € ; réel 1 100 produits. Coût prévu de la production réelle ?",
+"o": [
+"20 000",
+"22 000",
+"21 850",
+"23 000"
+],
+"a": 1,
+"e": "1 100 × 2 × 10.",
+"p": "C2 p94",
+"src": "[proposition personnelle]"
+},
+{
+"id": "cdg-q34",
+"ch": "perf",
+"q": "REX après IS 30, actifs 300, CMPC 8 %. Bénéfice résiduel ?",
+"o": [
+"6",
+"24",
+"−6",
+"2,4"
+],
+"a": 0,
+"e": "30 − 300 × 0,08 = 6.",
+"p": "C1 p54",
+"src": "[proposition personnelle]"
+},
+{
+"id": "cdg-q35",
+"ch": "perf",
+"q": "ROI de la division 10 %, CMPC 8 %, projet à 9 %. Jugé sur le ROI, le manager…",
+"o": [
+"Accepte",
+"Refuse",
+"Est indifférent",
+"Demande un BR"
+],
+"a": 1,
+"e": "9 % < 10 % : son ROI baisserait.",
+"p": "C1 p56"
+},
+{
+"id": "cdg-q36",
+"ch": "perf",
+"q": "Le contrôle le plus efficace selon Etzioni est…",
+"o": [
+"Coercitif",
+"Rémunérateur",
+"Normatif",
+"Financier"
+],
+"a": 2,
+"e": "Celui qui n'est pas ressenti.",
+"p": "C1 p40-41"
+},
+{
+"id": "cdg-q37",
+"ch": "perf",
+"q": "Un siège réduit qui fixe des objectifs de résultat et revend les divisions non rentables : style…",
+"o": [
+"Planification stratégique",
+"Contrôle stratégique",
+"Contrôle financier",
+"Holding passive"
+],
+"a": 2,
+"e": "Exemple Valeo p37.",
+"p": "C2 p37"
+},
+{
+"id": "cdg-q38",
+"ch": "perf",
+"q": "Les contrôleurs de gestion font partie…",
+"o": [
+"Du sommet stratégique",
+"De la ligne hiérarchique",
+"De la technostructure",
+"Du support logistique"
+],
+"a": 2,
+"e": "Analystes qui normalisent et contrôlent.",
+"p": "C1 p105"
 }
 ]
 }

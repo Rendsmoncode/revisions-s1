@@ -269,16 +269,16 @@
 "id": "msi-c31",
 "ch": "proj",
 "r": "Écart de coût d'un projet ?",
-"v": "CRTE − CPTE (coût réel − coût prévu du travail effectué). Positif = surcoût.",
-"p": "Corrigé 2025",
+"v": "CRTE − CBTE (le cours dit CBTE, les corrigés CPTE). Positif = surcoût. Indice = CBTE / CRTE.",
+"p": "C2 p49-51 ; corrigé 2025",
 "prio": 1
 },
 {
 "id": "msi-c32",
 "ch": "proj",
 "r": "Écart de délai d'un projet ?",
-"v": "CPTE − CPTP (travail effectué − travail prévu, en valeur). Négatif = retard.",
-"p": "Corrigé 2025",
+"v": "CBTE − CBTP (corrigés : CPTE − CPTP). Négatif = retard. Indice = CBTE / CBTP.",
+"p": "C2 p49-51 ; corrigé 2025",
 "prio": 1
 },
 {
@@ -311,6 +311,94 @@
 "r": "Comité de pilotage ?",
 "v": "Instance qui décide (budget, priorités, arbitrages) et valide les étapes du projet.",
 "p": "C2 p82-83 ; corrigé 2025",
+"prio": 1
+},
+{
+"id": "msi-c37",
+"ch": "proj",
+"r": "Triangle du projet ?",
+"v": "Qualité, coûts, délais.",
+"p": "C2 p13",
+"prio": 2
+},
+{
+"id": "msi-c38",
+"ch": "proj",
+"r": "Comité directeur ?",
+"v": "Permanent : lance le projet, fixe le périmètre, valide le budget ; laisse la main au comité de pilotage après l'étude préalable.",
+"p": "C2 p16",
+"prio": 2
+},
+{
+"id": "msi-c39",
+"ch": "proj",
+"r": "Comité des utilisateurs ?",
+"v": "Exprime les besoins détaillés, valide les maquettes, teste, se forme, réceptionne.",
+"p": "C2 p17",
+"prio": 2
+},
+{
+"id": "msi-c40",
+"ch": "proj",
+"r": "Product Owner ?",
+"v": "En agile (Scrum) : interface entre les besoins des utilisateurs et les développements.",
+"p": "C2 p18",
+"prio": 2
+},
+{
+"id": "msi-c41",
+"ch": "proj",
+"r": "Cycle en V ?",
+"v": "Chaque étape de conception a son test en miroir ; approche prédictive ; risque d'effet tunnel.",
+"p": "C2 p37-38",
+"prio": 1
+},
+{
+"id": "msi-c42",
+"ch": "proj",
+"r": "Méthode agile ?",
+"v": "Itérative et incrémentale : itérations de quelques semaines, version minimale validée à chaque fois.",
+"p": "C2 p38-39",
+"prio": 1
+},
+{
+"id": "msi-c43",
+"ch": "proj",
+"r": "Recette ?",
+"v": "Vérification par la MOA que la solution est conforme au cahier des charges avant la mise en service.",
+"p": "C2 p37-38",
+"prio": 1
+},
+{
+"id": "msi-c44",
+"ch": "proj",
+"r": "Les 3 composantes d'un risque ?",
+"v": "Une menace, une probabilité, une conséquence chiffrée.",
+"p": "C2 p40",
+"prio": 2
+},
+{
+"id": "msi-c45",
+"ch": "proj",
+"r": "Facteur n° 1 de réussite d'un projet ?",
+"v": "L'implication des utilisateurs (puis soutien de la hiérarchie, besoins clairs).",
+"p": "C2 p44",
+"prio": 1
+},
+{
+"id": "msi-c46",
+"ch": "proj",
+"r": "Profil de risque : 6 critères ?",
+"v": "Taille, difficulté technique, degré d'intégration, configuration organisationnelle, changement, instabilité de l'équipe (notés 0 à 4).",
+"p": "C2 p44-45",
+"prio": 1
+},
+{
+"id": "msi-c47",
+"ch": "proj",
+"r": "CBTP, CBTE, CRTE ?",
+"v": "Coût budgété du travail prévu ; coût budgété du travail effectué (valeur acquise) ; coût réel du travail effectué.",
+"p": "C2 p49-50",
 "prio": 1
 }
 ],
@@ -663,6 +751,92 @@
 "e": "Comité de pilotage.",
 "p": "C2 p82-83",
 "src": "Corrigé 2025"
+},
+{
+"id": "msi-q25",
+"ch": "proj",
+"q": "CBTE 40, CRTE 46. Indice de performance coût ?",
+"o": [
+"0,87",
+"1,15",
+"0,8",
+"6"
+],
+"a": 0,
+"e": "40 / 46 ≈ 0,87.",
+"p": "C2 p51",
+"src": "[proposition personnelle]"
+},
+{
+"id": "msi-q26",
+"ch": "proj",
+"q": "CBTE 30, CBTP 32. Écart sur délai ?",
+"o": [
+"+2 avance",
+"−2 retard",
+"+5",
+"−5"
+],
+"a": 1,
+"e": "30 − 32 = −2 : retard (exemple du cours).",
+"p": "C2 p51"
+},
+{
+"id": "msi-q27",
+"ch": "proj",
+"q": "Méthode où chaque conception a son test en miroir ?",
+"o": [
+"Agile",
+"Cascade",
+"Cycle en V",
+"Scrum"
+],
+"a": 2,
+"e": "Cycle en V.",
+"p": "C2 p37"
+},
+{
+"id": "msi-q28",
+"ch": "proj",
+"q": "Qui préside le comité de pilotage ?",
+"o": [
+"Le chef de projet MOE",
+"Le directeur de projet",
+"Le DSI",
+"L'éditeur"
+],
+"a": 1,
+"e": "Directeur de projet (côté MOA).",
+"p": "C2 p15"
+},
+{
+"id": "msi-q29",
+"ch": "proj",
+"q": "Facteur de réussite au poids le plus fort ?",
+"o": [
+"Compétences de l'équipe",
+"Implication des utilisateurs",
+"Budget",
+"Outils"
+],
+"a": 1,
+"e": "19 sur 100.",
+"p": "C2 p44"
+},
+{
+"id": "msi-q30",
+"ch": "proj",
+"q": "A 3 j ; B 2 j ; C 4 j après A ; D 3 j après A et B ; E 2 j après C et D. Durée ?",
+"o": [
+"8 j",
+"9 j",
+"10 j",
+"14 j"
+],
+"a": 1,
+"e": "Chemin A-C-E : 3 + 4 + 2.",
+"p": "C2 p22-26",
+"src": "[proposition personnelle]"
 }
 ]
 }
