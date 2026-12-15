@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fiches de révision – semaine du 15 au 20 décembre</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#111111">
+<meta name="theme-color" content="#4fb3e8">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -13,50 +13,79 @@
 <meta name="apple-mobile-web-app-title" content="Révisions S1">
 
 <meta name="claude:search" content="Fiches de révision pour les partiels de Master CCA, une par séance : obligations, gouvernance, alignement du SI et DSI, Medaf et coût du capital, segmentation stratégique, choix d'investissement, MPM, coûts complets, plus une fiche générale des formules et définitions de finance. Chaque fiche a des encadrés idée, pièges, examen et un mini-exercice corrigé.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Outfit:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{--fin:#1f6feb;--cdg:#c2410c;--msi:#15803d;--ink:#1f2328;--mute:#57606a;--line:#d0d7de;--bg:#f6f8fa}
-*{box-sizing:border-box}
-body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff}
-header{padding:18px 22px 8px;border-bottom:1px solid var(--line)}
-header h1{margin:0;font-size:1.35em}
-header p{margin:4px 0 0;color:var(--mute);font-size:.92em}
-nav{display:flex;flex-wrap:wrap;gap:6px;padding:10px 22px;border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
-nav button{border:1px solid var(--line);background:#fff;border-radius:6px;padding:6px 10px;font:inherit;font-size:.88em;cursor:pointer}
-nav button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-nav button .d{font-weight:700;margin-right:4px}
-main{max-width:920px;margin:0 auto;padding:18px 22px 60px}
-section{display:none}
-section.on{display:block}
-h2{font-size:1.3em;margin:6px 0 4px;padding-left:10px;border-left:5px solid var(--ink)}
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f7fb,#0b1726);--card:light-dark(#ffffff,#122238);--soft:light-dark(#eaf1f8,#182c46);
+--ink:light-dark(#10223a,#e8eef6);--mut:light-dark(#5b6b80,#9fb0c6);--mute:var(--mut);--line:light-dark(#dbe4ee,#25395a);
+--sky:#4fb3e8;--acc:#ff7a1a;--fin:#2563eb;--cdg:#e0561b;--msi:#119a5a;--off:#8a97a8;--ex:#ff7a1a;
+--r:14px;--sh:0 1px 2px rgba(16,34,58,.06),0 4px 14px rgba(16,34,58,.06)}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3,.month,.num,.hero b{font-family:Outfit,Inter,system-ui,sans-serif}
+a{color:inherit}
+.hero{background:var(--sky);color:#10223a;padding:22px 18px 26px}
+.hero .wrap{max-width:1000px;margin:0 auto}
+.hero .kick{margin:0;font-weight:600;opacity:.8;font-size:.92rem}
+.hero h1{margin:2px 0 14px;font-size:clamp(32px,8vw,48px);line-height:1.05;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:#fff;border-radius:999px;padding:7px 14px;font-size:.92rem;box-shadow:var(--sh);color:#10223a}
+.chip b{font-size:1.15rem;margin-right:4px;color:var(--acc)}
+.cta{display:inline-flex;align-items:center;gap:6px;margin-top:14px;background:#10223a;color:#fff;border:0;border-radius:999px;padding:11px 18px;font:600 1rem Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer;min-height:44px}
+nav{position:sticky;top:0;z-index:20;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px 14px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav::-webkit-scrollbar{display:none}
+nav button,nav a{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:600 .9rem Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap;text-decoration:none;min-height:40px;display:inline-flex;align-items:center;gap:6px}
+nav button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+nav .tablink{background:var(--acc)!important;color:#fff!important;border-color:var(--acc)!important}
+main{max-width:1000px;margin:0 auto;padding:18px 14px 80px}
+section{display:none}section.on{display:block}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.tag{display:inline-block;font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:999px;color:#fff;margin:1px 3px 1px 0;letter-spacing:.02em}
+.FIN{background:var(--fin)}.CDG{background:var(--cdg)}.MSI{background:var(--msi)}.OFF{background:var(--off)}.EX{background:var(--ex)}
+table{width:100%;border-collapse:collapse;font-size:.93rem;background:var(--card);border-radius:10px;overflow:hidden}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-size:.8rem;font-weight:700}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+.hero{padding-bottom:20px}
+.hero h1{font-size:clamp(28px,7vw,42px)}
+.hero p{margin:0;max-width:62ch;opacity:.85}
+.back{display:inline-flex;align-items:center;min-height:40px;margin-bottom:8px;background:#fff;color:#10223a;border-radius:999px;padding:6px 14px;text-decoration:none;font-weight:600;font-size:.9rem;box-shadow:var(--sh)}
+nav button .d{font-family:Outfit,sans-serif;margin-right:2px;opacity:.75}
+main{max-width:860px}
+section.on{animation:none}
+h2{font-size:clamp(1.4rem,4.5vw,1.8rem);line-height:1.15;margin:6px 0 10px;padding-left:12px;border-left:6px solid var(--ink)}
 h2.FIN{border-color:var(--fin)}h2.CDG{border-color:var(--cdg)}h2.MSI{border-color:var(--msi)}
-h3{font-size:1.08em;margin:22px 0 6px}
-.pages{background:#fff8e1;border-left:3px solid #f59e0b;padding:7px 10px;border-radius:4px;font-size:.93em;margin:8px 0 12px}
-.idee{background:#eef6ff;border-left:3px solid var(--fin);padding:9px 12px;border-radius:4px;margin:10px 0}
-.idee.CDG{background:#fff3ec;border-color:var(--cdg)}.idee.MSI{background:#edf8f0;border-color:var(--msi)}
-.f{font-family:"Cambria Math",Cambria,Georgia,serif;font-size:1.04em;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 12px;margin:6px 0;overflow-x:auto}
-.f b{font-family:system-ui,sans-serif;font-size:.85em;color:var(--mute);font-weight:600;display:block;margin-bottom:2px}
-.piege{background:#fdecec;border-left:3px solid #cf222e;padding:8px 12px;border-radius:4px;margin:10px 0}
-.exam{background:#f3f0ff;border-left:3px solid #8250df;padding:8px 12px;border-radius:4px;margin:10px 0}
-table{border-collapse:collapse;width:100%;font-size:.93em;margin:8px 0}
-th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
-th{background:var(--bg)}
-details{border:1px solid var(--line);border-radius:6px;padding:8px 12px;margin:10px 0;background:#fff}
-summary{cursor:pointer;font-weight:600}
-ul{padding-left:22px;margin:6px 0}li{margin:2px 0}
-dl{margin:6px 0}dt{font-weight:700;margin-top:8px}dd{margin:2px 0 0 16px}
-.tag{display:inline-block;font-size:.75em;font-weight:700;color:#fff;border-radius:4px;padding:1px 6px;margin-right:6px;vertical-align:middle}
-.tag.FIN{background:var(--fin)}.tag.CDG{background:var(--cdg)}.tag.MSI{background:var(--msi)}
-.small{font-size:.88em;color:var(--mute)}
-.btnprint{float:right;color:inherit;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:6px;padding:5px 10px;cursor:pointer;font:inherit;font-size:.85em}
-@media print{nav,.btnprint{display:none}section{display:block!important;page-break-after:always}details{border:none;padding:0}details>*{display:block}body{font-size:12.5px}}
+h3{font-size:1.15rem;margin:26px 0 8px}
+p,li,dd{max-width:70ch}
+.pages,.idee,.f,.piege,.exam,details{border-radius:12px}
+.pages{background:color-mix(in srgb,#f5b301 16%,var(--card));padding:10px 14px;font-size:.93rem;margin:8px 0 14px}
+.idee{background:color-mix(in srgb,var(--fin) 12%,var(--card));border-left:5px solid var(--fin);padding:12px 14px;margin:12px 0}
+.idee.CDG{background:color-mix(in srgb,var(--cdg) 12%,var(--card));border-color:var(--cdg)}
+.idee.MSI{background:color-mix(in srgb,var(--msi) 12%,var(--card));border-color:var(--msi)}
+.f{font-family:"Cambria Math",Cambria,Georgia,serif;font-size:1.06rem;background:var(--card);border:1px solid var(--line);padding:10px 14px;margin:8px 0;overflow-x:auto;box-shadow:var(--sh)}
+.f b{font-family:Inter,system-ui,sans-serif;font-size:.8rem;color:var(--mut);font-weight:600;display:block;margin-bottom:3px}
+.piege{background:color-mix(in srgb,#e5484d 12%,var(--card));border-left:5px solid #e5484d;padding:10px 14px;margin:12px 0}
+.exam{background:color-mix(in srgb,#8250df 12%,var(--card));border-left:5px solid #8250df;padding:10px 14px;margin:12px 0}
+table{font-size:.92rem;margin:8px 0;box-shadow:var(--sh)}
+details{background:var(--card);border:1px solid var(--line);padding:12px 14px;margin:14px 0;box-shadow:var(--sh)}
+details details{box-shadow:none;background:var(--bg)}
+summary{cursor:pointer;font-weight:700;min-height:28px}
+ul{padding-left:22px;margin:6px 0}li{margin:4px 0}
+dl{margin:6px 0}dt{font-weight:700;margin-top:10px}dd{margin:2px 0 0 16px}
+.small{font-size:.88rem;color:var(--mut)}
+.btnprint{display:none}
+@media(max-width:600px){table{font-size:13px}th,td{padding:7px}}
 </style>
 </head>
 <body>
-<header>
-<a class="btnprint" href="index.html">← Agenda</a>
-<h1>Fiches de révision : semaine du 15 au 20 décembre</h1>
-<p>Une fiche par séance du planning, plus la fiche générale de Finance. Les pages renvoient à tes PDF de cours (n° de page du PDF = n° imprimé en bas de page).</p>
-</header>
+<header class="hero"><div class="wrap" style="max-width:860px">
+<a class="back" href="index.html">← Agenda</a>
+<p class="kick">Semaine du 15 au 20 décembre</p>
+<h1>Fiches de révision</h1>
+<p>Une fiche par séance, plus la fiche générale de Finance. Les pages renvoient à tes PDF (n° de page du PDF = n° imprimé).</p>
+</div></header>
 <nav id="nav"></nav>
 <main>
 
