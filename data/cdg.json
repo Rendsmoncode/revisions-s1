@@ -1,0 +1,806 @@
+{
+"m": "CDG",
+"nom": "Contrôle de gestion",
+"legende": "C1 = CDG Cours 1, C2 = CDG Cours 2 (n° de page du PDF = n° imprimé).",
+"chapitres": [
+{
+"id": "pouv",
+"t": "Pouvoir et configurations"
+},
+{
+"id": "gouv",
+"t": "Gouvernance et RSE"
+},
+{
+"id": "segm",
+"t": "Segmentation et développement"
+},
+{
+"id": "diag",
+"t": "Diagnostic stratégique"
+},
+{
+"id": "calc",
+"t": "Calculs"
+}
+],
+"cartes": [
+{
+"id": "cdg-c01",
+"ch": "pouv",
+"r": "Les 4 coalitions internes (Mintzberg) ?",
+"v": "Personnalisée, bureaucratique, idéologique, professionnelle (+ politisée = conflits entre clans).",
+"p": "C1 p108-109",
+"prio": 1
+},
+{
+"id": "cdg-c02",
+"ch": "pouv",
+"r": "Les 3 coalitions externes ?",
+"v": "Dominée (un acteur impose), divisée (luttes), passive (capital éparpillé : le pouvoir passe à l'interne).",
+"p": "C1 p108-109",
+"prio": 1
+},
+{
+"id": "cdg-c03",
+"ch": "pouv",
+"r": "Personnalisée + passive = ?",
+"v": "Autocratie (PME, patron fondateur). Objectif : pérennité, croissance.",
+"p": "C1 p113",
+"prio": 1
+},
+{
+"id": "cdg-c04",
+"ch": "pouv",
+"r": "Professionnelle + passive = ?",
+"v": "Méritocratie (hôpital, cabinet, entreprise d'experts).",
+"p": "C1 p113",
+"prio": 1
+},
+{
+"id": "cdg-c05",
+"ch": "pouv",
+"r": "Idéologique + passive = ?",
+"v": "Missionnaire (coopérative, association : les valeurs priment).",
+"p": "C1 p113",
+"prio": 1
+},
+{
+"id": "cdg-c06",
+"ch": "pouv",
+"r": "Coalition externe dominée + interne bureaucratique = ?",
+"v": "Instrument (organisation au service d'un acteur externe dominant).",
+"p": "C1 p113",
+"prio": 1
+},
+{
+"id": "cdg-c07",
+"ch": "pouv",
+"r": "Coalition interne politisée (ou externe divisée) = ?",
+"v": "Arène politique : conflits ouverts, configuration souvent transitoire.",
+"p": "C1 p113",
+"prio": 1
+},
+{
+"id": "cdg-c08",
+"ch": "pouv",
+"r": "Méthode pour trouver la configuration dans un cas ?",
+"v": "1) Qui détient le capital et s'y intéresse ? → coalition externe. 2) Qui décide en interne ? → coalition interne. 3) Croiser avec le tableau p113. Toujours citer un fait du cas.",
+"p": "Corrigés 2025 Q1, 2026 Q1",
+"prio": 1
+},
+{
+"id": "cdg-c09",
+"ch": "gouv",
+"r": "Définition de la gouvernance d'entreprise ?",
+"v": "Ensemble des mécanismes qui encadrent le pouvoir des dirigeants et délimitent leur latitude de décision.",
+"p": "C1 p126-127",
+"prio": 1
+},
+{
+"id": "cdg-c10",
+"ch": "gouv",
+"r": "Théorie de l'agence en une phrase ?",
+"v": "Actionnaire (mandant) et dirigeant (mandataire) ont des intérêts divergents et une information asymétrique → coûts d'agence ; gouvernance actionnariale.",
+"p": "C1 p128-131",
+"prio": 1
+},
+{
+"id": "cdg-c11",
+"ch": "gouv",
+"r": "Gouvernance partenariale ?",
+"v": "La valeur est créée pour l'ensemble des parties prenantes (salariés, clients, fournisseurs, État…) ; le dirigeant doit les prendre toutes en compte.",
+"p": "C1 p132-136",
+"prio": 1
+},
+{
+"id": "cdg-c12",
+"ch": "gouv",
+"r": "Théorie cognitive de la gouvernance ?",
+"v": "Le dirigeant est vu comme créateur de compétences et de connaissances : la gouvernance doit l'aider à innover, pas seulement le contrôler.",
+"p": "C1 p137-139",
+"prio": 2
+},
+{
+"id": "cdg-c13",
+"ch": "gouv",
+"r": "Système moniste, dissocié, dual ?",
+"v": "Moniste : conseil d'administration + PDG. Dissocié : président du CA ≠ directeur général. Dual : directoire (gère) + conseil de surveillance (contrôle).",
+"p": "C1 p156-157",
+"prio": 1
+},
+{
+"id": "cdg-c14",
+"ch": "gouv",
+"r": "Avantage du système dual ?",
+"v": "Séparation nette entre direction et contrôle → meilleur contrôle des dirigeants.",
+"p": "C1 p156-157",
+"prio": 2
+},
+{
+"id": "cdg-c15",
+"ch": "gouv",
+"r": "Les comités du conseil ?",
+"v": "Comité d'audit, des rémunérations, des nominations (souvent avec administrateurs indépendants).",
+"p": "C1 p157-160",
+"prio": 2
+},
+{
+"id": "cdg-c16",
+"ch": "gouv",
+"r": "Loi Pacte (2019) : 3 apports sur l'objet social ?",
+"v": "Intérêt social + enjeux sociaux et environnementaux (art. 1833 C. civ.) ; raison d'être possible ; qualité de société à mission (art. 176 de la loi).",
+"p": "C1 p165-174",
+"prio": 1
+},
+{
+"id": "cdg-c17",
+"ch": "gouv",
+"r": "Entreprise à mission : conditions ?",
+"v": "Raison d'être dans les statuts, objectifs sociaux et environnementaux, comité de mission (ou référent), vérification par un organisme tiers indépendant.",
+"p": "C1 p165-174",
+"prio": 1
+},
+{
+"id": "cdg-c18",
+"ch": "gouv",
+"r": "RSE : définition simple ?",
+"v": "Intégration volontaire des préoccupations sociales et environnementales dans l'activité et les relations avec les parties prenantes.",
+"p": "C1 p165-174",
+"prio": 1
+},
+{
+"id": "cdg-c19",
+"ch": "gouv",
+"r": "Exemple d'indicateur extra-financier (gouvernance) ?",
+"v": "Part des femmes au conseil d'administration (corrigé Adidas) ; aussi émissions de CO₂, taux d'accidents.",
+"p": "Corrigé 2026",
+"prio": 2
+},
+{
+"id": "cdg-c20",
+"ch": "gouv",
+"r": "CSRD et matrice de matérialité ?",
+"v": "CSRD : directive européenne sur le reporting de durabilité. Double matérialité : impact de l'entreprise sur l'environnement ET impact des enjeux ESG sur l'entreprise.",
+"p": "C1 p178-181",
+"prio": 2
+},
+{
+"id": "cdg-c21",
+"ch": "segm",
+"r": "Les 3 critères de la segmentation stratégique ?",
+"v": "Technologie, clients, fonction (besoin). Deux activités sont des DAS distincts si elles ont au plus un critère en commun.",
+"p": "C2 p30-32",
+"prio": 1
+},
+{
+"id": "cdg-c22",
+"ch": "segm",
+"r": "DAS ?",
+"v": "Domaine d'activité stratégique : ensemble homogène d'activités (mêmes ressources et compétences, mêmes attentes clients, mêmes concurrents).",
+"p": "C2 p13-14",
+"prio": 1
+},
+{
+"id": "cdg-c23",
+"ch": "segm",
+"r": "Segmentation marketing vs stratégique ?",
+"v": "Marketing : un secteur, divise les consommateurs, court terme. Stratégique : toutes les activités, divise les activités, long terme.",
+"p": "C2 p32",
+"prio": 1
+},
+{
+"id": "cdg-c24",
+"ch": "segm",
+"r": "Les 4 cases du BCG ?",
+"v": "Vedette (croissance forte, PDM forte), vache à lait (faible, forte), dilemme (forte, faible), poids mort (faible, faible).",
+"p": "C2 p33-35",
+"prio": 1
+},
+{
+"id": "cdg-c25",
+"ch": "segm",
+"r": "Matrice d'Ansoff : 4 voies ?",
+"v": "Pénétration (produit actuel, marché actuel), développement de marché, développement de produit, diversification (nouveau / nouveau).",
+"p": "C2 p48-49",
+"prio": 1
+},
+{
+"id": "cdg-c26",
+"ch": "segm",
+"r": "Diversification liée vs non liée ?",
+"v": "Liée : synergies (technologie, clients, marque) avec les activités existantes. Non liée (conglomérale) : pas de lien, logique financière.",
+"p": "C2 p49-51",
+"prio": 1
+},
+{
+"id": "cdg-c27",
+"ch": "segm",
+"r": "3 niveaux de stratégie ?",
+"v": "Corporate (groupe : quels DAS ?), business (par DAS : comment concurrencer ?), fonctionnelle (marketing, RH…).",
+"p": "C2 p13",
+"prio": 1
+},
+{
+"id": "cdg-c28",
+"ch": "diag",
+"r": "PESTEL : 6 lettres ?",
+"v": "Politique, Économique, Socioculturel, Technologique, Écologique, Légal → conclure en menaces et opportunités.",
+"p": "C2 p21",
+"prio": 1
+},
+{
+"id": "cdg-c29",
+"ch": "diag",
+"r": "Les 5 + 1 forces de Porter ?",
+"v": "Concurrence intra-sectorielle, clients, fournisseurs, nouveaux entrants, substituts, + l'État.",
+"p": "C2 p22-23",
+"prio": 1
+},
+{
+"id": "cdg-c30",
+"ch": "diag",
+"r": "FCS ?",
+"v": "Facteurs clés de succès : ce qu'il faut maîtriser pour réussir dans le secteur. On les déduit des 5+1 forces ; ils mènent aux indicateurs.",
+"p": "C2 p13, p42",
+"prio": 1
+},
+{
+"id": "cdg-c31",
+"ch": "diag",
+"r": "Chaîne de valeur : activités principales ?",
+"v": "Logistique interne, production, logistique externe, commercialisation-vente, services.",
+"p": "C2 p19",
+"prio": 1
+},
+{
+"id": "cdg-c32",
+"ch": "diag",
+"r": "Chaîne de valeur : activités de soutien ?",
+"v": "Approvisionnements, développement technologique, GRH, infrastructure de la firme.",
+"p": "C2 p19",
+"prio": 1
+},
+{
+"id": "cdg-c33",
+"ch": "diag",
+"r": "Les 3 stratégies génériques ?",
+"v": "Domination par les coûts, différenciation, focalisation (concentration).",
+"p": "C2 p39-41",
+"prio": 1
+},
+{
+"id": "cdg-c34",
+"ch": "diag",
+"r": "Canvas : les 9 blocs ?",
+"v": "Segments clients, proposition de valeur, canaux, relation client, revenus, ressources clés, activités clés, partenaires clés, structure de coûts.",
+"p": "C2 p44-46",
+"prio": 2
+},
+{
+"id": "cdg-c35",
+"ch": "diag",
+"r": "Modèle RCOV ?",
+"v": "Ressources et Compétences, Organisation, propositions de Valeur (Lecocq) : décrit le business model.",
+"p": "C2 p44-46",
+"prio": 3
+},
+{
+"id": "cdg-c36",
+"ch": "diag",
+"r": "Horloge stratégique ?",
+"v": "Bowman et Faulkner : 8 positions selon le prix et la valeur perçue (low cost, hybride, différenciation…).",
+"p": "C2 p42-43",
+"prio": 3
+},
+{
+"id": "cdg-c37",
+"ch": "calc",
+"r": "Seuil de rentabilité ?",
+"v": "SR = CF / taux de MCV = CF × CA / MCV.",
+"p": "Corrigé 2026",
+"prio": 1
+},
+{
+"id": "cdg-c38",
+"ch": "calc",
+"r": "Marge et taux de marge de sécurité ?",
+"v": "MS = CA − SR ; taux = (CA − SR) / CA.",
+"p": "Corrigé 2026",
+"prio": 1
+},
+{
+"id": "cdg-c39",
+"ch": "calc",
+"r": "Coût d'unité d'œuvre ?",
+"v": "Coût du centre / nombre d'UO. Ex. Adidas : 6 000 000 / 1 510 000 = 3,9735.",
+"p": "Corrigé 2026",
+"prio": 1
+},
+{
+"id": "cdg-c40",
+"ch": "calc",
+"r": "Écart sur prix des matières ?",
+"v": "(Prix réel − prix préétabli) × quantité réelle. Positif = défavorable.",
+"p": "Corrigé 2025",
+"prio": 1
+},
+{
+"id": "cdg-c41",
+"ch": "calc",
+"r": "Écart sur quantité des matières ?",
+"v": "(Quantité réelle − quantité préétablie pour la production réelle) × prix préétabli.",
+"p": "Corrigé 2025",
+"prio": 1
+},
+{
+"id": "cdg-c42",
+"ch": "calc",
+"r": "Écart sur volume ?",
+"v": "(Production réelle − production prévue) × coût préétabli unitaire. Il relie l'écart global à l'écart total.",
+"p": "Corrigé 2025",
+"prio": 1
+},
+{
+"id": "cdg-c43",
+"ch": "calc",
+"r": "Écarts main-d'œuvre ?",
+"v": "Écart sur taux (prix de l'heure) + écart sur temps (rendement). Même logique que prix / quantité.",
+"p": "Corrigé 2025",
+"prio": 1
+},
+{
+"id": "cdg-c44",
+"ch": "calc",
+"r": "Écart global vs écart total ?",
+"v": "Global = coût réel − coût préétabli de la production réelle (= prix + quantité). Total = coût réel − coût prévu au budget (= global + volume).",
+"p": "Corrigé 2025",
+"prio": 1
+}
+],
+"qcm": [
+{
+"id": "cdg-q01",
+"ch": "pouv",
+"q": "Capital éparpillé entre petits porteurs, entreprise dirigée par des ingénieurs-experts. Configuration ?",
+"o": [
+"Autocratie",
+"Méritocratie",
+"Instrument",
+"Missionnaire"
+],
+"a": 1,
+"e": "Externe passive + interne professionnelle = méritocratie.",
+"p": "C1 p113",
+"src": "Corrigé 2025 (Michelin)"
+},
+{
+"id": "cdg-q02",
+"ch": "pouv",
+"q": "Patron fondateur tout-puissant, actionnaires passifs. Configuration ?",
+"o": [
+"Autocratie",
+"Arène politique",
+"Méritocratie",
+"Système clos"
+],
+"a": 0,
+"e": "Personnalisée + passive = autocratie.",
+"p": "C1 p113",
+"src": "Corrigé 2026 (Adidas avant 1990)"
+},
+{
+"id": "cdg-q03",
+"ch": "pouv",
+"q": "Filiale entièrement contrôlée par sa société mère. Coalition externe ?",
+"o": [
+"Passive",
+"Divisée",
+"Dominée",
+"Idéologique"
+],
+"a": 2,
+"e": "Un acteur externe impose sa volonté : dominée.",
+"p": "C1 p108-109"
+},
+{
+"id": "cdg-q04",
+"ch": "pouv",
+"q": "Lutte entre héritiers et fonds lors d'une OPA. Coalition externe ?",
+"o": [
+"Divisée",
+"Passive",
+"Dominée",
+"Personnalisée"
+],
+"a": 0,
+"e": "Personne ne domine : divisée → arène politique possible.",
+"p": "C1 p108-109",
+"src": "Corrigé 2026 (Adidas après 1990)"
+},
+{
+"id": "cdg-q05",
+"ch": "pouv",
+"q": "Une SCOP fondée sur des valeurs fortes relève de la coalition interne…",
+"o": [
+"Bureaucratique",
+"Idéologique",
+"Professionnelle",
+"Personnalisée"
+],
+"a": 1,
+"e": "Les valeurs priment : idéologique.",
+"p": "C1 p108-109"
+},
+{
+"id": "cdg-q06",
+"ch": "gouv",
+"q": "Dans la théorie de l'agence, le mandant est…",
+"o": [
+"Le dirigeant",
+"L'actionnaire",
+"Le salarié",
+"L'État"
+],
+"a": 1,
+"e": "L'actionnaire délègue la gestion au dirigeant (mandataire).",
+"p": "C1 p128-131"
+},
+{
+"id": "cdg-q07",
+"ch": "gouv",
+"q": "Gouvernance qui vise la création de valeur pour toutes les parties prenantes ?",
+"o": [
+"Actionnariale",
+"Partenariale",
+"Familiale",
+"Cognitive"
+],
+"a": 1,
+"e": "Partenariale.",
+"p": "C1 p132-136",
+"src": "Corrigé 2025"
+},
+{
+"id": "cdg-q08",
+"ch": "gouv",
+"q": "Directoire + conseil de surveillance, c'est le système…",
+"o": [
+"Moniste",
+"Dissocié",
+"Dual",
+"Collégial"
+],
+"a": 2,
+"e": "Système dual : le directoire gère, le conseil contrôle.",
+"p": "C1 p156-157",
+"src": "Corrigé 2026"
+},
+{
+"id": "cdg-q09",
+"ch": "gouv",
+"q": "Qui vérifie l'atteinte des objectifs d'une société à mission ?",
+"o": [
+"Le commissaire aux comptes seul",
+"Un organisme tiers indépendant",
+"L'AMF",
+"Le directoire"
+],
+"a": 1,
+"e": "Un OTI, en plus du comité de mission.",
+"p": "C1 p165-174",
+"src": "Corrigé 2025"
+},
+{
+"id": "cdg-q10",
+"ch": "gouv",
+"q": "La double matérialité de la CSRD, c'est…",
+"o": [
+"Bilan + compte de résultat",
+"Impact de l'entreprise sur l'environnement ET des enjeux ESG sur l'entreprise",
+"Deux commissaires aux comptes",
+"Audit interne + externe"
+],
+"a": 1,
+"e": "Les deux sens d'impact.",
+"p": "C1 p178-181"
+},
+{
+"id": "cdg-q11",
+"ch": "gouv",
+"q": "Lequel est un indicateur extra-financier de gouvernance ?",
+"o": [
+"ROE",
+"Part des femmes au conseil",
+"Taux de marge brute",
+"BFR en jours"
+],
+"a": 1,
+"e": "Indicateur de gouvernance (parité).",
+"p": "Corrigé 2026",
+"src": "Corrigé 2026"
+},
+{
+"id": "cdg-q12",
+"ch": "segm",
+"q": "Deux activités partagent seulement la technologie. Elles forment…",
+"o": [
+"Un même DAS",
+"Deux DAS",
+"Un segment marketing",
+"Une diversification non liée"
+],
+"a": 1,
+"e": "Au plus un critère commun → deux DAS.",
+"p": "C2 p30-32",
+"src": "Corrigé 2026"
+},
+{
+"id": "cdg-q13",
+"ch": "segm",
+"q": "Une activité à croissance faible et forte part de marché relative est…",
+"o": [
+"Vedette",
+"Dilemme",
+"Vache à lait",
+"Poids mort"
+],
+"a": 2,
+"e": "Elle génère de la trésorerie : vache à lait.",
+"p": "C2 p33-35"
+},
+{
+"id": "cdg-q14",
+"ch": "segm",
+"q": "Lancer un nouveau produit sur un nouveau marché, c'est (Ansoff)…",
+"o": [
+"Pénétration",
+"Développement de produit",
+"Développement de marché",
+"Diversification"
+],
+"a": 3,
+"e": "Nouveau/nouveau = diversification.",
+"p": "C2 p48-49"
+},
+{
+"id": "cdg-q15",
+"ch": "segm",
+"q": "Un fabricant de pneus qui ouvre des restaurants sous sa marque : diversification…",
+"o": [
+"Liée par la technologie",
+"Faiblement liée (par la marque)",
+"Verticale",
+"Pénétration"
+],
+"a": 1,
+"e": "Seul lien : la marque.",
+"p": "C2 p49-51",
+"src": "Corrigé 2025 (Michelin)"
+},
+{
+"id": "cdg-q16",
+"ch": "segm",
+"q": "La segmentation marketing divise…",
+"o": [
+"Les activités",
+"Les consommateurs",
+"Les DAS",
+"Les concurrents"
+],
+"a": 1,
+"e": "Elle divise les consommateurs d'un secteur.",
+"p": "C2 p32"
+},
+{
+"id": "cdg-q17",
+"ch": "diag",
+"q": "« La hausse des taux d'intérêt » relève de quelle lettre du PESTEL ?",
+"o": [
+"P",
+"E",
+"S",
+"L"
+],
+"a": 1,
+"e": "Économique.",
+"p": "C2 p21"
+},
+{
+"id": "cdg-q18",
+"ch": "diag",
+"q": "« L'entreprise dispose d'un brevet » est…",
+"o": [
+"Un élément du PESTEL",
+"Une force interne",
+"Une menace",
+"Une force de Porter"
+],
+"a": 1,
+"e": "Ressource interne, pas l'environnement.",
+"p": "C2 p17-19"
+},
+{
+"id": "cdg-q19",
+"ch": "diag",
+"q": "La + 1 des forces de Porter est…",
+"o": [
+"Les salariés",
+"L'État",
+"Les banques",
+"Les syndicats"
+],
+"a": 1,
+"e": "L'État (pouvoirs publics).",
+"p": "C2 p22-23",
+"src": "Corrigé 2026"
+},
+{
+"id": "cdg-q20",
+"ch": "diag",
+"q": "Lequel est une activité de soutien de la chaîne de valeur ?",
+"o": [
+"Production",
+"Logistique externe",
+"Développement technologique",
+"Services"
+],
+"a": 2,
+"e": "4 soutiens : approvisionnements, développement technologique, GRH, infrastructure.",
+"p": "C2 p19"
+},
+{
+"id": "cdg-q21",
+"ch": "diag",
+"q": "Une marque qui vend plus cher une offre perçue comme unique suit…",
+"o": [
+"La domination par les coûts",
+"La différenciation",
+"La focalisation par les coûts",
+"L'épuration"
+],
+"a": 1,
+"e": "Différenciation.",
+"p": "C2 p39-41",
+"src": "Corrigé 2026"
+},
+{
+"id": "cdg-q22",
+"ch": "diag",
+"q": "L'enchaînement correct est…",
+"o": [
+"Indicateurs → FCS → stratégie",
+"Stratégie → FCS → indicateurs",
+"FCS → stratégie → budget",
+"Budget → stratégie → FCS"
+],
+"a": 1,
+"e": "Stratégie → FCS → indicateurs.",
+"p": "C2 p42"
+},
+{
+"id": "cdg-q23",
+"ch": "diag",
+"q": "Quel outil décrit en 9 blocs le modèle économique ?",
+"o": [
+"Chaîne de valeur",
+"PESTEL",
+"Canvas",
+"BCG"
+],
+"a": 2,
+"e": "Canvas d'Osterwalder et Pigneur.",
+"p": "C2 p44-46"
+},
+{
+"id": "cdg-q24",
+"ch": "calc",
+"q": "CF = 300 000, taux de MCV = 40 %. Seuil de rentabilité ?",
+"o": [
+"120 000",
+"750 000",
+"700 000",
+"420 000"
+],
+"a": 1,
+"e": "300 000 / 0,4 = 750 000.",
+"p": "Corrigé 2026",
+"src": "[proposition personnelle]"
+},
+{
+"id": "cdg-q25",
+"ch": "calc",
+"q": "CA = 1 000 000, SR = 750 000. Taux de marge de sécurité ?",
+"o": [
+"75 %",
+"25 %",
+"33 %",
+"133 %"
+],
+"a": 1,
+"e": "(1 000 000 − 750 000) / 1 000 000 = 25 %.",
+"p": "Corrigé 2026",
+"src": "[proposition personnelle]"
+},
+{
+"id": "cdg-q26",
+"ch": "calc",
+"q": "Prix réel 2,2, prix préétabli 2, quantité réelle 3 × 45 000. Écart sur prix ?",
+"o": [
+"27 000 D",
+"27 000 F",
+"18 000 D",
+"9 000 D"
+],
+"a": 0,
+"e": "(2,2 − 2) × 135 000 = 27 000, défavorable.",
+"p": "Corrigé 2025",
+"src": "Corrigé 2025"
+},
+{
+"id": "cdg-q27",
+"ch": "calc",
+"q": "Quantité réelle 3/unité, préétablie 2,8, prix préétabli 2, production 45 000. Écart sur quantité ?",
+"o": [
+"18 000 D",
+"27 000 D",
+"9 000 F",
+"12 600 D"
+],
+"a": 0,
+"e": "(3 − 2,8) × 2 × 45 000 = 18 000 D.",
+"p": "Corrigé 2025",
+"src": "Corrigé 2025"
+},
+{
+"id": "cdg-q28",
+"ch": "calc",
+"q": "Écart global 45 000 D, écart sur volume 28 000 F. Écart total ?",
+"o": [
+"73 000 D",
+"17 000 D",
+"17 000 F",
+"45 000 D"
+],
+"a": 1,
+"e": "45 000 − 28 000 = 17 000 D.",
+"p": "Corrigé 2025",
+"src": "Corrigé 2025"
+},
+{
+"id": "cdg-q29",
+"ch": "calc",
+"q": "Coût du centre 6 000 000, 1 510 000 UO. Coût de l'UO ?",
+"o": [
+"3,97",
+"0,25",
+"2,52",
+"39,7"
+],
+"a": 0,
+"e": "6 000 000 / 1 510 000 ≈ 3,9735.",
+"p": "Corrigé 2026",
+"src": "Corrigé 2026"
+}
+]
+}

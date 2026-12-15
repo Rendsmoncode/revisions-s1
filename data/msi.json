@@ -1,0 +1,668 @@
+{
+"m": "MSI",
+"nom": "Management des SI",
+"legende": "C1 = MSI Cours 1, C2 = MSI Cours 2 (n° de page du PDF = n° imprimé).",
+"chapitres": [
+{
+"id": "align",
+"t": "Alignement (SAM)"
+},
+{
+"id": "dsi",
+"t": "DSI"
+},
+{
+"id": "pgi",
+"t": "PGI / ERP"
+},
+{
+"id": "urba",
+"t": "Urbanisation, schéma directeur"
+},
+{
+"id": "proj",
+"t": "Projet et écarts"
+}
+],
+"cartes": [
+{
+"id": "msi-c01",
+"ch": "align",
+"r": "SI aligné / désaligné ?",
+"v": "Aligné : il permet de mener la stratégie sans perdre d'opportunités. Désaligné : il ne répond pas à la demande d'une partie prenante.",
+"p": "C1 p100, p103-105",
+"prio": 1
+},
+{
+"id": "msi-c02",
+"ch": "align",
+"r": "Les 4 blocs du modèle SAM ?",
+"v": "Stratégie d'entreprise, stratégie TI, infrastructure et processus de l'organisation, infrastructure et processus SI.",
+"p": "C1 p100-103",
+"prio": 1
+},
+{
+"id": "msi-c03",
+"ch": "align",
+"r": "Ancrage, pivot, impact ?",
+"v": "Ancrage : domaine qui pilote le changement. Pivot : là où il commence. Impact : celui qui en bénéficie.",
+"p": "C1 p100-103",
+"prio": 1
+},
+{
+"id": "msi-c04",
+"ch": "align",
+"r": "Mode « exécution de la stratégie » ?",
+"v": "Ancrage stratégie → pivot organisation → impact SI.",
+"p": "C1 p100-103",
+"prio": 1
+},
+{
+"id": "msi-c05",
+"ch": "align",
+"r": "Mode « potentiel technologique » ?",
+"v": "Ancrage stratégie → pivot stratégie TI → impact SI.",
+"p": "C1 p100-103",
+"prio": 2
+},
+{
+"id": "msi-c06",
+"ch": "align",
+"r": "Mode « avantage concurrentiel fondé sur la technologie » ?",
+"v": "Ancrage stratégie TI → pivot stratégie → impact organisation.",
+"p": "C1 p102",
+"prio": 2
+},
+{
+"id": "msi-c07",
+"ch": "align",
+"r": "Comment prouver un désalignement ?",
+"v": "Citer les faits du cas : ressaisies, délais, erreurs, clients ou partenaires mal servis, données non partagées.",
+"p": "C1 p103-105 ; corrigés 2025-2026",
+"prio": 1
+},
+{
+"id": "msi-c08",
+"ch": "align",
+"r": "Limite du SAM ?",
+"v": "Trop mécaniste : ne rend pas compte des aspects humains et de l'alignement au quotidien.",
+"p": "C1 p103",
+"prio": 3
+},
+{
+"id": "msi-c09",
+"ch": "dsi",
+"r": "Les 3 missions de la DSI ?",
+"v": "RUN (faire fonctionner), BUILD (construire les projets), VISION (anticiper, conseiller la stratégie).",
+"p": "C1 p72-73",
+"prio": 1
+},
+{
+"id": "msi-c10",
+"ch": "dsi",
+"r": "Où rattacher la DSI ?",
+"v": "À la direction générale : position transversale, au service de toutes les fonctions.",
+"p": "C1 p74-75 ; corrigé 2026",
+"prio": 1
+},
+{
+"id": "msi-c11",
+"ch": "dsi",
+"r": "DSI centralisée : avantages ?",
+"v": "Cohérence et homogénéité du SI, économies d'échelle, sécurité, standardisation.",
+"p": "C1 p74-75 ; corrigé 2025",
+"prio": 2
+},
+{
+"id": "msi-c12",
+"ch": "dsi",
+"r": "DSI centralisée : limites ?",
+"v": "Éloignement des métiers, lenteur, moins d'adaptation aux besoins locaux.",
+"p": "C1 p74-75 ; corrigé 2025",
+"prio": 2
+},
+{
+"id": "msi-c13",
+"ch": "dsi",
+"r": "Facteurs de contingence de la DSI ?",
+"v": "Taille, stratégie, structure, secteur, maturité numérique… déterminent l'organisation de la DSI.",
+"p": "C1 p75-78",
+"prio": 3
+},
+{
+"id": "msi-c14",
+"ch": "pgi",
+"r": "Définition du PGI ?",
+"v": "Ensemble de modules qui travaillent en mode natif sur une base de données unique.",
+"p": "C2 p78",
+"prio": 1
+},
+{
+"id": "msi-c15",
+"ch": "pgi",
+"r": "4 caractéristiques du PGI ?",
+"v": "Base unique, mise à jour en temps réel, traçabilité (pistes d'audit), couverture de plusieurs processus.",
+"p": "C2 p77-78",
+"prio": 1
+},
+{
+"id": "msi-c16",
+"ch": "pgi",
+"r": "Apports du PGI ?",
+"v": "Coordination, moins de saisies et d'erreurs, délais réduits, bonnes pratiques de l'éditeur, coût global du SI réduit.",
+"p": "C2 p78-79",
+"prio": 1
+},
+{
+"id": "msi-c17",
+"ch": "pgi",
+"r": "Limites du PGI ?",
+"v": "Long et difficile à paramétrer, rigide (fort degré d'intégration), coûteux.",
+"p": "C2 p78",
+"prio": 1
+},
+{
+"id": "msi-c18",
+"ch": "pgi",
+"r": "Alternatives au PGI ?",
+"v": "Mécanismes intégrateurs point à point (formats communs, imports) ; middleware / EAI.",
+"p": "C2 p76",
+"prio": 1
+},
+{
+"id": "msi-c19",
+"ch": "pgi",
+"r": "Middleware / EAI ?",
+"v": "Couche logicielle intermédiaire qui convertit et transfère les données entre applications. Une couche de plus, l'hétérogénéité demeure.",
+"p": "C2 p76 ; corrigé 2025",
+"prio": 1
+},
+{
+"id": "msi-c20",
+"ch": "pgi",
+"r": "Étapes d'un projet PGI ?",
+"v": "Besoins → cahier des charges → appel d'offres → choix de l'éditeur → intégration (paramétrage, reprise des données, interfaces) → formation → démarrage.",
+"p": "Corrigés 2025, 2026",
+"prio": 1
+},
+{
+"id": "msi-c21",
+"ch": "pgi",
+"r": "Rôle de l'intégrateur ?",
+"v": "Adapter le PGI à l'entreprise : paramétrage, développements spécifiques, migration des données, interfaces, formation.",
+"p": "C2 p81, p84-85 ; corrigé 2026",
+"prio": 1
+},
+{
+"id": "msi-c22",
+"ch": "pgi",
+"r": "Éditeur ?",
+"v": "Celui qui conçoit et vend le progiciel (SAP, Oracle, Sage, Microsoft, Cegid…).",
+"p": "C2 p80",
+"prio": 2
+},
+{
+"id": "msi-c23",
+"ch": "pgi",
+"r": "Agile pour un PGI ?",
+"v": "Souvent peu pertinent : fonctions standardisées, paramétrage plutôt que développement.",
+"p": "Corrigé 2026",
+"prio": 2
+},
+{
+"id": "msi-c24",
+"ch": "pgi",
+"r": "PGI dans le cloud : intérêt ?",
+"v": "Moins d'infrastructure à gérer, coûts réduits, mobilité, mises à jour par l'éditeur.",
+"p": "C2 p80",
+"prio": 2
+},
+{
+"id": "msi-c25",
+"ch": "urba",
+"r": "Informatique spaghetti : problèmes ?",
+"v": "Liens point à point innombrables : reprise sur incident difficile, évolutions qui se propagent, complexité ingérable.",
+"p": "C1 p106-107",
+"prio": 1
+},
+{
+"id": "msi-c26",
+"ch": "urba",
+"r": "Urbanisation : idée ?",
+"v": "Réorganiser le SI en blocs bien délimités avec des échanges normalisés, comme une ville, pour le faire évoluer sans tout casser.",
+"p": "C1 p109-111",
+"prio": 1
+},
+{
+"id": "msi-c27",
+"ch": "urba",
+"r": "Les 4 strates (cartographies) ?",
+"v": "Métier, fonctionnelle, applicative, technique.",
+"p": "C1 p112",
+"prio": 1
+},
+{
+"id": "msi-c28",
+"ch": "urba",
+"r": "Critères d'hétérogénéité d'un SI ?",
+"v": "Diversité des applications, des sources de données, des matériels, des systèmes d'exploitation, des protocoles, du réseau.",
+"p": "Corrigés 2025, 2026",
+"prio": 1
+},
+{
+"id": "msi-c29",
+"ch": "urba",
+"r": "Schéma directeur ?",
+"v": "Plan pluriannuel (3-5 ans) adopté par la DG : SI cible, axes, projets, budget, à partir de l'analyse de l'existant.",
+"p": "C1 p116-124",
+"prio": 1
+},
+{
+"id": "msi-c30",
+"ch": "urba",
+"r": "Exemples d'axes de schéma directeur ?",
+"v": "Solution unifiée (PGI), digitalisation des commandes, cybersécurité, reporting RSE.",
+"p": "Corrigé 2026",
+"prio": 2
+},
+{
+"id": "msi-c31",
+"ch": "proj",
+"r": "Écart de coût d'un projet ?",
+"v": "CRTE − CPTE (coût réel − coût prévu du travail effectué). Positif = surcoût.",
+"p": "Corrigé 2025",
+"prio": 1
+},
+{
+"id": "msi-c32",
+"ch": "proj",
+"r": "Écart de délai d'un projet ?",
+"v": "CPTE − CPTP (travail effectué − travail prévu, en valeur). Négatif = retard.",
+"p": "Corrigé 2025",
+"prio": 1
+},
+{
+"id": "msi-c33",
+"ch": "proj",
+"r": "Chemin critique ?",
+"v": "Suite des tâches à marge totale nulle ; sa durée = durée minimale du projet.",
+"p": "Corrigé 2026",
+"prio": 1
+},
+{
+"id": "msi-c34",
+"ch": "proj",
+"r": "Marge totale vs marge libre ?",
+"v": "Totale : retard possible sans retarder le projet. Libre : sans retarder le début au plus tôt des suivantes.",
+"p": "Corrigé 2026",
+"prio": 1
+},
+{
+"id": "msi-c35",
+"ch": "proj",
+"r": "MOA, MOE, AMOA ?",
+"v": "MOA : le client, exprime le besoin. MOE : réalise. AMOA : aide la MOA à exprimer et suivre son besoin.",
+"p": "Corrigé 2025",
+"prio": 1
+},
+{
+"id": "msi-c36",
+"ch": "proj",
+"r": "Comité de pilotage ?",
+"v": "Instance qui décide (budget, priorités, arbitrages) et valide les étapes du projet.",
+"p": "C2 p82-83 ; corrigé 2025",
+"prio": 1
+}
+],
+"qcm": [
+{
+"id": "msi-q01",
+"ch": "align",
+"q": "Dans le mode « exécution de la stratégie », le pivot est…",
+"o": [
+"La stratégie TI",
+"L'organisation",
+"Le SI",
+"La stratégie d'entreprise"
+],
+"a": 1,
+"e": "Stratégie → organisation → SI.",
+"p": "C1 p100-103",
+"src": "Corrigé 2026"
+},
+{
+"id": "msi-q02",
+"ch": "align",
+"q": "Un SI désaligné, c'est un SI qui…",
+"o": [
+"Coûte trop cher",
+"Ne répond pas à la demande d'une partie prenante",
+"Est externalisé",
+"N'a pas de PGI"
+],
+"a": 1,
+"e": "Définition du cours.",
+"p": "C1 p103"
+},
+{
+"id": "msi-q03",
+"ch": "align",
+"q": "Combien de blocs dans le SAM ?",
+"o": [
+"2",
+"3",
+"4",
+"6"
+],
+"a": 2,
+"e": "4 blocs : 2 externes, 2 internes.",
+"p": "C1 p100"
+},
+{
+"id": "msi-q04",
+"ch": "align",
+"q": "Le domaine qui pilote le changement s'appelle…",
+"o": [
+"Pivot",
+"Ancrage",
+"Impact",
+"Levier"
+],
+"a": 1,
+"e": "Ancrage.",
+"p": "C1 p100-103"
+},
+{
+"id": "msi-q05",
+"ch": "dsi",
+"q": "Construire les nouveaux projets correspond à la mission…",
+"o": [
+"RUN",
+"BUILD",
+"VISION",
+"AUDIT"
+],
+"a": 1,
+"e": "BUILD.",
+"p": "C1 p72-73"
+},
+{
+"id": "msi-q06",
+"ch": "dsi",
+"q": "Où rattacher idéalement la DSI ?",
+"o": [
+"Direction financière",
+"Direction générale",
+"Direction commerciale",
+"Contrôle de gestion"
+],
+"a": 1,
+"e": "DG : position transversale.",
+"p": "C1 p74-75",
+"src": "Corrigé 2026"
+},
+{
+"id": "msi-q07",
+"ch": "dsi",
+"q": "Une limite de la DSI centralisée ?",
+"o": [
+"Pas d'économies d'échelle",
+"Éloignement des métiers",
+"Incohérence du SI",
+"Pas de sécurité"
+],
+"a": 1,
+"e": "Elle peut être loin des besoins locaux.",
+"p": "C1 p74-75",
+"src": "Corrigé 2025"
+},
+{
+"id": "msi-q08",
+"ch": "pgi",
+"q": "Le PGI repose sur…",
+"o": [
+"Plusieurs bases synchronisées la nuit",
+"Une base de données unique",
+"Des fichiers Excel",
+"Un middleware"
+],
+"a": 1,
+"e": "Base unique, mode natif.",
+"p": "C2 p78"
+},
+{
+"id": "msi-q09",
+"ch": "pgi",
+"q": "Lequel n'est PAS une alternative au PGI ?",
+"o": [
+"Middleware",
+"EAI",
+"Point à point",
+"Urbanisation par PGI unique"
+],
+"a": 3,
+"e": "Le PGI unique est justement le PGI.",
+"p": "C2 p76",
+"src": "Corrigé 2025"
+},
+{
+"id": "msi-q10",
+"ch": "pgi",
+"q": "Une limite du PGI citée par le cours ?",
+"o": [
+"Trop de ressaisies",
+"Rigidité, long à paramétrer",
+"Pas de traçabilité",
+"Données dupliquées"
+],
+"a": 1,
+"e": "Grande couverture et forte intégration.",
+"p": "C2 p78"
+},
+{
+"id": "msi-q11",
+"ch": "pgi",
+"q": "Qui adapte le PGI à l'entreprise (paramétrage, reprise des données) ?",
+"o": [
+"L'éditeur",
+"L'intégrateur",
+"La MOA",
+"Le comité de pilotage"
+],
+"a": 1,
+"e": "L'intégrateur.",
+"p": "C2 p81",
+"src": "Corrigé 2026"
+},
+{
+"id": "msi-q12",
+"ch": "pgi",
+"q": "Première étape d'un projet PGI ?",
+"o": [
+"Choisir l'éditeur",
+"Analyser les besoins et rédiger le cahier des charges",
+"Former les utilisateurs",
+"Paramétrer"
+],
+"a": 1,
+"e": "Besoins puis cahier des charges.",
+"p": "Corrigé 2025",
+"src": "Corrigé 2025"
+},
+{
+"id": "msi-q13",
+"ch": "pgi",
+"q": "La méthode agile pour un PGI est…",
+"o": [
+"Indispensable",
+"Souvent peu pertinente",
+"Obligatoire en cloud",
+"Imposée par l'éditeur"
+],
+"a": 1,
+"e": "Fonctions standardisées.",
+"p": "Corrigé 2026",
+"src": "Corrigé 2026"
+},
+{
+"id": "msi-q14",
+"ch": "pgi",
+"q": "Le middleware…",
+"o": [
+"Remplace toutes les applications",
+"Relie des applications qui restent différentes",
+"Supprime l'hétérogénéité",
+"Est un module du PGI"
+],
+"a": 1,
+"e": "Il relie, l'hétérogénéité demeure.",
+"p": "C2 p76"
+},
+{
+"id": "msi-q15",
+"ch": "urba",
+"q": "Les 4 strates de l'urbanisation sont…",
+"o": [
+"Métier, fonctionnelle, applicative, technique",
+"Stratégique, tactique, opérationnelle, technique",
+"RUN, BUILD, VISION, AUDIT",
+"MOA, MOE, AMOA, PMO"
+],
+"a": 0,
+"e": "Les 4 cartographies.",
+"p": "C1 p112",
+"src": "Corrigé 2025"
+},
+{
+"id": "msi-q16",
+"ch": "urba",
+"q": "Un PGI touche surtout la strate…",
+"o": [
+"Métier",
+"Applicative",
+"Technique",
+"Aucune"
+],
+"a": 1,
+"e": "Il remplace des applications.",
+"p": "C1 p112",
+"src": "Corrigé 2025"
+},
+{
+"id": "msi-q17",
+"ch": "urba",
+"q": "Le schéma directeur couvre en général…",
+"o": [
+"1 an",
+"3 à 5 ans",
+"10 ans",
+"La durée d'un projet"
+],
+"a": 1,
+"e": "Plan pluriannuel 3-5 ans.",
+"p": "C1 p116-124",
+"src": "Corrigé 2026"
+},
+{
+"id": "msi-q18",
+"ch": "urba",
+"q": "Le schéma directeur part de…",
+"o": [
+"L'analyse de l'existant",
+"Le choix de l'éditeur",
+"La recette",
+"Le budget de l'an passé"
+],
+"a": 0,
+"e": "Analyse de l'existant puis SI cible.",
+"p": "C1 p117-119"
+},
+{
+"id": "msi-q19",
+"ch": "urba",
+"q": "« L'informatique spaghetti » désigne…",
+"o": [
+"Un PGI mal paramétré",
+"Des liens point à point innombrables",
+"Le cloud",
+"Un réseau Wi-Fi"
+],
+"a": 1,
+"e": "C1 p106-107.",
+"p": "C1 p106-107"
+},
+{
+"id": "msi-q20",
+"ch": "proj",
+"q": "CRTE 590 000, CPTE 500 000. Écart de coût ?",
+"o": [
+"90 000 de surcoût",
+"90 000 d'économie",
+"−100 000",
+"10 000"
+],
+"a": 0,
+"e": "590 000 − 500 000 = 90 000 (18 % du CPTE).",
+"p": "Corrigé 2025",
+"src": "Corrigé 2025"
+},
+{
+"id": "msi-q21",
+"ch": "proj",
+"q": "CPTE 500 000, CPTP 600 000. Écart de délai ?",
+"o": [
+"+100 000 : avance",
+"−100 000 : retard",
+"−90 000",
+"0"
+],
+"a": 1,
+"e": "500 000 − 600 000 = −100 000 : retard.",
+"p": "Corrigé 2025",
+"src": "Corrigé 2025"
+},
+{
+"id": "msi-q22",
+"ch": "proj",
+"q": "Une tâche sur le chemin critique a une marge totale…",
+"o": [
+"Positive",
+"Nulle",
+"Négative",
+"Égale à sa durée"
+],
+"a": 1,
+"e": "Marge totale nulle.",
+"p": "Corrigé 2026"
+},
+{
+"id": "msi-q23",
+"ch": "proj",
+"q": "Qui exprime le besoin dans un projet ?",
+"o": [
+"La MOE",
+"La MOA",
+"L'intégrateur",
+"Le PMO"
+],
+"a": 1,
+"e": "La maîtrise d'ouvrage.",
+"p": "Corrigé 2025"
+},
+{
+"id": "msi-q24",
+"ch": "proj",
+"q": "L'instance qui arbitre budget et priorités ?",
+"o": [
+"Le bureau exécutif",
+"Le comité de pilotage",
+"L'AMOA",
+"Le chef de projet MOE"
+],
+"a": 1,
+"e": "Comité de pilotage.",
+"p": "C2 p82-83",
+"src": "Corrigé 2025"
+}
+]
+}
