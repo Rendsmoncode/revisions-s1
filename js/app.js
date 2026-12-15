@@ -1,15 +1,60 @@
-/* Révisions S1 – appli de révision hors ligne (sans framework) */
+/* Révisions S1 – appli de révision hors ligne (sans framework) – v2 */
 "use strict";
-const APP_VERSION = "1.3.0";
+const APP_VERSION = "2.0.0";
 const MATS = {FIN:"Finance", CDG:"Contrôle de gestion", MSI:"Management des SI"};
-const FILE_OF = {fin:"FIN", cdg:"CDG", msi:"MSI"};
+const EXAMS = [["2027-01-13", "Finance + CDG", "FIN"], ["2027-01-15", "MSI", "MSI"]];
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pad = n => String(n).padStart(2, "0");
 const isoOf = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
 const today = () => isoOf(new Date());
 const addDays = (iso, n) => { const d = new Date(iso + "T12:00:00"); d.setDate(d.getDate() + n); return isoOf(d); };
+const daysTo = iso => Math.round((new Date(iso + "T12:00:00") - new Date(today() + "T12:00:00")) / 864e5);
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+/* ---------- icônes ---------- */
+const IC = {
+  home:'<path d="M3.5 10.2 12 3.5l8.5 6.7V19a2 2 0 0 1-2 2h-4v-6h-5v6h-4a2 2 0 0 1-2-2z"/>',
+  cal:'<rect x="3" y="4.5" width="18" height="16.5" rx="4"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><path d="M7.5 13.5h.01M12 13.5h.01M16.5 13.5h.01M7.5 17h.01M12 17h.01"/>',
+  book:'<path d="M12 6.5C10 5 7.5 4.5 3.5 4.5v14c4 0 6.5.5 8.5 2 2-1.5 4.5-2 8.5-2v-14c-4 0-6.5.5-8.5 2z"/><path d="M12 6.5v14"/>',
+  cards:'<rect x="7.5" y="3" width="13.5" height="15" rx="3"/><path d="M4 7.5V18a3 3 0 0 0 3 3h10"/><path d="M11 8.5h6.5M11 12h4"/>',
+  qcm:'<circle cx="12" cy="12" r="9"/><path d="m8.2 12.3 2.6 2.6 5-5.4"/>',
+  err:'<path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H15l4 4v12.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19.5z"/><path d="M15 3v4h4"/><path d="m9.5 11 5 5M14.5 11l-5 5"/>',
+  clock:'<circle cx="12" cy="13.5" r="7.5"/><path d="M12 10v3.5l2.4 1.6M9.5 2.5h5M18.5 6l1.5-1.5"/>',
+  gear:'<path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/>',
+  moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+  back:'<path d="M15 5l-7 7 7 7"/>',
+  arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+  check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+  x:'<path d="M6 6l12 12M18 6 6 18"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+  open:'<path d="M2.5 5.5h6A3.5 3.5 0 0 1 12 9v11a2.5 2.5 0 0 0-2.5-2.5h-7zM21.5 5.5h-6A3.5 3.5 0 0 0 12 9v11a2.5 2.5 0 0 1 2.5-2.5h7z"/>',
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.8v.01"/>',
+  play:'<path d="M8 5.5v13l10.5-6.5z"/>',
+  pause:'<path d="M9 5.5v13M15 5.5v13"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  flip:'<path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/>',
+  cap:'<path d="M2.5 9 12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v5c3 2.5 8 2.5 11 0v-5M21.5 9v5"/>',
+  fin:'<path d="M3.5 17 9 11.5l4 4 7.5-7.5"/><path d="M15 8h5.5v5.5"/>',
+  cdg:'<path d="M4 16.5a8 8 0 1 1 16 0"/><path d="m12 16.5 4.5-5"/><circle cx="12" cy="16.5" r="1.4"/>',
+  msi:'<rect x="3" y="3.5" width="7" height="7" rx="2"/><rect x="14" y="3.5" width="7" height="7" rx="2"/><rect x="8.5" y="14" width="7" height="7" rx="2"/><path d="M6.5 10.5v2h11v-2M12 12.5V14"/>',
+  rest:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/><path d="M16 3.5h3l-3 3.5h3"/>',
+  flag:'<path d="M5 21V4M5 4.5c5-3 9 3 14 0v9c-5 3-9-3-14 0"/>',
+  bolt:'<path d="M13 2.5 4.5 13.5H12l-1 8 8.5-11H12z"/>',
+  up:'<path d="M12 19V5M6 11l6-6 6 6"/>', down:'<path d="M12 5v14M6 13l6 6 6-6"/>',
+  copy:'<rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
+  phone:'<rect x="6.5" y="2.5" width="11" height="19" rx="3"/><path d="M11 18.5h2"/>',
+  refresh:'<path d="M20 12a8 8 0 1 1-2.3-5.7L20 8.5M20 3.5v5h-5"/>',
+  trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4.5a3.5 3.5 0 0 0 3.6 4M16 6h3.5a3.5 3.5 0 0 1-3.6 4M12 13v4M8.5 21h7M9.5 17h5v4h-5z"/>',
+  trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/>'
+};
+const ic = (n, cls = "") => `<svg class="ico${cls ? " " + cls : ""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n] || ""}</svg>`;
+const MATIC = {FIN:["fin","c-blue"], CDG:["cdg","c-violet"], MSI:["msi","c-green"], EX:["cap","c-pink"], OFF:["rest","c-sky"]};
+const bdg = (n, col = "", size = "") => `<span class="bdg ${col} ${size}">${ic(n)}</span>`;
+const matB = (m, size = "") => { const x = MATIC[m] || ["info", ""]; return bdg(x[0], x[1], size); };
+const PG = html => `<div class="pg">${ic("open")}<span>${html}</span></div>`;
+const LOGO = '<svg viewBox="0 0 24 24" fill="none" stroke="#0b0c14" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9 12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v5c3 2.5 8 2.5 11 0v-5"/><path d="M21.5 9v5"/></svg>';
 
 /* ---------- stockage local ---------- */
 const PREFIX = "rs1.";
@@ -35,57 +80,130 @@ const chapName = (m, ch) => (DB.mats[m]?.chapitres.find(c => c.id === ch) || {})
 /* ---------- interface commune ---------- */
 let toastT;
 function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 2400); }
-function setTitle(t, back) { $("#title").textContent = t; $("#back").hidden = !back; }
+function setTitle(t, back, sub = "") { $("#title").textContent = t; $("#sub").textContent = sub; $("#back").hidden = !back; document.title = t + " · Révisions S1"; }
 function chips(list, cur, name) {
-  return '<div class="chips">' + list.map(([v, l]) => `<button class="chip${v === cur ? " on" : ""}" data-${name}="${esc(v)}">${esc(l)}</button>`).join("") + "</div>";
+  return '<div class="chips">' + list.map(([v, l, c]) => `<button class="chip${v === cur ? " on" : ""}${c ? " " + c : ""}" data-${name}="${esc(v)}">${c ? "<i></i>" : ""}${esc(l)}</button>`).join("") + "</div>";
 }
 function matChips(cur, name = "mat") {
-  return chips([["", "Toutes"], ...Object.keys(DB.mats).map(m => [m, m === "FIN" ? "Finance" : m])], cur, name);
+  return chips([["", "Toutes"], ...Object.keys(DB.mats).map(m => [m, MATS[m] || m, m])], cur, name);
+}
+const field = (label, inner) => `<div class="field"><span class="lab">${label}</span>${inner}</div>`;
+const head = (icon, col, title, sub) => `<div class="head">${bdg(icon, col, "l")}<div><h2>${title}</h2>${sub ? `<p>${sub}</p>` : ""}</div></div>`;
+function donut(pct, label, sub, size = 120) {
+  const r = 50, c = 2 * Math.PI * r;
+  return `<div class="donut" style="--s:${size}px"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="${r}" class="trk"/><circle cx="60" cy="60" r="${r}" class="val" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${(c * (1 - Math.max(0, Math.min(100, pct)) / 100)).toFixed(1)}"/></svg><div class="c"><b>${label}</b>${sub ? `<span>${sub}</span>` : ""}</div></div>`;
 }
 const V = () => $("#view");
+const MN = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+const DN = ["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
+function fmtDay(k) { const d = new Date(k + "T12:00:00"); return DN[d.getDay()] + " " + d.getDate() + " " + MN[d.getMonth()]; }
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const jLabel = j => j < 0 ? "Passé" : j === 0 ? "Jour J" : "J−" + j;
 
-/* ---------- routeur ---------- */
-const routes = {agenda: viewAgenda, fiches: viewFiches, fiche: viewFiche, cartes: viewCartes, qcm: viewQcm, erreurs: viewErreurs, chrono: viewChrono, reglages: viewReglages};
+/* ---------- navigation ---------- */
+const NAV = [["accueil","Accueil","home","c-sky",1],["agenda","Agenda","cal","c-blue",1],["fiches","Fiches","book","c-violet",1],["cartes","Cartes","cards","c-green",1],["qcm","QCM","qcm","c-amber",1],["erreurs","Carnet d'erreurs","err","c-pink",0],["chrono","Chrono d'examen","clock","c-sky",0]];
+function buildNav() {
+  $("#sidenav").innerHTML = NAV.map(([r, l, i, c]) => `<a href="#${r}" data-r="${r}">${bdg(i, c, "s")}<span>${l}</span></a>`).join("") + `<hr><a href="#reglages" data-r="reglages">${bdg("gear", "", "s")}<span>Réglages</span></a>`;
+  $("#tabs").innerHTML = NAV.filter(n => n[4]).map(([r, l, i]) => `<a href="#${r}" data-r="${r}">${ic(i)}<span>${l}</span></a>`).join("");
+  $("#logo1").innerHTML = LOGO; $("#logo2").innerHTML = LOGO;
+  $("#back").innerHTML = ic("back"); $("#gear").innerHTML = ic("gear");
+  const e = EXAMS.find(([d]) => daysTo(d) >= 0);
+  $("#sidefoot").innerHTML = e ? `<div class="mini"><span class="lab">Prochain partiel</span><b class="grad">${jLabel(daysTo(e[0]))}</b><span>${esc(e[1])} · ${esc(fmtDay(e[0]))}</span></div>` : "";
+}
+const routes = {accueil: viewAccueil, agenda: viewAgenda, fiches: viewFiches, fiche: viewFiche, cartes: viewCartes, qcm: viewQcm, erreurs: viewErreurs, chrono: viewChrono, reglages: viewReglages};
+let enterT;
 function route() {
-  const [r, arg] = (location.hash.slice(1) || "agenda").split("/");
-  const fn = routes[r] || viewAgenda;
-  document.querySelectorAll("#tabs a").forEach(a => a.classList.toggle("on", a.dataset.r === (r === "fiche" ? "fiches" : r)));
-  if (r !== "chrono") stopChronoTick();
-  fn(decodeURIComponent(arg || ""));
+  const [r, arg] = (location.hash.slice(1) || "accueil").split("/");
+  const key = routes[r] ? r : "accueil", nav = key === "fiche" ? "fiches" : key;
+  document.querySelectorAll("#tabs a, #sidenav a").forEach(a => a.classList.toggle("on", a.dataset.r === nav));
+  if (key !== "chrono") stopChronoTick();
+  routes[key](decodeURIComponent(arg || ""));
+  const v = V(); v.classList.remove("enter"); void v.offsetWidth; v.classList.add("enter");
+  clearTimeout(enterT); enterT = setTimeout(() => v.classList.remove("enter"), 1000);
   window.scrollTo(0, 0);
 }
-$("#back").onclick = () => history.length > 1 ? history.back() : (location.hash = "#fiches");
+$("#back").onclick = () => history.length > 1 ? history.back() : (location.hash = "#accueil");
 $("#gear").onclick = () => location.hash = "#reglages";
+function curTheme() { return document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); }
+function themeUI() {
+  const d = curTheme() === "dark";
+  $("#themebtn").innerHTML = ic(d ? "sun" : "moon"); $("#themebtn").title = d ? "Passer en mode clair" : "Passer en mode sombre";
+  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = d ? "#04050a" : "#eceffa";
+}
+$("#themebtn").onclick = () => { const n = curTheme() === "dark" ? "light" : "dark"; document.documentElement.dataset.theme = n; localStorage.setItem(PREFIX + "theme", n); themeUI(); if (location.hash === "#reglages") viewReglages(); };
+function toggleDone(k) { const d = store.get("done", {}); if (d[k]) delete d[k]; else d[k] = 1; store.set("done", d); if (d[k]) toast("Bravo, séance cochée !"); }
+function slotHTML(s) {
+  const lbl = s[0] === "EX" ? "Examen" : s[0] === "OFF" ? "Repos" : MATS[s[0]] || s[0];
+  return `<div class="slot ${s[0]}"><div class="sh"><span class="tag ${s[0]}">${esc(lbl)}</span><span class="t">${esc(s[1])}</span></div><div class="sx">${esc(s[2])}</div>${s[3] ? PG(s[3]) : ""}</div>`;
+}
+
+/* =========================================================
+   0. ACCUEIL
+   ========================================================= */
+function viewAccueil() {
+  const D = DB.agenda, t = today(), done = store.get("done", {});
+  setTitle("Accueil", false, cap(fmtDay(t)));
+  const keys = Object.keys(D).filter(k => D[k].h !== "0"), n = keys.filter(k => done[k]).length, pct = keys.length ? Math.round(n / keys.length * 100) : 0;
+  const next = EXAMS.find(([d]) => daysTo(d) >= 0), j = next ? daysTo(next[0]) : -1;
+  const focus = D[t] ? t : (Object.keys(D).find(k => k >= t) || t), info = D[focus];
+  const st = store.get("leitner", {}), cards = allCards(), due = cards.filter(c => st[c.id] && st[c.id].d <= t).length, seen = cards.filter(c => st[c.id]).length;
+  const hist = store.get("qhist", []), avg = hist.length ? Math.round(hist.reduce((p, x) => p + x.s / x.n, 0) / hist.length * 100) : null;
+  const errs = store.get("err", []), errTodo = errs.filter(e => !e.rev).length, ch = store.get("chrono", null);
+  const hr = new Date().getHours();
+  let h = `<section class="hero"><span class="eyebrow"><i></i>${hr < 18 ? "Bonjour" : "Bonsoir"} · ${esc(cap(fmtDay(t)))}</span>`;
+  h += next ? (j === 0 ? `<h1 class="display">C'est le <span class="grad">jour J</span>.<br>On y est.</h1>` : `<h1 class="display">Plus que <span class="grad">${j} jour${j > 1 ? "s" : ""}</span><br>avant les partiels.</h1>`) : `<h1 class="display">Partiels <span class="grad">terminés</span>.</h1>`;
+  h += info ? `<p class="lead">${esc(info.p)}</p>` : "";
+  h += `</section><div class="bento">`;
+  // séance du jour
+  h += `<section class="tile t-today"><div class="th"><div class="tt">${bdg("bolt", "g")}<div><b>${focus === t ? "Séance du jour" : "Prochaine séance"}</b><span>${esc(cap(fmtDay(focus)))}${info && info.h !== "0" ? " · " + esc(info.h) : ""}</span></div></div></div>`;
+  if (!info) h += `<p class="mut">Rien de prévu.</p>`;
+  else if (info.h === "0") h += `<div class="rest">${bdg("rest", "c-sky", "s")}<span>Jour de repos. Recharge les batteries.</span></div>`;
+  else {
+    h += info.s.map(slotHTML).join("");
+    h += `<div class="acts">${info.f ? `<a class="btn pri" href="#fiche/${esc(info.f)}">Ouvrir la fiche ${ic("arrow")}</a>` : ""}<button class="btn${done[focus] ? " ok" : ""}" id="tog">${done[focus] ? ic("check") + " Séance faite" : "Marquer comme faite"}</button></div>`;
+  }
+  h += `</section>`;
+  // partiels
+  h += `<section class="tile t-exams"><div class="th"><span class="lab">Partiels</span></div>` + EXAMS.map(([d, l, m]) => `<div class="ex ${m}">${bdg("cap", m === "FIN" ? "c-blue" : "c-green", "s")}<div><b>${esc(l)}</b><span>${esc(cap(fmtDay(d)))}</span></div><strong>${jLabel(daysTo(d))}</strong></div>`).join("") + `</section>`;
+  // programme
+  h += `<section class="tile t-prog">${donut(pct, pct + " %", "fait", 104)}<div class="pt"><span class="lab">Programme</span><b>${n} séance${n > 1 ? "s" : ""} sur ${keys.length}</b><span>${keys.length - n} restante${keys.length - n > 1 ? "s" : ""} avant le 15 janvier</span><div class="bar"><i style="width:${pct}%"></i></div></div></section>`;
+  // raccourcis
+  const tl = (href, i, c, name, num, sub) => `<a class="tile t-link" href="${href}">${bdg(i, c)}<span class="nm">${name}</span><b class="num">${num}</b><span class="mut">${sub}</span><span class="go">${ic("arrow")}</span></a>`;
+  h += tl("#cartes", "cards", "c-green", "Cartes mémoire", due, `à revoir · ${seen}/${cards.length} vues`);
+  h += tl("#qcm", "qcm", "c-amber", "QCM", avg == null ? "—" : avg + "<small>%</small>", hist.length ? `moyenne sur ${hist.length} quiz` : "aucun quiz fait");
+  h += tl("#erreurs", "err", "c-pink", "Carnet d'erreurs", errs.length, `${errTodo} jamais relue${errTodo > 1 ? "s" : ""}`);
+  h += tl("#chrono", "clock", "c-sky", "Chrono d'examen", ch ? fmtT(remaining(ch)) : "3 h", ch ? (ch.paused != null ? "en pause" : "en cours") : "épreuve blanche");
+  // semaine
+  h += `<section class="tile t-week"><div class="th"><span class="lab">Les 7 prochains jours</span><a class="lnk" href="#agenda">Agenda ${ic("arrow")}</a></div><div class="week">`;
+  for (let i = 0; i < 7; i++) {
+    const k = addDays(t, i), x = D[k], dd = new Date(k + "T12:00:00");
+    h += `<button class="wd${i === 0 ? " now" : ""}${x && x.ex ? " exam" : ""}${done[k] ? " done" : ""}" data-k="${k}"${x ? "" : " disabled"}><span>${DN[dd.getDay()].slice(0, 3)}</span><b>${dd.getDate()}</b><span class="dots">${x ? [...new Set(x.s.map(s => s[0]))].map(s => `<i class="${s}"></i>`).join("") : ""}</span></button>`;
+  }
+  h += `</div></section></div>`;
+  V().innerHTML = h;
+  $("#tog") && ($("#tog").onclick = () => { toggleDone(focus); viewAccueil(); });
+  V().querySelectorAll(".wd[data-k]").forEach(b => b.onclick = () => { agSel = b.dataset.k; location.hash = "#agenda"; });
+}
 
 /* =========================================================
    1. AGENDA
    ========================================================= */
 let agSel = null;
 function viewAgenda() {
-  setTitle("Agenda");
+  setTitle("Agenda", false, "Du 15 décembre au 15 janvier");
   const D = DB.agenda, done = store.get("done", {}), t = today();
-  if (!agSel) agSel = D[t] ? t : (t < "2026-12-15" ? "2026-12-15" : Object.keys(D).filter(k => k <= t).pop() || "2026-12-15");
-  const keys = Object.keys(D).filter(k => D[k].h !== "0"), n = keys.filter(k => done[k]).length, pct = Math.round(n / keys.length * 100);
-  const exams = [["2027-01-13", "Finance + CDG"], ["2027-01-15", "MSI"]].map(([d, l]) => {
-    const j = Math.round((new Date(d + "T12:00:00") - new Date(t + "T12:00:00")) / 864e5);
-    return j >= 0 ? `<b>${j === 0 ? "aujourd'hui" : "J−" + j}</b> ${l}` : "";
-  }).filter(Boolean).join(" · ");
-  let h = `<div class="box"><div class="row" style="justify-content:space-between"><b>${n} / ${keys.length} séances faites</b><span class="mut small">${pct} %</span></div><div class="bar"><i style="width:${pct}%"></i></div>${exams ? `<p class="small" style="margin:8px 0 0">Partiels : ${exams}</p>` : ""}</div>`;
-  if (D[t]) h += `<button class="btn big pri" id="goToday" style="margin-bottom:6px">📍 Aujourd'hui : ${esc(fmtDay(t))}</button>`;
-  h += `<div id="detail"></div>`;
-  h += `<div class="legend"><span><span class="tag FIN">FIN</span>Finance</span><span><span class="tag CDG">CDG</span>Contrôle de gestion</span><span><span class="tag MSI">MSI</span>Mgt des SI</span><span><span class="tag OFF">OFF</span>Repos</span><span><span class="tag EX">EXAM</span>Partiel</span></div>`;
-  h += `<div id="cal"></div>`;
+  if (!agSel || !D[agSel]) agSel = D[t] ? t : (t < "2026-12-15" ? "2026-12-15" : Object.keys(D).filter(k => k <= t).pop() || "2026-12-15");
+  const keys = Object.keys(D).filter(k => D[k].h !== "0"), n = keys.filter(k => done[k]).length, pct = keys.length ? Math.round(n / keys.length * 100) : 0;
+  let h = `<div class="ag"><div class="ag-cal"><section class="tile ag-head">${bdg("flag", "c-blue")}<div><span class="lab">Avancement</span><b class="num-s">${n} / ${keys.length} séances</b></div><div class="pct grad">${pct} %</div><div class="bar"><i style="width:${pct}%"></i></div></section>`;
+  h += `<div class="legend"><span class="tag FIN">Finance</span><span class="tag CDG">Contrôle de gestion</span><span class="tag MSI">MSI</span><span class="tag OFF">Repos</span><span class="tag EX">Partiel</span></div>`;
+  h += `<div id="cal"></div></div><div class="ag-side"><div id="detail"></div></div></div>`;
   V().innerHTML = h;
-  if ($("#goToday")) $("#goToday").onclick = () => { agSel = t; drawCal(); drawDetail(); };
   drawCal(); drawDetail();
 }
-const MN = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
-const DN = ["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
-function fmtDay(k) { const d = new Date(k + "T12:00:00"); return DN[d.getDay()] + " " + d.getDate() + " " + MN[d.getMonth()]; }
 function drawCal() {
-  const D = DB.agenda, done = store.get("done", {}), t = today(), box = $("#cal"); let h = "";
+  const D = DB.agenda, done = store.get("done", {}), t = today(); let h = "";
   [[2026, 11], [2027, 0]].forEach(([y, m]) => {
-    h += `<div class="month">${MN[m][0].toUpperCase() + MN[m].slice(1)} ${y}</div><div class="cal">`;
+    h += `<section class="tile mon"><div class="th"><h3>${cap(MN[m])} ${y}</h3>${y === 2026 && D[t] ? `<button class="btn sm" id="goToday">Aujourd'hui</button>` : ""}</div><div class="cal">`;
     h += ["lun","mar","mer","jeu","ven","sam","dim"].map(x => `<div class="dow">${x}</div>`).join("");
     const off = (new Date(y, m, 1).getDay() + 6) % 7, last = new Date(y, m + 1, 0).getDate();
     for (let i = 0; i < off; i++) h += `<div class="day empty"></div>`;
@@ -93,53 +211,59 @@ function drawCal() {
       const k = y + "-" + pad(m + 1) + "-" + pad(d), info = D[k];
       const cls = "day" + (info ? "" : " out") + (info && info.ex ? " exam" : "") + (k === t ? " today" : "") + (k === agSel ? " sel" : "") + (done[k] ? " done" : "");
       const dots = info ? [...new Set(info.s.map(s => s[0]))].map(s => `<i class="${s}"></i>`).join("") : "";
-      h += info ? `<button class="${cls}" data-k="${k}"><div class="num">${d}</div><div class="dots">${dots}</div></button>` : `<div class="${cls}"><div class="num">${d}</div></div>`;
+      h += info ? `<button class="${cls}" data-k="${k}"><span class="num">${d}</span><span class="dots">${dots}</span></button>` : `<div class="${cls}"><span class="num">${d}</span></div>`;
     }
-    h += "</div>";
+    h += "</div></section>";
   });
-  box.innerHTML = h;
-  box.querySelectorAll("button.day").forEach(b => b.onclick = () => { agSel = b.dataset.k; drawCal(); drawDetail(); $("#detail").scrollIntoView({behavior:"smooth", block:"start"}); });
+  $("#cal").innerHTML = h;
+  $("#goToday") && ($("#goToday").onclick = () => { agSel = t; drawCal(); drawDetail(); scrollDetail(); });
+  $("#cal").querySelectorAll("button.day").forEach(b => b.onclick = () => { agSel = b.dataset.k; drawCal(); drawDetail(); scrollDetail(); });
 }
+function scrollDetail() { if (innerWidth < 980) $("#detail").scrollIntoView({behavior:"smooth", block:"start"}); }
 function drawDetail() {
   const info = DB.agenda[agSel], done = store.get("done", {}), t = today();
   if (!info) { $("#detail").innerHTML = ""; return; }
-  let h = `<div class="box${agSel === t ? " today-card" : ""}"><h2 style="margin:0">${agSel === t ? "Aujourd'hui · " : ""}${esc(fmtDay(agSel))}</h2><div class="mut small">${esc(info.p)} · ${info.h === "0" ? "repos" : esc(info.h) + " de travail"}</div>`;
+  const m0 = info.ex ? "EX" : info.h === "0" ? "OFF" : (info.s[0] || ["OFF"])[0];
+  let h = `<section class="tile det"><div class="tt">${matB(m0)}<div><h2>${agSel === t ? "Aujourd'hui" : esc(cap(fmtDay(agSel)))}</h2><span>${agSel === t ? esc(cap(fmtDay(agSel))) + " · " : ""}${esc(info.p)} · ${info.h === "0" ? "repos" : esc(info.h) + " de travail"}</span></div></div>`;
   if (info.n) h += `<div class="note">${esc(info.n)}</div>`;
-  info.s.forEach(s => {
-    h += `<div class="slot ${s[0]}"><span class="tag ${s[0]}">${s[0] === "EX" ? "EXAM" : s[0]}</span><span class="t">${esc(s[1])}</span><div>${esc(s[2])}</div>${s[3] ? `<div class="pg">📖 ${s[3]}</div>` : ""}</div>`;
-  });
-  h += `<div class="row" style="margin-top:10px">`;
-  if (info.f) h += `<a class="btn" href="#fiche/${info.f}">📚 Ouvrir la fiche</a>`;
-  if (info.h !== "0") h += `<button class="btn ${done[agSel] ? "ok" : "pri"}" id="tog">${done[agSel] ? "✓ Séance faite" : "Marquer « séance faite »"}</button>`;
-  h += `</div></div>`;
+  h += info.s.map(slotHTML).join("");
+  h += `<div class="acts">`;
+  if (info.f) h += `<a class="btn pri" href="#fiche/${esc(info.f)}">Ouvrir la fiche ${ic("arrow")}</a>`;
+  if (info.h !== "0") h += `<button class="btn${done[agSel] ? " ok" : ""}" id="tog">${done[agSel] ? ic("check") + " Séance faite" : "Marquer comme faite"}</button>`;
+  h += `</div></section>`;
   $("#detail").innerHTML = h;
-  if ($("#tog")) $("#tog").onclick = () => {
-    const d = store.get("done", {}); if (d[agSel]) delete d[agSel]; else d[agSel] = 1; store.set("done", d);
-    if (d[agSel]) toast("Bravo, séance cochée !"); viewAgenda();
-  };
+  $("#tog") && ($("#tog").onclick = () => { toggleDone(agSel); viewAgenda(); });
 }
 
 /* =========================================================
    2. FICHES
    ========================================================= */
-let fichFilter = "";
+let fichFilter = "", fichQ = "";
 function viewFiches() {
-  setTitle("Fiches");
-  let h = matChips(fichFilter, "fm") + `<div class="list">`;
-  DB.fiches.filter(f => !fichFilter || f.m === fichFilter || (f.m === "" && false)).forEach(f => {
-    const tags = f.m ? f.m.split(/\s+/).map(m => `<span class="tag ${m}">${m}</span>`).join("") : "";
-    h += `<a class="item" href="#fiche/${f.id}"><span class="d">${esc(f.d || "ℹ︎")}</span><span style="flex:1">${tags} ${esc(f.t)}</span><span class="mut">›</span></a>`;
-  });
-  h += `</div><p class="small mut">Les pages renvoient à tes PDF de cours (n° de page du PDF = n° imprimé). Les fiches des séances suivantes arriveront dans les prochaines mises à jour.</p>`;
-  V().innerHTML = h;
+  setTitle("Fiches", false, DB.fiches.length + " fiches de révision");
+  V().innerHTML = head("book", "c-violet", "Fiches de révision", "Une fiche par séance, avec les pages de tes PDF de cours.")
+    + `<div class="search">${ic("search")}<input type="search" id="fq" placeholder="Chercher une fiche…" value="${esc(fichQ)}" autocomplete="off"></div>`
+    + matChips(fichFilter, "fm") + `<div class="fgrid" id="fl"></div><p class="small mut">N° de page du PDF = n° imprimé en bas de page.</p>`;
+  drawFiches();
+  $("#fq").oninput = e => { fichQ = e.target.value; drawFiches(); };
   V().querySelectorAll("[data-fm]").forEach(b => b.onclick = () => { fichFilter = b.dataset.fm; viewFiches(); });
+}
+function drawFiches() {
+  const q = fichQ.trim().toLowerCase();
+  const l = DB.fiches.filter(f => (!fichFilter || (f.m || "").split(/\s+/).includes(fichFilter)) && (!q || f.t.toLowerCase().includes(q)));
+  $("#fl").innerHTML = l.map(f => {
+    const ms = f.m ? f.m.split(/\s+/) : [];
+    return `<a class="fcard ${ms[0] || ""}" href="#fiche/${esc(f.id)}">${ms.length ? matB(ms[0]) : bdg("info", "c-sky")}<div class="ft">${ms.length ? `<span>${ms.map(m => `<span class="tag ${m}">${m}</span>`).join("")}</span>` : ""}<b>${esc(f.t)}</b><small>${f.d ? "Séance du " + esc(f.d) : "Méthode"}</small></div>${ic("arrow")}</a>`;
+  }).join("") || `<div class="tile nothing">${bdg("search", "c-violet")}<span>Aucune fiche ne correspond.</span></div>`;
 }
 function viewFiche(id) {
   const f = DB.fiches.find(x => x.id === id);
   if (!f) { location.hash = "#fiches"; return; }
-  setTitle(f.t, true);
-  const i = DB.fiches.indexOf(f), prev = DB.fiches[i - 1], next = DB.fiches[i + 1];
-  V().innerHTML = `<article class="fiche">${f.html}</article><div class="grid2" style="margin-top:16px">${prev ? `<a class="btn" href="#fiche/${prev.id}">‹ ${esc(prev.t)}</a>` : "<span></span>"}${next ? `<a class="btn" href="#fiche/${next.id}">${esc(next.t)} ›</a>` : ""}</div>`;
+  setTitle(f.t, true, f.d ? "Séance du " + f.d : "Fiche");
+  const i = DB.fiches.indexOf(f), prev = DB.fiches[i - 1], next = DB.fiches[i + 1], ms = f.m ? f.m.split(/\s+/) : [];
+  V().innerHTML = `<div class="fhero">${ms.length ? matB(ms[0]) : bdg("info", "c-sky")}<div><b>${esc(ms.map(m => MATS[m] || m).join(" · ") || "Méthode")}</b><span>${f.d ? "Séance du " + esc(f.d) : "Fiche générale"}</span></div></div>`
+    + `<article class="fiche">${f.html}</article>`
+    + `<nav class="pn">${prev ? `<a class="tile" href="#fiche/${esc(prev.id)}"><span class="lab">${ic("back")} Précédente</span><b>${esc(prev.t)}</b></a>` : "<span></span>"}${next ? `<a class="tile r" href="#fiche/${esc(next.id)}"><span class="lab">Suivante ${ic("arrow")}</span><b>${esc(next.t)}</b></a>` : ""}</nav>`;
   V().querySelectorAll("a[href$='.html']").forEach(a => a.removeAttribute("href"));
 }
 
@@ -153,18 +277,21 @@ let cf = {m:"", ch:""}, sess = null;
 function cardState() { return store.get("leitner", {}); }
 function filteredCards() { return allCards().filter(c => (!cf.m || c.m === cf.m) && (!cf.ch || c.ch === cf.ch)); }
 function viewCartes() {
-  setTitle("Cartes mémoire");
+  setTitle("Cartes mémoire", false, "Répétition espacée");
   if (sess) return drawCard();
   const st = cardState(), t = today(), cards = filteredCards();
   const due = cards.filter(c => st[c.id] && st[c.id].d <= t), nouv = cards.filter(c => !st[c.id]);
   const cnt = [0,0,0,0,0,0]; cards.forEach(c => cnt[st[c.id] ? st[c.id].b : 0]++);
-  let h = matChips(cf.m, "cm");
+  const mx = Math.max(1, ...cnt);
+  let h = head("cards", "c-green", "Cartes mémoire", "Une carte sue monte d'une boîte (revue dans 1, 3, 7 puis 14 jours). Ratée, elle retourne en boîte 1.");
+  h += matChips(cf.m, "cm");
   if (cf.m && DB.mats[cf.m]) h += chips([["", "Tous les chapitres"], ...DB.mats[cf.m].chapitres.map(c => [c.id, c.t])], cf.ch, "cc");
-  h += `<div class="box"><div class="boxes"><div><b>${cnt[0]}</b>nouv.</div>${[1,2,3,4,5].map(b => `<div><b>${cnt[b]}</b>boîte ${b}</div>`).join("")}</div>
-  <p class="small mut" style="margin:10px 0 0">À revoir aujourd'hui : <b>${due.length}</b> · nouvelles : <b>${nouv.length}</b>. Une carte sue monte d'une boîte (revue dans 1, 3, 7 puis 14 jours) ; une carte ratée retourne en boîte 1.</p></div>`;
-  h += `<button class="btn big pri" id="start" ${cards.length ? "" : "disabled"}>▶ Session de ${Math.min(SESSION, cards.length)} cartes</button>`;
-  h += `<p class="small mut">Priorité : d'abord les cartes à revoir, puis les nouvelles qui tombent le plus souvent aux annales.</p>`;
-  if (cards.length) h += `<button class="btn sm" id="reset">Remettre ces cartes à zéro</button>`;
+  h += `<section class="tile"><div class="kpi">${bdg("refresh", "c-green", "l")}<div class="big">${due.length}<small>à revoir aujourd'hui</small></div></div>`;
+  h += `<div class="boxes">${cnt.map((v, b) => `<div><b>${v}</b><i style="height:${Math.round(v / mx * 85)}%"></i>${b ? "boîte " + b : "nouv."}</div>`).join("")}</div>`;
+  h += `<p class="small mut" style="margin:10px 0 0">${nouv.length} nouvelle${nouv.length > 1 ? "s" : ""} · ${cards.length} carte${cards.length > 1 ? "s" : ""} en tout</p></section>`;
+  h += `<button class="btn big pri" id="start" ${cards.length ? "" : "disabled"}>${ic("play")} Session de ${Math.min(SESSION, cards.length)} cartes</button>`;
+  h += `<p class="small mut center">D'abord les cartes à revoir, puis les nouvelles qui tombent le plus aux annales.</p>`;
+  if (cards.length) h += `<div class="center"><button class="btn sm" id="reset">${ic("refresh")} Remettre ces cartes à zéro</button></div>`;
   V().innerHTML = h;
   V().querySelectorAll("[data-cm]").forEach(b => b.onclick = () => { cf = {m:b.dataset.cm, ch:""}; viewCartes(); });
   V().querySelectorAll("[data-cc]").forEach(b => b.onclick = () => { cf.ch = b.dataset.cc; viewCartes(); });
@@ -175,7 +302,7 @@ function startSession(due, nouv, cards) {
   const st = cardState();
   let pick = shuffle(due).sort((a, b) => st[a.id].b - st[b.id].b);
   if (pick.length < SESSION) pick = pick.concat(shuffle(nouv).sort((a, b) => (a.prio || 2) - (b.prio || 2)).slice(0, SESSION - pick.length));
-  if (pick.length < SESSION) { // tout est à jour : on avance les cartes les moins sûres
+  if (pick.length < SESSION) {
     const ids = new Set(pick.map(c => c.id));
     pick = pick.concat(shuffle(cards.filter(c => !ids.has(c.id))).sort((a, b) => (st[a.id]?.b || 0) - (st[b.id]?.b || 0)).slice(0, SESSION - pick.length));
   }
@@ -185,18 +312,19 @@ function startSession(due, nouv, cards) {
 function drawCard() {
   const c = sess.list[sess.i];
   if (!c) {
-    V().innerHTML = `<div class="box" style="text-align:center"><div class="score">${sess.ok} / ${sess.list.length}</div><p>cartes sues dès le premier coup.</p></div><button class="btn big pri" id="again">Nouvelle session</button><button class="btn big" id="stop" style="margin-top:8px">Retour</button>`;
+    const pct = sess.list.length ? Math.round(sess.ok / sess.list.length * 100) : 0;
+    V().innerHTML = `<section class="tile center">${bdg("trophy", "g", "l")}<div class="score">${sess.ok} / ${sess.list.length}</div><p class="mut">${pct === 100 ? "Sans faute !" : "cartes sues dès le premier coup."}</p></section><button class="btn big pri" id="again">${ic("play")} Nouvelle session</button><button class="btn big" id="stop" style="margin-top:8px">Retour</button>`;
     sess = null;
     $("#again").onclick = () => { viewCartes(); $("#start")?.click(); };
     $("#stop").onclick = viewCartes; return;
   }
   const st = cardState()[c.id];
-  V().innerHTML = `<div class="row" style="justify-content:space-between"><span class="mut small">Carte ${sess.i + 1} / ${sess.list.length}</span><button class="btn sm" id="quit">Arrêter</button></div>
+  V().innerHTML = `<div class="prog-top"><span>${sess.i + 1} / ${sess.list.length}</span><div class="bar"><i style="width:${sess.i / sess.list.length * 100}%"></i></div><button class="btn sm" id="quit">${ic("x")} Arrêter</button></div>
   <div class="flash ${c.m}" id="fl"><div class="in">
-    <div class="face"><div class="meta"><span class="tag ${c.m}">${c.m}</span>${esc(chapName(c.m, c.ch))} · ${st ? "boîte " + st.b : "nouvelle"}</div><div class="q">${c.r}</div><div class="hint">Touchez pour retourner</div></div>
-    <div class="face back"><div class="meta"><span class="tag ${c.m}">${c.m}</span>${esc(chapName(c.m, c.ch))}</div><div class="a">${c.v}</div><div class="pg">📖 ${esc(c.p)}</div></div>
+    <div class="face"><div class="meta">${matB(c.m, "s")}<span>${esc(chapName(c.m, c.ch))} · ${st ? "boîte " + st.b : "nouvelle"}</span></div><div class="q">${c.r}</div><div class="hint">${ic("flip")} Touche pour retourner</div></div>
+    <div class="face back"><div class="meta">${matB(c.m, "s")}<span>${esc(chapName(c.m, c.ch))}</span></div><div class="a">${c.v}</div>${PG(esc(c.p))}</div>
   </div></div>
-  <div class="grid2" id="ans" style="visibility:hidden"><button class="btn big ko" id="no">✗ À revoir</button><button class="btn big ok" id="yes">✓ Je savais</button></div>`;
+  <div class="grid2" id="ans" style="visibility:hidden"><button class="btn big ko" id="no">${ic("x")} À revoir</button><button class="btn big ok" id="yes">${ic("check")} Je savais</button></div>`;
   $("#fl").onclick = () => { $("#fl").classList.toggle("flip"); $("#ans").style.visibility = "visible"; };
   $("#quit").onclick = () => { sess = null; viewCartes(); };
   $("#yes").onclick = () => answerCard(c, true);
@@ -216,21 +344,20 @@ function answerCard(c, ok) {
    ========================================================= */
 let qf = {m:"", ch:"", n:10, mode:"tout"}, quiz = null;
 function viewQcm() {
-  setTitle("QCM");
+  setTitle("QCM", false, "Style des annales 2023-2026");
   if (quiz) return drawQ();
-  const qs = allQ(), stat = store.get("qstat", {});
-  let h = matChips(qf.m, "qm");
-  if (qf.m && DB.mats[qf.m]) h += chips([["", "Tous les chapitres"], ...DB.mats[qf.m].chapitres.map(c => [c.id, c.t])], qf.ch, "qc");
-  h += chips([["10", "10 questions"], ["20", "20 questions"], ["0", "Toutes"]], String(qf.n), "qn");
-  h += chips([["tout", "Toutes les questions"], ["rate", "Celles que j'ai ratées"], ["new", "Jamais faites"]], qf.mode, "qmode");
+  let h = head("qcm", "c-amber", "QCM", "Chaque correction donne l'explication et la page du cours. Pas de calculatrice en Finance : pose le calcul.");
+  h += `<section class="tile setup">` + field("Matière", matChips(qf.m, "qm"));
+  if (qf.m && DB.mats[qf.m]) h += field("Chapitre", chips([["", "Tous les chapitres"], ...DB.mats[qf.m].chapitres.map(c => [c.id, c.t])], qf.ch, "qc"));
+  h += field("Nombre", chips([["10", "10 questions"], ["20", "20 questions"], ["0", "Toutes"]], String(qf.n), "qn"));
+  h += field("Questions", chips([["tout", "Toutes"], ["rate", "Celles que j'ai ratées"], ["new", "Jamais faites"]], qf.mode, "qmode"));
   const pool = qPool();
-  h += `<button class="btn big pri" id="go" ${pool.length ? "" : "disabled"}>▶ Commencer (${qf.n ? Math.min(qf.n, pool.length) : pool.length} questions)</button>`;
-  h += `<p class="small mut">Style des annales 2023-2026. Chaque correction donne l'explication et la page du cours. Rappel : pas de calculatrice en Finance, « posez le calcul ».</p>`;
+  h += `<button class="btn big pri" id="go" ${pool.length ? "" : "disabled"}>${ic("play")} Commencer · ${qf.n ? Math.min(qf.n, pool.length) : pool.length} questions</button></section>`;
   const hist = store.get("qhist", []);
   if (hist.length) {
     const byM = {}; hist.forEach(x => { (byM[x.m] = byM[x.m] || []).push(x.s / x.n); });
-    h += `<h3>Moyennes</h3><div class="row">` + Object.entries(byM).map(([m, a]) => `<span class="box" style="margin:0;padding:8px 12px"><span class="tag ${m}">${m || "Tout"}</span> ${Math.round(a.reduce((p, c) => p + c, 0) / a.length * 100)} % <span class="mut small">(${a.length} quiz)</span></span>`).join("") + `</div>`;
-    h += `<h3>Historique</h3><table class="hist"><tr><th>Date</th><th>Matière</th><th>Score</th></tr>` + hist.slice(-25).reverse().map(x => `<tr><td>${esc(x.d)}</td><td>${x.m ? `<span class="tag ${x.m}">${x.m}</span>` : "Tout"} ${esc(x.ch ? chapName(x.m, x.ch) : "")}</td><td><b>${x.s}/${x.n}</b></td></tr>`).join("") + `</table>`;
+    h += `<h3 class="sec">Mes moyennes</h3><div class="avgs">` + Object.entries(byM).map(([m, a]) => { const p = Math.round(a.reduce((s, c) => s + c, 0) / a.length * 100); return `<div class="tile">${donut(p, p + "%", a.length + " quiz", 96)}<span class="tag ${m || "OFF"}">${m ? MATS[m] || m : "Toutes"}</span></div>`; }).join("") + `</div>`;
+    h += `<h3 class="sec">Historique</h3><section class="tile"><table class="hist"><tr><th>Date</th><th>Matière</th><th>Score</th></tr>` + hist.slice(-25).reverse().map(x => `<tr><td>${esc(x.d)}</td><td>${x.m ? `<span class="tag ${x.m}">${x.m}</span>` : "Toutes"} ${esc(x.ch ? chapName(x.m, x.ch) : "")}</td><td><b>${x.s}/${x.n}</b></td></tr>`).join("") + `</table></section>`;
   }
   V().innerHTML = h;
   const on = (a, f) => V().querySelectorAll(`[data-${a}]`).forEach(b => b.onclick = () => { f(b.dataset[a]); viewQcm(); });
@@ -249,10 +376,9 @@ function qPool() {
 function drawQ() {
   const q = quiz.list[quiz.i];
   if (!q) return endQuiz();
-  let h = `<div class="row" style="justify-content:space-between"><span class="mut small">Question ${quiz.i + 1} / ${quiz.list.length} · score ${quiz.s}</span><button class="btn sm" id="quit">Arrêter</button></div>
-  <div class="bar"><i style="width:${quiz.i / quiz.list.length * 100}%"></i></div>
-  <div class="box"><div class="small mut"><span class="tag ${q.m}">${q.m}</span>${esc(chapName(q.m, q.ch))}</div><p style="font-weight:700;font-size:1.08rem;margin:8px 0 0">${esc(q.q)}</p></div>`;
-  q.order.forEach((oi, k) => h += `<button class="opt" data-i="${oi}"><b>${"ABCD"[k]}.</b> ${esc(q.o[oi])}</button>`);
+  let h = `<div class="prog-top"><span>${quiz.i + 1} / ${quiz.list.length}</span><div class="bar"><i style="width:${quiz.i / quiz.list.length * 100}%"></i></div><button class="btn sm" id="quit">${ic("x")} Arrêter</button></div>
+  <section class="tile qcard" style="margin-top:14px"><div class="row">${matB(q.m, "s")}<span class="small mut">${esc(chapName(q.m, q.ch))} · score ${quiz.s}</span></div><p>${esc(q.q)}</p></section>`;
+  q.order.forEach((oi, k) => h += `<button class="opt" data-i="${oi}"><span class="k">${"ABCD"[k]}</span><span>${esc(q.o[oi])}</span></button>`);
   h += `<div id="fb"></div>`;
   V().innerHTML = h;
   $("#quit").onclick = () => { if (quiz.i === 0 || confirm("Arrêter ce quiz ? Le score ne sera pas enregistré.")) { quiz = null; viewQcm(); } };
@@ -265,9 +391,9 @@ function answerQ(q, i) {
   if (ok) quiz.s++; else quiz.wrong.push(q);
   V().querySelectorAll(".opt").forEach(b => { const v = +b.dataset.i; b.disabled = true; if (v === q.a) b.classList.add("good"); else if (v === i) b.classList.add("bad"); });
   const src = q.src && q.src !== "[proposition personnelle]" ? " · Source : " + esc(q.src) : (q.src ? " · " + esc(q.src) : "");
-  $("#fb").innerHTML = `<div class="expl"><b>${ok ? "✓ Bonne réponse" : "✗ Raté"}.</b> ${esc(q.e)}<div class="pg">📖 ${esc(q.p)}${src}</div></div>
-  <div class="grid2">${ok ? "<span></span>" : `<button class="btn" id="toErr">📝 Au carnet</button>`}<button class="btn pri" id="next">${quiz.i + 1 < quiz.list.length ? "Suivante ›" : "Voir le score"}</button></div>`;
-  $("#next").onclick = () => { quiz.i++; quiz.answered = false; drawQ(); };
+  $("#fb").innerHTML = `<div class="expl"><b>${ok ? "Bonne réponse." : "Raté."}</b> ${esc(q.e)}${PG(esc(q.p) + src)}</div>
+  <div class="grid2">${ok ? "<span></span>" : `<button class="btn" id="toErr">${ic("plus")} Au carnet</button>`}<button class="btn pri" id="next">${quiz.i + 1 < quiz.list.length ? "Suivante" : "Voir le score"} ${ic("arrow")}</button></div>`;
+  $("#next").onclick = () => { quiz.i++; quiz.answered = false; drawQ(); window.scrollTo(0, 0); };
   $("#toErr") && ($("#toErr").onclick = () => { addErr({m:q.m, sujet:chapName(q.m, q.ch) + " (QCM)", rate:q.q + " → j'ai répondu : " + q.o[i], bonne:q.o[q.a] + ". " + q.e + " (" + q.p + ")"}); $("#toErr").disabled = true; toast("Ajouté au carnet d'erreurs"); });
   $("#fb").scrollIntoView({behavior:"smooth", block:"nearest"});
 }
@@ -276,8 +402,8 @@ function endQuiz() {
   const hist = store.get("qhist", []); const d = new Date();
   hist.push({d: pad(d.getDate()) + "/" + pad(d.getMonth() + 1) + " " + pad(d.getHours()) + "h" + pad(d.getMinutes()), m: qf.m, ch: qf.ch, s: z.s, n: z.list.length});
   store.set("qhist", hist.slice(-200));
-  let h = `<div class="box" style="text-align:center"><div class="score">${z.s} / ${z.list.length}</div><p>${z.s === z.list.length ? "Parfait !" : z.s / z.list.length >= .7 ? "Très bien, continue." : "Relis les explications ci-dessous et refais un quiz « celles que j'ai ratées »."}</p></div>`;
-  if (z.wrong.length) h += `<h3>À retenir</h3>` + z.wrong.map(q => `<div class="box"><b>${esc(q.q)}</b><div class="expl">${esc(q.o[q.a])}. ${esc(q.e)}<div class="pg">📖 ${esc(q.p)}</div></div></div>`).join("");
+  let h = `<section class="tile center">${bdg("trophy", "g", "l")}<div class="score">${z.s} / ${z.list.length}</div><p class="mut">${z.s === z.list.length ? "Parfait !" : z.s / z.list.length >= .7 ? "Très bien, continue." : "Relis les explications ci-dessous puis refais un quiz « celles que j'ai ratées »."}</p></section>`;
+  if (z.wrong.length) h += `<h3 class="sec">À retenir</h3>` + z.wrong.map(q => `<section class="tile"><div class="row">${matB(q.m, "s")}<b>${esc(q.q)}</b></div><div class="expl">${esc(q.o[q.a])}. ${esc(q.e)}${PG(esc(q.p))}</div></section>`).join("");
   h += `<button class="btn big pri" id="back2">Retour aux QCM</button>`;
   V().innerHTML = h; $("#back2").onclick = viewQcm;
 }
@@ -288,22 +414,21 @@ function endQuiz() {
 let ef = "";
 function addErr(e) { const l = store.get("err", []); l.push({id: Date.now() + "" + Math.random().toString(36).slice(2, 6), d: today(), rev: 0, ...e}); store.set("err", l); }
 function viewErreurs() {
-  setTitle("Carnet d'erreurs");
-  const list = store.get("err", []).filter(e => !ef || e.m === ef).slice().reverse();
-  let h = `<details class="box" id="addBox"><summary style="font-weight:700;cursor:pointer;min-height:32px">➕ Ajouter une erreur</summary>
+  setTitle("Carnet d'erreurs", false, "Relis-les avant l'examen");
+  const all = store.get("err", []), list = all.filter(e => !ef || e.m === ef).slice().reverse();
+  let h = head("err", "c-pink", "Carnet d'erreurs", `${all.length} erreur${all.length > 1 ? "s" : ""} notée${all.length > 1 ? "s" : ""}. Touche « Voir la bonne réponse », puis « Revue ».`);
+  h += `<details class="tile addbox" id="addBox"><summary>${bdg("plus", "g", "s")}Ajouter une erreur</summary>
     <label>Matière</label><select id="em">${Object.entries(MATS).map(([k, v]) => `<option value="${k}">${v}</option>`).join("")}</select>
     <label>Sujet</label><input type="text" id="es" placeholder="ex. Sensibilité d'une obligation, annale 2025">
     <label>Ce que j'ai raté</label><textarea id="er"></textarea>
     <label>La bonne réponse</label><textarea id="eb"></textarea>
-    <button class="btn big pri" id="esave" style="margin-top:10px">Enregistrer</button></details>`;
+    <button class="btn big pri" id="esave" style="margin-top:14px">Enregistrer</button></details>`;
   h += matChips(ef, "ef");
-  h += `<p class="small mut">${list.length} erreur(s). Relis-les avant l'examen : touche « Voir la bonne réponse », puis « Revue ✓ ».</p>`;
-  list.forEach(e => {
-    h += `<div class="box err ${e.m}"><div class="row" style="justify-content:space-between"><span><span class="tag ${e.m}">${e.m}</span><b>${esc(e.sujet || "(sans sujet)")}</b></span><span class="mut small">${esc(e.d)}${e.rev ? " · revue " + e.rev + "×" : ""}</span></div>
-      <p style="margin:8px 0">❌ ${esc(e.rate)}</p>
-      <details><summary class="small" style="cursor:pointer;font-weight:600;min-height:32px">Voir la bonne réponse</summary><div class="ans">✅ ${esc(e.bonne)}</div></details>
-      <div class="row" style="margin-top:8px"><button class="btn sm ok" data-rev="${e.id}">Revue ✓</button><button class="btn sm" data-del="${e.id}">Supprimer</button></div></div>`;
-  });
+  if (!list.length) h += `<section class="tile nothing">${bdg("check", "c-green", "l")}<span>Aucune erreur ici. Les questions ratées en QCM peuvent être ajoutées d'un geste.</span></section>`;
+  h += `<div class="egrid">` + list.map(e => `<section class="tile err ${e.m}"><div class="eh"><div class="row">${matB(e.m, "s")}<b>${esc(e.sujet || "(sans sujet)")}</b></div><span class="small mut">${esc(e.d)}${e.rev ? " · revue " + e.rev + "×" : ""}</span></div>
+      <p style="margin:10px 0 0">${esc(e.rate)}</p>
+      <details><summary>Voir la bonne réponse</summary><div class="ans">${esc(e.bonne)}</div></details>
+      <div class="row" style="margin-top:10px"><button class="btn sm ok" data-rev="${e.id}">${ic("check")} Revue</button><button class="btn sm" data-del="${e.id}">${ic("trash")} Supprimer</button></div></section>`).join("") + `</div>`;
   V().innerHTML = h;
   if (ef) $("#em").value = ef;
   $("#esave").onclick = () => {
@@ -320,25 +445,28 @@ function viewErreurs() {
    6. CHRONO D'EXAMEN
    ========================================================= */
 let tick = null, wake = null, audio = null;
+const RING = 2 * Math.PI * 54;
 function stopChronoTick() { clearInterval(tick); tick = null; }
 function chronoState() { return store.get("chrono", null); }
 function remaining(c) { return c.paused != null ? c.paused : Math.max(0, c.end - Date.now()); }
 function fmtT(ms) { const s = Math.ceil(ms / 1000), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), ss = s % 60; return (h ? h + ":" + pad(m) : m) + ":" + pad(ss); }
 function viewChrono() {
-  setTitle("Chrono d'examen");
+  setTitle("Chrono d'examen", false, "Épreuve blanche");
   const c = chronoState();
   if (!c) {
-    V().innerHTML = `<p class="mut">Choisis la durée. Une alerte sonne (et vibre) à 15 minutes de la fin.</p>
-    <div class="grid2"><button class="btn big pri" data-min="180">3 h<br><span class="small">épreuve entière</span></button><button class="btn big pri" data-min="105">1 h 45<br><span class="small">un gros dossier</span></button>
-    <button class="btn big pri" data-min="60">1 h<br><span class="small">un dossier</span></button><button class="btn big" id="free">Durée libre</button></div>
-    <div id="freeBox" hidden class="box"><label>Durée en minutes</label><input type="number" id="fmin" min="1" max="600" value="90" inputmode="numeric"><button class="btn big pri" id="fgo" style="margin-top:10px">Démarrer</button></div>
-    <p class="small mut">Conseil : laisse l'écran allumé pendant l'épreuve blanche (l'appli essaie de l'empêcher de s'éteindre). Si l'écran se verrouille, le temps continue d'être compté.</p>`;
+    V().innerHTML = head("clock", "c-sky", "Chrono d'examen", "Une alerte sonne et vibre à 15 minutes de la fin.")
+    + `<div class="presets"><button class="preset main" data-min="180">${bdg("cap", "g")}<b>3 h</b><span>Épreuve entière, en conditions réelles</span></button>
+    <button class="preset" data-min="105">${bdg("bolt", "c-violet", "s")}<b>1 h 45</b><span>Un gros dossier</span></button>
+    <button class="preset" data-min="60">${bdg("clock", "c-green", "s")}<b>1 h</b><span>Un dossier</span></button></div>
+    <section class="tile" style="margin-top:12px"><label style="margin-top:0">Durée libre, en minutes</label><div class="row" style="flex-wrap:nowrap"><input type="number" id="fmin" min="1" max="600" value="90" inputmode="numeric"><button class="btn pri" id="fgo">${ic("play")} Go</button></div></section>
+    <p class="small mut center">Laisse l'écran allumé pendant l'épreuve blanche. Si l'écran se verrouille, le temps continue d'être compté.</p>`;
     V().querySelectorAll("[data-min]").forEach(b => b.onclick = () => startChrono(+b.dataset.min));
-    $("#free").onclick = () => { $("#freeBox").hidden = false; $("#fmin").focus(); };
     $("#fgo").onclick = () => { const m = +$("#fmin").value; if (m > 0) startChrono(m); };
     return;
   }
-  V().innerHTML = `<div class="box" style="text-align:center"><div class="mut">Épreuve de ${fmtT(c.total)}</div><div class="clock" id="clk"></div><div class="bar"><i id="cbar"></i></div><div id="cmsg" style="margin-top:12px"></div></div>
+  V().innerHTML = `<section class="tile center"><span class="lab">Épreuve de ${fmtT(c.total)}</span>
+    <div class="clockwrap" id="cw"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" class="trk"/><circle cx="60" cy="60" r="54" class="val" id="cring" stroke-dasharray="${RING.toFixed(1)}"/></svg><div class="c"><div class="clock" id="clk"></div><span class="small mut" id="cstate"></span></div></div>
+    <div id="cmsg"></div></section>
   <div class="grid2"><button class="btn big pri" id="pp"></button><button class="btn big" id="cstop">Terminer</button></div>`;
   $("#pp").onclick = () => { const c = chronoState(); if (c.paused != null) { c.end = Date.now() + c.paused; c.paused = null; keepAwake(); } else { c.paused = remaining(c); } store.set("chrono", c); drawClock(); };
   $("#cstop").onclick = () => { if (!confirm("Arrêter le chrono ?")) return; store.set("chrono", null); releaseWake(); viewChrono(); };
@@ -352,14 +480,15 @@ function startChrono(min) {
 }
 function drawClock() {
   const c = chronoState(); if (!c || !$("#clk")) return;
-  const r = remaining(c);
+  const r = remaining(c), warn = r <= 15 * 60000;
   $("#clk").textContent = fmtT(r);
-  $("#clk").classList.toggle("warn", r <= 15 * 60000);
-  $("#cbar").style.width = (100 - r / c.total * 100) + "%";
-  $("#pp").textContent = c.paused != null ? "▶ Reprendre" : "⏸ Pause";
-  if (!c.a15 && r <= 15 * 60000 && r > 0) { c.a15 = true; store.set("chrono", c); ring("Plus que 15 minutes ! Relis-toi et termine les calculs posés."); }
+  $("#clk").classList.toggle("warn", warn); $("#cw").classList.toggle("warn", warn);
+  $("#cring").style.strokeDashoffset = (RING * (1 - r / c.total)).toFixed(1);
+  $("#pp").innerHTML = c.paused != null ? ic("play") + " Reprendre" : ic("pause") + " Pause";
+  $("#cstate").textContent = r <= 0 ? "terminé" : c.paused != null ? "en pause" : "restant";
+  if (!c.a15 && warn && r > 0) { c.a15 = true; store.set("chrono", c); ring("Plus que 15 minutes ! Relis-toi et termine les calculs posés."); }
   if (!c.a0 && r <= 0) { c.a0 = true; store.set("chrono", c); ring("Temps écoulé : pose ton stylo."); releaseWake(); }
-  $("#cmsg").innerHTML = r <= 0 ? `<div class="alert15">⏰ Temps écoulé</div>` : r <= 15 * 60000 ? `<div class="alert15">⚠️ Moins de 15 minutes</div>` : c.paused != null ? `<span class="mut">En pause</span>` : "";
+  $("#cmsg").innerHTML = r <= 0 ? `<div class="alert15">Temps écoulé</div>` : warn ? `<div class="alert15">Moins de 15 minutes</div>` : "";
 }
 function ring(msg) {
   toast(msg);
@@ -395,41 +524,43 @@ function importCode(code) {
   return obj.date;
 }
 function viewReglages() {
-  setTitle("Réglages", true);
+  setTitle("Réglages", true, "Progression, affichage, installation");
   const th = localStorage.getItem(PREFIX + "theme") || "auto";
   const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
   const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
   const nC = allCards().length, nQ = allQ().length;
-  V().innerHTML = `<h2>Ma progression</h2>
-  <div class="box"><p style="margin-top:0">Ta progression (séances, cartes, QCM, carnet) est enregistrée <b>sur cet appareil uniquement</b>. Pour la passer du téléphone au PC (ou l'inverse) :</p>
-  <ol class="small"><li>sur l'appareil de départ : « Exporter », puis colle le code dans un message à toi-même ;</li><li>sur l'autre appareil : colle le code ci-dessous, puis « Importer ».</li></ol>
-  <button class="btn big pri" id="exp">⬆ Exporter ma progression</button>
-  <textarea id="code" placeholder="Le code apparaît ici, ou colle ici un code à importer" style="margin-top:10px;font-family:monospace;font-size:.8rem"></textarea>
-  <div class="grid2" style="margin-top:8px"><button class="btn" id="copy">Copier</button><button class="btn" id="imp">⬇ Importer</button></div>
-  <p class="small mut">L'import remplace la progression de cet appareil.</p></div>
-  <h2>Affichage</h2>${chips([["auto", "Automatique"], ["light", "Clair"], ["dark", "Sombre"]], th, "th")}
-  <h2>Installer sur le téléphone</h2><div class="box">${standalone ? "✓ L'appli est installée." :
-    installEvt ? `<button class="btn big pri" id="inst">📲 Installer l'appli</button>` :
-    ios ? "Sur iPhone : ouvre ce site dans <b>Safari</b>, touche le bouton <b>Partager</b> (carré avec une flèche), puis <b>« Sur l'écran d'accueil »</b>." :
-    "Sur Android (Chrome) : menu <b>⋮</b> puis <b>« Installer l'application »</b> ou « Ajouter à l'écran d'accueil »."}
-  <p class="small mut">Une fois ouverte une première fois, l'appli marche sans connexion.</p></div>
-  <h2>À propos</h2><p class="small mut">Version ${APP_VERSION} · ${nC} cartes · ${nQ} questions · ${DB.fiches.length} fiches. Contenu : fiches reformulées à partir des cours et des corrigés, avec les numéros de pages ; ce qui ne vient pas des cours est marqué [proposition personnelle].</p>
-  <button class="btn sm" id="upd">Rechercher une mise à jour</button>`;
+  V().innerHTML = head("gear", "", "Réglages", "")
+  + `<section class="tile set"><div class="th">${bdg("refresh", "c-blue", "s")}<h3>Ma progression</h3></div>
+  <p style="margin-top:0">Séances, cartes, QCM et carnet sont enregistrés <b>sur cet appareil uniquement</b>. Pour passer du téléphone au PC (ou l'inverse) :</p>
+  <ol class="small mut"><li>sur l'appareil de départ : « Exporter », puis envoie-toi le code par message ;</li><li>sur l'autre appareil : colle le code ci-dessous, puis « Importer ».</li></ol>
+  <button class="btn big pri" id="exp">${ic("up")} Exporter ma progression</button>
+  <textarea id="code" placeholder="Le code apparaît ici, ou colle ici un code à importer" style="margin-top:10px;font-family:var(--mono);font-size:.78rem"></textarea>
+  <div class="grid2" style="margin-top:8px"><button class="btn" id="copy">${ic("copy")} Copier</button><button class="btn" id="imp">${ic("down")} Importer</button></div>
+  <p class="small mut" style="margin-bottom:0">L'import remplace la progression de cet appareil.</p></section>
+  <section class="tile set"><div class="th">${bdg("moon", "c-violet", "s")}<h3>Affichage</h3></div><div class="seg">${[["auto", "Automatique"], ["light", "Clair"], ["dark", "Sombre"]].map(([v, l]) => `<button class="chip${v === th ? " on" : ""}" data-th="${v}">${l}</button>`).join("")}</div></section>
+  <section class="tile set"><div class="th">${bdg("phone", "c-green", "s")}<h3>Installer sur le téléphone</h3></div>${standalone ? "L'appli est installée." :
+    installEvt ? `<button class="btn big pri" id="inst">${ic("down")} Installer l'appli</button>` :
+    ios ? "Sur iPhone : ouvre ce site dans <b>Safari</b>, touche <b>Partager</b> (carré avec une flèche), puis <b>« Sur l'écran d'accueil »</b>." :
+    "Sur Android (Chrome) : menu <b>⋮</b> puis <b>« Installer l'application »</b>."}
+  <p class="small mut" style="margin-bottom:0">Une fois ouverte une première fois, l'appli marche sans connexion.</p></section>
+  <section class="tile set"><div class="th">${bdg("info", "c-sky", "s")}<h3>À propos</h3></div><p class="small mut" style="margin-top:0">Version ${APP_VERSION} · ${nC} cartes · ${nQ} questions · ${DB.fiches.length} fiches. Fiches reformulées à partir des cours et des corrigés, avec les numéros de pages ; ce qui ne vient pas des cours est marqué [proposition personnelle].</p>
+  <button class="btn sm" id="upd">${ic("refresh")} Rechercher une mise à jour</button></section>`;
   $("#exp").onclick = () => { $("#code").value = exportCode(); $("#code").select(); toast("Code prêt : copie-le"); };
   $("#copy").onclick = async () => { const v = $("#code").value || exportCode(); $("#code").value = v; try { await navigator.clipboard.writeText(v); toast("Code copié"); } catch (e) { $("#code").select(); document.execCommand("copy"); toast("Code copié"); } };
-  $("#imp").onclick = () => { const v = $("#code").value; if (!v.trim()) { toast("Colle d'abord un code"); return; } if (!confirm("Remplacer la progression de cet appareil par celle du code ?")) return; try { const d = importCode(v); toast("Progression importée (" + (d ? d.slice(0, 10) : "") + ")"); setTimeout(() => location.hash = "#agenda", 600); } catch (e) { alert(e.message || "Code invalide"); } };
-  V().querySelectorAll("[data-th]").forEach(b => b.onclick = () => { localStorage.setItem(PREFIX + "theme", b.dataset.th); if (b.dataset.th === "auto") delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = b.dataset.th; viewReglages(); });
+  $("#imp").onclick = () => { const v = $("#code").value; if (!v.trim()) { toast("Colle d'abord un code"); return; } if (!confirm("Remplacer la progression de cet appareil par celle du code ?")) return; try { const d = importCode(v); toast("Progression importée (" + (d ? d.slice(0, 10) : "") + ")"); setTimeout(() => location.hash = "#accueil", 600); } catch (e) { alert(e.message || "Code invalide"); } };
+  V().querySelectorAll("[data-th]").forEach(b => b.onclick = () => { localStorage.setItem(PREFIX + "theme", b.dataset.th); if (b.dataset.th === "auto") delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = b.dataset.th; themeUI(); viewReglages(); });
   $("#inst") && ($("#inst").onclick = async () => { installEvt.prompt(); await installEvt.userChoice; installEvt = null; viewReglages(); });
-  $("#upd").onclick = async () => { try { const r = await navigator.serviceWorker.getRegistration(); await r?.update(); toast("Vérifié. Si une mise à jour existe, elle s'appliquera au prochain lancement."); } catch (e) { toast("Impossible hors ligne"); } };
+  $("#upd").onclick = async () => { try { const r = await navigator.serviceWorker.getRegistration(); await r?.update(); toast("Vérifié. Une mise à jour éventuelle s'appliquera au prochain lancement."); } catch (e) { toast("Impossible hors ligne"); } };
 }
 
 /* ---------- démarrage ---------- */
 function netState() { $("#offline").hidden = navigator.onLine; }
 window.addEventListener("online", netState); window.addEventListener("offline", netState);
 window.addEventListener("hashchange", route);
+matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", themeUI);
 (async () => {
-  netState();
-  try { await loadData(); } catch (e) { V().innerHTML = `<div class="box">Impossible de charger les données. Ouvre l'appli une première fois avec une connexion internet.</div>`; return; }
+  buildNav(); themeUI(); netState();
+  try { await loadData(); } catch (e) { V().innerHTML = `<section class="tile">Impossible de charger les données. Ouvre l'appli une première fois avec une connexion internet.</section>`; return; }
   route();
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("sw.js").then(reg => {

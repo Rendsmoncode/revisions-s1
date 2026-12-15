@@ -4,43 +4,43 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Révisions S1</title>
-<meta name="description" content="Révisions des partiels du S1 : agenda, fiches, cartes mémoire, QCM, carnet d'erreurs, chrono.">
-<meta name="theme-color" content="#06070c">
-<meta name="robots" content="noindex">
+<meta name="description" content="Révisions du semestre 1 du Master CCA : agenda, fiches, cartes mémoire, QCM, carnet d'erreurs et chrono d'examen. Marche hors ligne.">
+<meta name="theme-color" content="#05060b">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Révisions S1">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="css/app.css">
-<link rel="stylesheet" href="css/glass.css">
-<script>try{var t=localStorage.getItem("rs1.theme");if(t&&t!=="auto")document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{var t=localStorage.getItem("rs1.theme");if(!t)document.documentElement.dataset.theme="dark";else if(t!=="auto")document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="dark"}</script>
 </head>
 <body>
-<header id="top">
-  <button id="back" class="icon" hidden aria-label="Retour">←</button>
-  <h1 id="title">Révisions S1</h1>
-  <span id="offline" class="pill" hidden>hors ligne</span>
-  <button id="themebtn" class="icon" aria-label="Mode clair ou sombre">◐</button>
-  <button id="gear" class="icon" aria-label="Réglages et progression">⚙︎</button>
-</header>
-<main id="view" tabindex="-1"></main>
-<nav id="tabs">
-  <a href="#agenda" data-r="agenda"><span>📅</span>Agenda</a>
-  <a href="#fiches" data-r="fiches"><span>📚</span>Fiches</a>
-  <a href="#cartes" data-r="cartes"><span>🃏</span>Cartes</a>
-  <a href="#qcm" data-r="qcm"><span>✅</span>QCM</a>
-  <a href="#erreurs" data-r="erreurs"><span>📝</span>Erreurs</a>
-  <a href="#chrono" data-r="chrono"><span>⏱️</span>Chrono</a>
-</nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7cc4ff"/><stop offset=".55" stop-color="#b197fc"/><stop offset="1" stop-color="#63e6be"/></linearGradient>
+</defs></svg>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<aside id="side">
+  <a class="brand" href="#accueil"><span class="logo" id="logo1"></span><span class="bt"><b>Révisions S1</b><small>Master CCA</small></span></a>
+  <nav id="sidenav"></nav>
+  <div id="sidefoot"></div>
+</aside>
+<div class="app">
+  <header id="top">
+    <button id="back" class="icon" hidden aria-label="Retour"></button>
+    <span class="logo sm" id="logo2"></span>
+    <div class="ttl"><span id="sub"></span><h1 id="title">Révisions S1</h1></div>
+    <span id="offline" class="pill" hidden>hors ligne</span>
+    <button id="themebtn" class="icon" aria-label="Mode clair ou sombre"></button>
+    <button id="gear" class="icon" aria-label="Réglages et progression"></button>
+  </header>
+  <main id="view" tabindex="-1"></main>
+</div>
+<nav id="tabs"></nav>
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="js/app.js"></script>
-<script>(function(){var b=document.getElementById("themebtn"),r=document.documentElement,mq=matchMedia("(prefers-color-scheme: dark)");
-function cur(){return r.dataset.theme||(mq.matches?"dark":"light")}
-function ic(){var d=cur()==="dark";b.textContent=d?"☀︎":"☾";b.title=d?"Passer en mode clair":"Passer en mode sombre"}
-b.onclick=function(){var n=cur()==="dark"?"light":"dark";r.dataset.theme=n;try{localStorage.setItem("rs1.theme",n)}catch(e){}ic()};ic();})();</script>
 </body>
 </html>
