@@ -1,0 +1,440 @@
+{
+"2026-12-15": {
+"p": "Phase 1 – Apprendre le cœur",
+"h": "2 h 30",
+"s": [
+[
+"FIN",
+"19h00–21h45",
+"Obligations : Trab à l'émission, valeur à une date, sensibilité (signe toujours négatif). Cours 1 p44-62. Refaire les questions « obligations » du corrigé 2026.",
+"Finance Cours 1 : p44-62 (généralités p44-50 ; valeur p51-52 ; taux actuariel p53-54 ; sensibilité p57-58 ; risque de taux p59 ; notation et prime de risque p60-61). Exercices autocorrigés : p107-124 (ceux sur les obligations)."
+]
+],
+"f": "d15"
+},
+"2026-12-16": {
+"p": "Phase 1 – Apprendre le cœur",
+"h": "2 h 30",
+"s": [
+[
+"CDG",
+"19h00–21h45",
+"Gouvernance : coalitions interne et externe, configurations de Mintzberg (p108-114), modèles de gouvernance, loi Pacte, entreprise à mission, RSE. Faire une fiche.",
+"CDG Cours 1 : exercice du pouvoir p102-109 (coalitions p108-109) ; configurations de Mintzberg p110-114 ; gouvernance p119-141 (actionnariale p122, agence p128, partenariale p132, parties prenantes p136) ; modèles nationaux p142-157 ; loi Pacte et raison d'être p170-174 ; RSE p166."
+]
+],
+"f": "d16"
+},
+"2026-12-17": {
+"p": "Phase 1 – Apprendre le cœur",
+"h": "2 h 30",
+"s": [
+[
+"MSI",
+"19h00–21h45",
+"Désalignement (comment le prouver) et réalignement avec le modèle SAM : ancrage, pivot, impact (p100-105). DSI : place, missions RUN/BUILD/VISION, absence de DSI (p68-79). Faire une fiche.",
+"MSI Cours 1 : alignement, modèle SAM p100-102 ; repérage du désalignement p103-105 ; fonction SI et DSI p68-79 (RUN/BUILD/VISION p72-73 ; organisation p74-75 ; facteurs de contingence p75-78 ; profil du DSI p78-79)."
+]
+],
+"f": "d17"
+},
+"2026-12-18": {
+"p": "Phase 1 – Apprendre le cœur",
+"h": "2 h 30",
+"s": [
+[
+"FIN",
+"19h00–21h45",
+"MEDAF, bêta, alpha de Jensen (p90-91), coût du capital (retrouver la donnée manquante), désendettement et réendettement du bêta.",
+"Finance Cours 1 : bêta p82 ; Medaf p89-91 (alpha de Jensen p90) ; Sharpe/Treynor p79-80.<br>Finance Cours 2 : coût du capital p19-24 (CMPC p20) ; bêtas βa, βcp, βd et désendettement p25-30 ; coût du capital d'un projet p30."
+]
+],
+"f": "d18"
+},
+"2026-12-19": {
+"p": "Phase 1 – Apprendre le cœur",
+"h": "3 h",
+"n": "Journée chargée : une seule séance.",
+"s": [
+[
+"CDG",
+"créneau libre de 3 h",
+"Segmentation stratégique (3 critères) et segmentation marketing ; diversification liée ou non liée, synergies, matrice d'Ansoff.",
+"CDG Cours 2 : niveaux de stratégie et DAS p13 ; segmentation stratégique p30-32 ; BCG p33-34 ; voies de développement et Ansoff p48-49 ; diversification p49-52 (synergies p51-52)."
+]
+],
+"f": "d19"
+},
+"2026-12-20": {
+"p": "Phase 1 – Apprendre le cœur",
+"h": "8 h",
+"s": [
+[
+"FIN",
+"9h30–12h30",
+"Projets : tableau des flux (immobilisations, BFRE récupéré, CAF d'exploitation), retrouver le CA et le taux d'EBE, VAN, TIR irréaliste, TIR global, choix entre projets.",
+"Finance Cours 2 : flux d'un projet p10-18 (CAF d'exploitation p14-16, BFRE p12) ; VAN p31-33 ; TIR p33-35 ; TIR global p36 ; indice de rentabilité p37-38 ; délai de récupération p40-41 ; avenir incertain p42."
+],
+[
+"MSI",
+"14h00–17h00",
+"Ordonnancement MPM : durée totale, chemin critique, marges totales et libres. Refaire le MPM du corrigé 2023 (11 points) puis celui de 2026.",
+"MSI Cours 2 : organiser un projet p14-26 (Gantt p20, MPM p22-26, chemin critique p24) ; découper un projet p27-39."
+],
+[
+"CDG",
+"17h30–19h30",
+"Coûts complets : tableau de répartition, coût de l'unité d'œuvre, marges, résultat (p62-71). Refaire le dossier 2 de 2026 (Adidas).",
+"CDG Cours 1 : coût complet p62-71 (centres d'analyse p63, tableau de répartition p64-65, imputation rationnelle p70-71) ; méthode ABC p71-78 si le temps le permet."
+]
+],
+"f": "d20"
+},
+"2026-12-21": {
+"p": "Phase 1 – Apprendre le cœur",
+"h": "2 h 30",
+"s": [
+[
+"FIN",
+"19h00–21h45",
+"Évaluation : FTDE (coût du capital, valeur terminale, endettement net), comparables (multiple, inducteur), Gordon-Shapiro, endettement brut à partir du net.",
+"Finance Cours 2 : démarche d'évaluation p65-66 ; FTDE p67-73 (valeur terminale p68-69) ; dividendes et Gordon-Shapiro p74-75 ; comparables p76-81 (multiples p78-80, PER p79) ; synthèse primes et décotes p93-96."
+]
+]
+},
+"2026-12-22": {
+"p": "Phase 1 – Apprendre le cœur",
+"h": "2 h 30",
+"s": [
+[
+"CDG",
+"19h00–21h45",
+"PESTEL puis opportunités et menaces ; 5+1 forces de Porter notées sur 10 puis facteurs clés de succès ; stratégies génériques ; chaîne de valeur et Canvas.",
+"CDG Cours 2 : diagnostic interne p17-20 (chaîne de valeur p19-20) ; PESTEL p21 ; 5 forces de Porter p22-23 ; FCS p13 et p42 ; stratégies génériques p39-43 ; business model et Canvas p43-47."
+]
+]
+},
+"2026-12-23": {
+"p": "Phase 1 – Apprendre le cœur",
+"h": "2 h 30",
+"s": [
+[
+"MSI",
+"19h00–21h45",
+"PGI/ERP : caractéristiques, avantages, limites, alternatives (point à point, middleware/EAI), étapes, éditeur, intégrateur, open source. Schéma directeur, SI cible, urbanisation (p106-124).",
+"MSI Cours 2 : PGI/ERP p74-93 (définition p81, risques du choix p84) ; maintenance p94-100.<br>MSI Cours 1 : urbanisation p106-115 (cartographie p111-113) ; schéma directeur p116-124."
+]
+]
+},
+"2026-12-24": {
+"p": "Phase 1 – Apprendre le cœur",
+"h": "0",
+"s": [
+[
+"OFF",
+"",
+"Voyage (avion). Pas de révision."
+]
+]
+},
+"2026-12-25": {
+"p": "Phase 2 – Compléter et s'entraîner",
+"h": "4 h",
+"s": [
+[
+"CDG",
+"9h00–13h00",
+"Écarts (prix/quantité/volume, taux/temps/volume, global et total) : refaire le dossier 3 de 2024 et le dossier 2 de 2025. Seuil de rentabilité, marge de sécurité, levier, point mort en jours : refaire les rattrapages 2023 (Vinted) et 2024 (Emmaüs).",
+"CDG Cours 2 : analyse des écarts p91-104 (écart global p94, matières p93, main-d'œuvre p96, charges indirectes p98, chiffre d'affaires et marge p102-103) ; budgets p78-90.<br>CDG Cours 1 : direct costing et seuil de rentabilité p87-95 (exercice seuil p89-90)."
+]
+]
+},
+"2026-12-26": {
+"p": "Phase 2 – Compléter et s'entraîner",
+"h": "4 h",
+"s": [
+[
+"FIN",
+"9h00–13h00",
+"Priorité 2 : textes à incohérences sur les obligations, valeur acquise et taux équivalent, coefficient de variation, écart-type (n − 1), diversification, ETF, analyse graphique, OCA. Refaire le dossier 1 du rattrapage 2026.",
+"Finance Cours 1 : valeur acquise p24-30 ; taux équivalent p30-31 ; coefficient de variation et écart-type p78-81 ; diversification p87-89 ; ETF p74-75 ; analyse graphique p95.<br>Finance Cours 2 : OCA et OCEANE p53-57."
+]
+]
+},
+"2026-12-27": {
+"p": "Phase 2 – Compléter et s'entraîner",
+"h": "4 h",
+"s": [
+[
+"MSI",
+"9h00–13h00",
+"Acteurs du projet (MOA, MOE, comités, AMOA, PMO, directeur et chef de projet), profil de risque, recette, méthode agile, résistance au changement. Écarts de projet (CRTE, CPTE, CPTP) : refaire 2025 Q7-8 et l'examen blanc 2022 Q14.",
+"MSI Cours 2 : MOA/MOE p14 ; comités, directeur et chef de projet p16-18 ; WBS/PBS/OBS p18-19 ; cascade, cycle en V et agile p36-39 (recette p37-38) ; risque p40-45 ; suivi de l'avancement, CRTE/CBTE p45-52 ; qualité p53-64."
+]
+]
+},
+"2026-12-28": {
+"p": "Phase 2 – Compléter et s'entraîner",
+"h": "4 h",
+"s": [
+[
+"CDG",
+"9h00–13h00",
+"ROI, ROE, bénéfice résiduel, CMPC (rattrapage 2025, Shein). Compléments : Etzioni, 5 composantes de Mintzberg, Goold et Campbell, système de direction (p156-157), CSRD (p178-181).",
+"CDG Cours 1 : ROI p48-51 ; ROE p52 ; Medaf p54 ; EVA et MVA p57-58 ; Etzioni p40-41 ; 5 composantes de Mintzberg p105-107 ; conseil d'administration p157 ; comités p159-160 ; CSRD/ESRS p178-181.<br>CDG Cours 2 : styles de contrôle de Goold et Campbell p36-37 ; leviers de Simons p73-77."
+]
+]
+},
+"2026-12-29": {
+"p": "Phase 2 – Compléter et s'entraîner",
+"h": "4 h",
+"s": [
+[
+"FIN",
+"9h00–13h00",
+"Annale : examen 2025 en 3 h, sans calculatrice, puis 1 h de correction.",
+"Annale : Finance, examen 2025 (sujet + corrigé). En correction, retourner aux pages du cours pour chaque erreur."
+]
+]
+},
+"2026-12-30": {
+"p": "Phase 2 – Compléter et s'entraîner",
+"h": "4 h",
+"s": [
+[
+"MSI",
+"9h00–13h00",
+"Annale : examen 2026 (Adalnum) en 3 h, puis 1 h de correction.",
+"Annale : MSI, examen 2026 Adalnum (sujet + corrigé)."
+]
+]
+},
+"2026-12-31": {
+"p": "Phase 2 – Compléter et s'entraîner",
+"h": "2 h",
+"s": [
+[
+"CDG",
+"fin de matinée",
+"Relire les fiches gouvernance et stratégie, s'interroger sur les définitions.",
+"CDG Cours 1 p102-174 et Cours 2 p9-61 : relire seulement les titres et encadrés."
+]
+]
+},
+"2027-01-01": {
+"p": "Phase 2 – Compléter et s'entraîner",
+"h": "2 h",
+"s": [
+[
+"FIN",
+"fin de matinée",
+"Formulaire (Cours 1 p127-128) : réécrire toutes les formules de mémoire.",
+"Finance Cours 1 : formulaire p127-128. Finance Cours 2 : synthèse des formules p125-128 (annexe)."
+]
+],
+"f": "fin"
+},
+"2027-01-02": {
+"p": "Phase 3 – Annales",
+"h": "1 h",
+"n": "Retour en France (avion).",
+"s": [
+[
+"MSI",
+"pendant le vol",
+"Relire les fiches MSI.",
+"Tes fiches MSI (sinon MSI Cours 1 p100-124)."
+]
+]
+},
+"2027-01-03": {
+"p": "Phase 3 – Annales",
+"h": "1 h 30",
+"n": "Voyage (train).",
+"s": [
+[
+"FIN",
+"pendant le trajet",
+"Formules de Finance (45 min).",
+"Finance Cours 1 p127-128."
+],
+[
+"CDG",
+"pendant le trajet",
+"Définitions de CDG (45 min).",
+"Index des définitions : CDG Cours 1 p223-224 et Cours 2 p183-184."
+]
+],
+"f": "fin"
+},
+"2027-01-04": {
+"p": "Phase 3 – Annales",
+"h": "2 h 30",
+"s": [
+[
+"CDG",
+"19h00–21h45",
+"Examen 2026 (Adidas), dossier 1 gouvernance et stratégie en 1 h 45, puis correction.",
+"Annale : CDG, examen 2026 Adidas, dossier 1."
+]
+]
+},
+"2027-01-05": {
+"p": "Phase 3 – Annales",
+"h": "2 h 30",
+"s": [
+[
+"CDG",
+"19h00–21h45",
+"Examen 2026, dossier 2 (calculs) en 1 h, puis correction et reprise de ce qui a coincé.",
+"Annale : CDG, examen 2026 Adidas, dossier 2. Révision : CDG Cours 1 p62-71 ; Cours 2 p91-104."
+]
+]
+},
+"2027-01-06": {
+"p": "Phase 3 – Annales",
+"h": "2 h 30",
+"s": [
+[
+"FIN",
+"19h00–21h45",
+"Examen 2026, dossier 1 (actifs financiers, 50 points) en 1 h 30, puis correction.",
+"Annale : Finance, examen 2026, dossier 1. Révision : Finance Cours 1 p44-92."
+]
+]
+},
+"2027-01-07": {
+"p": "Phase 3 – Annales",
+"h": "2 h 30",
+"s": [
+[
+"FIN",
+"19h00–21h45",
+"Examen 2026, dossiers 2 et 3, puis correction.",
+"Annale : Finance, examen 2026, dossiers 2 et 3. Révision : Finance Cours 2 p9-42 et p65-81."
+]
+]
+},
+"2027-01-08": {
+"p": "Phase 3 – Annales",
+"h": "2 h 30",
+"s": [
+[
+"MSI",
+"19h00–21h45",
+"Rattrapage 2024 (Canon) : MPM et PGI, puis correction.",
+"Annale : MSI, rattrapage 2024 Canon. Révision : MSI Cours 2 p20-26 (MPM) et p74-93 (PGI)."
+]
+]
+},
+"2027-01-09": {
+"p": "Phase 3 – Annales",
+"h": "8 h",
+"s": [
+[
+"CDG",
+"9h30–13h30",
+"Rattrapage 2025 (Shein) en 3 h, puis 1 h de correction.",
+"Annale : CDG, rattrapage 2025 Shein."
+],
+[
+"FIN",
+"14h30–18h30",
+"Rattrapage 2026 en 3 h, puis 1 h de correction.",
+"Annale : Finance, rattrapage 2026."
+]
+]
+},
+"2027-01-10": {
+"p": "Phase 3 – Annales",
+"h": "8 h",
+"s": [
+[
+"CDG",
+"9h30–13h30",
+"Examen 2025 (Michelin) en 3 h, puis 1 h de correction.",
+"Annale : CDG, examen 2025 Michelin."
+],
+[
+"FIN",
+"14h30–18h30",
+"Rattrapage 2025, dossiers 1 et 3 (2 h), puis reprise de toutes les erreurs notées depuis le 29/12 (2 h).",
+"Annale : Finance, rattrapage 2025."
+]
+]
+},
+"2027-01-11": {
+"p": "Phase 4 – Final",
+"h": "3 h",
+"s": [
+[
+"FIN",
+"19h00–22h00",
+"Fiche de formules, questions ratées, pièges des « textes à incohérences ». Rien de nouveau.",
+"Finance Cours 1 p127-128 + ta liste d'erreurs."
+]
+],
+"f": "fin"
+},
+"2027-01-12": {
+"p": "Phase 4 – Final",
+"h": "3 h",
+"s": [
+[
+"CDG",
+"19h00–22h00",
+"Fiche de définitions, plus un exercice court de chaque calcul : coûts complets, écarts, seuil de rentabilité, ROI. Coucher tôt.",
+"Exercices autocorrigés de CDG : Cours 1 p191-220 et Cours 2 p149-180 (un seul de chaque type de calcul)."
+]
+]
+},
+"2027-01-13": {
+"p": "Phase 4 – Final",
+"h": "2 h",
+"ex": 1,
+"n": "PARTIELS DE FINANCE ET DE CDG.",
+"s": [
+[
+"EX",
+"journée",
+"Partiels de Finance et de CDG. Bon courage !"
+],
+[
+"MSI",
+"soir",
+"Uniquement du MSI : fiches alignement, DSI, PGI et projet.",
+"Tes fiches ; au besoin MSI Cours 1 p68-79 et p100-105 ; Cours 2 p74-93."
+]
+]
+},
+"2027-01-14": {
+"p": "Phase 4 – Final",
+"h": "3 h",
+"s": [
+[
+"MSI",
+"19h00–22h00",
+"Après les cours : un MPM chronométré, un calcul d'écarts de projet, relecture des fiches. Coucher tôt.",
+"MSI Cours 2 p22-26 (MPM) et p45-52 (CRTE/CBTE) ; exercice autocorrigé p207-212."
+]
+]
+},
+"2027-01-15": {
+"p": "Phase 4 – Final",
+"h": "30 min",
+"ex": 1,
+"n": "PARTIELS DE MSI ET D'ANGLAIS.",
+"s": [
+[
+"MSI",
+"matin",
+"Relecture de la fiche MSI."
+],
+[
+"EX",
+"journée",
+"Partiels de MSI et d'Anglais."
+]
+]
+}
+}

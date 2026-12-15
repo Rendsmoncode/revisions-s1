@@ -1,0 +1,1773 @@
+{
+"m": "FIN",
+"nom": "Finance",
+"legende": "C1 = Finance Cours 1, C2 = Finance Cours 2 (n° de page du PDF = n° imprimé).",
+"chapitres": [
+{
+"id": "base",
+"t": "Valeur et temps"
+},
+{
+"id": "oblig",
+"t": "Obligations"
+},
+{
+"id": "actions",
+"t": "Actions, risque, Medaf"
+},
+{
+"id": "marches",
+"t": "Marchés et innovations"
+},
+{
+"id": "projets",
+"t": "Projets d'investissement"
+},
+{
+"id": "cdc",
+"t": "Coût du capital et bêtas"
+},
+{
+"id": "finan",
+"t": "Financement"
+},
+{
+"id": "eval",
+"t": "Évaluation d'entreprise"
+}
+],
+"cartes": [
+{
+"id": "fin-c01",
+"ch": "base",
+"r": "Valeur acquise en intérêts simples / composés ?",
+"v": "Cn = C0 × (1 + t × n)  |  Cn = C0 × (1 + t)<sup>n</sup>. Au-delà d'un an : intérêts composés.",
+"p": "C1 p24-26",
+"prio": 2
+},
+{
+"id": "fin-c02",
+"ch": "base",
+"r": "Valeur acquise de n versements constants C (en fin de période / en début de période) ?",
+"v": "Vn = C × [(1 + t)<sup>n</sup> − 1] / t  |  × (1 + t) en plus si versements en début de période. n doit être un nombre entier.",
+"p": "C1 p38 ; formulaire p127",
+"prio": 2
+},
+{
+"id": "fin-c03",
+"ch": "base",
+"r": "Deux justifications de l'intérêt reçu par un investisseur ?",
+"v": "1) Il a été privé de la disposition de son capital (le taux = prix du temps). 2) Il a pris un risque de ne pas récupérer son capital (risque de défaut).",
+"p": "C1 p25 ; Corrigé 2025 Q1.1b",
+"prio": 2
+},
+{
+"id": "fin-c04",
+"ch": "base",
+"r": "Taux proportionnel ?",
+"v": "Taux annuel ÷ nombre de périodes (ex. trimestriel = taux annuel / 4). Utilisé en intérêts simples.",
+"p": "C1 p30-31",
+"prio": 2
+},
+{
+"id": "fin-c05",
+"ch": "base",
+"r": "Taux équivalent périodique (p périodes par an) ?",
+"v": "(1 + t annuel)<sup>1/p</sup> − 1. Ex. semestriel : puissance 0,5 (pas 0,25 !).",
+"p": "C1 p30-31 ; Corrigé 2026 Q1.1",
+"prio": 2
+},
+{
+"id": "fin-c06",
+"ch": "base",
+"r": "Valeur actuelle d'une rente : n versements / à l'infini / à l'infini croissante ?",
+"v": "C × [1 − (1 + t)<sup>−n</sup>] / t  |  C / t  |  C1 / (t − g)",
+"p": "Formulaire C1 p127",
+"prio": 2
+},
+{
+"id": "fin-c07",
+"ch": "base",
+"r": "Taux de rentabilité d'un actif détenu moins d'un an, en base annuelle ?",
+"v": "Gain / coût d'acquisition × 12 / nombre de mois de détention (7 mois → × 12/7).",
+"p": "C1 p38-42 ; Corrigé 2026 Q1.1",
+"prio": 2
+},
+{
+"id": "fin-c08",
+"ch": "oblig",
+"r": "Valeur d'une obligation (en % du nominal) n années avant le remboursement ?",
+"v": "V = Tin × [1 − (1 + Trm)<sup>−n</sup>] / Trm + Pr × (1 + Trm)<sup>−n</sup>",
+"p": "C1 p51-52",
+"prio": 1
+},
+{
+"id": "fin-c09",
+"ch": "oblig",
+"r": "Équation du Trab à l'émission ?",
+"v": "Pe = Tin × [1 − (1 + Trab)<sup>−n</sup>] / Trab + Pr × (1 + Trab)<sup>−n</sup>",
+"p": "C1 p53-55",
+"prio": 1
+},
+{
+"id": "fin-c10",
+"ch": "oblig",
+"r": "Trab et taux nominal : quand sont-ils égaux ?",
+"v": "Sans prime de remboursement (émis et remboursé au pair) : Trab = Tin. Avec une prime (Pr > Pe) : Trab > Tin.",
+"p": "C1 p46, p53 ; Corrigés 2025 Q1.2a et rattrapage 2026 Q1.1a",
+"prio": 1
+},
+{
+"id": "fin-c11",
+"ch": "oblig",
+"r": "Formule de la sensibilité ?",
+"v": "S = [(V2 − V1) / V1] ÷ (T2 − T1). Elle est toujours négative. À l'envers : ΔV/V = S × ΔTrm.",
+"p": "C1 p57-58",
+"prio": 1
+},
+{
+"id": "fin-c12",
+"ch": "oblig",
+"r": "Taux du marché monte → valeur de l'obligation ?",
+"v": "Elle baisse (et inversement). Un calcul où taux et valeur bougent dans le même sens est incohérent.",
+"p": "C1 p56-58 ; Corrigés 2025 Q1.2d, rattrapage 2026 Q1.1b",
+"prio": 1
+},
+{
+"id": "fin-c13",
+"ch": "oblig",
+"r": "Prix total payé pour une obligation en cours de vie ?",
+"v": "Prix au pied du coupon + coupon couru. Le prix au pied du coupon est donc inférieur au prix total.",
+"p": "C1 p49-50",
+"prio": 1
+},
+{
+"id": "fin-c14",
+"ch": "oblig",
+"r": "Coupon couru : borne maximale ?",
+"v": "Il est une fraction du coupon annuel : il ne peut pas dépasser le taux nominal (1/365e par jour).",
+"p": "C1 p49-50 ; Corrigés 2025 Q1.2e, 2026 Q1.2b",
+"prio": 1
+},
+{
+"id": "fin-c15",
+"ch": "oblig",
+"r": "Marché primaire / secondaire ?",
+"v": "Primaire : émission (le titre est créé). Secondaire : revente de titres déjà émis (achat avec coupon couru = secondaire).",
+"p": "C1 p45 ; Corrigé 2026 Q1.2b",
+"prio": 1
+},
+{
+"id": "fin-c16",
+"ch": "oblig",
+"r": "Les 3 risques d'une obligation et lesquels sont rémunérés ?",
+"v": "Risque de taux (non rémunéré), risque de défaut et risque de liquidité (rémunérés par une prime de risque).",
+"p": "C1 p56-61",
+"prio": 1
+},
+{
+"id": "fin-c17",
+"ch": "oblig",
+"r": "Taux de rendement attendu d'une obligation ?",
+"v": "Taux sans risque + prime de risque (prime de défaut + prime de liquidité).",
+"p": "C1 p60-61",
+"prio": 1
+},
+{
+"id": "fin-c18",
+"ch": "oblig",
+"r": "Investment grade / high yield ?",
+"v": "AAA à BBB− = investment grade. BB+ à D = high yield (haut rendement : notation médiocre, risque de défaut important, prime très élevée).",
+"p": "C1 p60 ; Corrigé rattrapage 2026 Q1.1c",
+"prio": 1
+},
+{
+"id": "fin-c19",
+"ch": "oblig",
+"r": "Ce qui mesure l'exposition au risque de taux ?",
+"v": "La maturité (plus elle est longue, plus on est exposé) et la sensibilité.",
+"p": "C1 p56-59 ; Corrigé 2026 Q1.2e",
+"prio": 1
+},
+{
+"id": "fin-c20",
+"ch": "oblig",
+"r": "1 point de base = ?",
+"v": "0,01 %. 2 % + 150 pb = 3,5 % (on additionne).",
+"p": "C1 p58",
+"prio": 1
+},
+{
+"id": "fin-c21",
+"ch": "oblig",
+"r": "Obligations comparables ?",
+"v": "Même maturité, même risque de défaut, même liquidité → même taux de rendement (le taux du marché).",
+"p": "C1 p59-61",
+"prio": 1
+},
+{
+"id": "fin-c22",
+"ch": "oblig",
+"r": "Courbe des taux normale ?",
+"v": "Le taux monte avec la maturité. Un taux qui baisse sur les longues maturités est une anomalie.",
+"p": "C1 p59-61 ; Corrigé 2026 Q1.2f",
+"prio": 2
+},
+{
+"id": "fin-c23",
+"ch": "oblig",
+"r": "Hypothèse cachée du Trab ?",
+"v": "Les coupons sont réinvestis au même taux.",
+"p": "C1 p55",
+"prio": 2
+},
+{
+"id": "fin-c24",
+"ch": "actions",
+"r": "Taux de rendement / taux de rentabilité d'une action sur un an ?",
+"v": "Rendement = DPA / cours d'achat. Rentabilité = (DPA ± plus ou moins-value) / cours d'achat.",
+"p": "C1 p71 ; Corrigé rattrapage 2026 Q1.2a",
+"prio": 1
+},
+{
+"id": "fin-c25",
+"ch": "actions",
+"r": "Écart-type des rentabilités (échantillon) ?",
+"v": "σ = √[Σ (Ri − R̄)² / (n − 1)]. Ne pas oublier la racine ni le n − 1.",
+"p": "C1 p78-81 ; Corrigé rattrapage 2026 Q1.2c",
+"prio": 1
+},
+{
+"id": "fin-c26",
+"ch": "actions",
+"r": "Coefficient de variation ?",
+"v": "CV = σ / R̄ : le risque par unité de rentabilité. Le plus faible est le meilleur compromis.",
+"p": "C1 p79-81 ; Corrigés 2025 Q1.3b, 2026 Q1.3d",
+"prio": 1
+},
+{
+"id": "fin-c27",
+"ch": "actions",
+"r": "Corrélation négative entre deux actions : on les combine ?",
+"v": "Oui : leurs rentabilités ne varient pas dans le même sens, la diversification atténue le risque spécifique. ρ est toujours compris entre −1 et 1.",
+"p": "C1 p88-89 ; Corrigé 2026 Q1.3d",
+"prio": 1
+},
+{
+"id": "fin-c28",
+"ch": "actions",
+"r": "Risque de marché / risque spécifique ?",
+"v": "Marché (systématique) : touche toutes les actions, non diversifiable, mesuré par le bêta. Spécifique : propre à l'entreprise, éliminé par diversification, non rémunéré.",
+"p": "C1 p81-82",
+"prio": 1
+},
+{
+"id": "fin-c29",
+"ch": "actions",
+"r": "Formule du bêta des capitaux propres ?",
+"v": "βcp = Cov(RA ; RM) / σ²(RM)",
+"p": "C1 p82-86",
+"prio": 1
+},
+{
+"id": "fin-c30",
+"ch": "actions",
+"r": "De quoi dépend le niveau du bêta des capitaux propres ?",
+"v": "Du risque d'exploitation (activité, levier opérationnel, charges fixes) et du risque financier (structure financière, dettes).",
+"p": "C1 p82-86 ; Corrigé 2026 Q1.3c",
+"prio": 1
+},
+{
+"id": "fin-c31",
+"ch": "actions",
+"r": "Medaf ?",
+"v": "Rcp = R0 + βcp × (RM − R0) (+ prime d'illiquidité si titre peu liquide). RM − R0 = prime de risque du marché.",
+"p": "C1 p89-91",
+"prio": 1
+},
+{
+"id": "fin-c32",
+"ch": "actions",
+"r": "Alpha de Jensen et son interprétation ?",
+"v": "α = rentabilité réelle − rentabilité Medaf. α > 0 : le titre a fait mieux que prévu (sous-évalué). α < 0 : moins bien (souvent surévalué).",
+"p": "C1 p90-91 ; Corrigés 2025 Q1.3d, 2026 Q1.3g",
+"prio": 1
+},
+{
+"id": "fin-c33",
+"ch": "actions",
+"r": "Retrouver βcp à partir de Rcp ?",
+"v": "βcp = (Rcp − R0) / (RM − R0)",
+"p": "C1 p90 ; Corrigés 2025 Q1.3f, 2026 Q1.3h",
+"prio": 1
+},
+{
+"id": "fin-c34",
+"ch": "actions",
+"r": "Bêta = 2 : interprétation ?",
+"v": "L'action varie deux fois plus que le marché : forte exposition au risque de marché ; intéressante si on est très optimiste sur le marché.",
+"p": "Corrigé 2026 Q1.3h",
+"prio": 1
+},
+{
+"id": "fin-c35",
+"ch": "actions",
+"r": "Gordon-Shapiro ?",
+"v": "V0 = DPA1 / (Rcp − g) — on actualise fin N un dividende versé en N+1.",
+"p": "C1 p68 ; C2 p74-75",
+"prio": 2
+},
+{
+"id": "fin-c36",
+"ch": "actions",
+"r": "Ratios de Sharpe et de Treynor ?",
+"v": "Sharpe = (R − R0) / σ ; Treynor = (R − R0) / β.",
+"p": "C1 p79-80",
+"prio": 3
+},
+{
+"id": "fin-c37",
+"ch": "actions",
+"r": "ETF (tracker) ?",
+"v": "Fonds indiciel coté qui réplique un indice (gestion passive). Son bêta vaut 1. Il réduit le risque spécifique, pas le risque de marché.",
+"p": "C1 p74 ; Corrigés 2025 Q1.3a, 2026 Q1.3e",
+"prio": 2
+},
+{
+"id": "fin-c38",
+"ch": "actions",
+"r": "Gestion active / passive ?",
+"v": "Active : sélectionner des titres pour battre le marché (stock picking). Passive (indicielle) : répliquer un indice (ETF).",
+"p": "C1 p74-75 ; Corrigé rattrapage 2026 Q1.2b",
+"prio": 2
+},
+{
+"id": "fin-c39",
+"ch": "actions",
+"r": "Capitalisation boursière ?",
+"v": "Cours × nombre d'actions.",
+"p": "C1 p64-66 ; Corrigé rattrapage 2026 Q1.2b",
+"prio": 2
+},
+{
+"id": "fin-c40",
+"ch": "marches",
+"r": "Analyse fondamentale / graphique (technique) ?",
+"v": "Fondamentale : valeur à partir des données de l'entreprise. Graphique : tendances passées des cours (supports, résistances, canaux).",
+"p": "C1 p93-95",
+"prio": 2
+},
+{
+"id": "fin-c41",
+"ch": "marches",
+"r": "Support / résistance : quand acheter ?",
+"v": "Support = niveau où la baisse s'arrête ; résistance = niveau où la hausse bute. On achète sur un rebond sur un support, pas sur une résistance.",
+"p": "C1 p95 ; Corrigé 2026 Q1.3g",
+"prio": 2
+},
+{
+"id": "fin-c42",
+"ch": "marches",
+"r": "Arbitrage / loi du prix unique ?",
+"v": "Deux actifs identiques ont le même prix ; sinon on achète le moins cher et on vend le plus cher, sans risque.",
+"p": "C1 p95-96",
+"prio": 3
+},
+{
+"id": "fin-c43",
+"ch": "marches",
+"r": "Marché efficient ?",
+"v": "Le cours reflète toute l'information disponible : impossible de battre durablement le marché.",
+"p": "C1 p93-94",
+"prio": 3
+},
+{
+"id": "fin-c44",
+"ch": "marches",
+"r": "Introduction en bourse : sur quel marché ?",
+"v": "Sur le marché primaire ; ensuite les titres s'échangent sur le marché secondaire.",
+"p": "C1 p64 ; Corrigé rattrapage 2026 Q1.2b",
+"prio": 2
+},
+{
+"id": "fin-c45",
+"ch": "projets",
+"r": "Les flux d'un projet sur la droite des temps ?",
+"v": "0 : investissement HT et BFRE. 1 à n : CAF d'exploitation. n : récupération du BFRE + valeur résiduelle nette d'IS.",
+"p": "C2 p10-13",
+"prio": 1
+},
+{
+"id": "fin-c46",
+"ch": "projets",
+"r": "CAF d'exploitation (2 formules) ?",
+"v": "(CA × taux d'EBE − DADP) × (1 − tis) + DADP  =  EBE × (1 − tis) + DADP × tis.",
+"p": "C2 p14-18",
+"prio": 1
+},
+{
+"id": "fin-c47",
+"ch": "projets",
+"r": "Pourquoi les frais financiers n'entrent pas dans les flux ?",
+"v": "Le financement est déjà pris en compte dans le taux d'actualisation (séparation investissement / financement).",
+"p": "C2 p11",
+"prio": 1
+},
+{
+"id": "fin-c48",
+"ch": "projets",
+"r": "Retrouver le CA quand le BFRE = x % du CA ?",
+"v": "Récupération du BFRE en fin de projet = x % × CA → CA = BFRE / x %.",
+"p": "Corrigés 2025 Q2.1a, rattrapage 2026 Q2.1a",
+"prio": 1
+},
+{
+"id": "fin-c49",
+"ch": "projets",
+"r": "VAN et règle de décision ?",
+"v": "VAN = Σ FTt × (1 + Rc)<sup>−t</sup> (de 0 à n). Projet acceptable si VAN > 0.",
+"p": "C2 p31-33",
+"prio": 1
+},
+{
+"id": "fin-c50",
+"ch": "projets",
+"r": "TIR et hypothèse de réinvestissement ?",
+"v": "Taux qui annule la VAN. Il suppose que les flux sont réinvestis au TIR lui-même : irréaliste si le TIR dépasse la rentabilité moyenne des actifs.",
+"p": "C2 p33-36 ; Corrigé 2026 Q2.1d",
+"prio": 1
+},
+{
+"id": "fin-c51",
+"ch": "projets",
+"r": "TIR global : formule ?",
+"v": "FT0 = [Σ FTt × (1 + Tr)<sup>n−t</sup>] × (1 + TIRG)<sup>−n</sup> avec Tr = taux de réinvestissement réaliste.",
+"p": "C2 p35-36 ; Corrigé 2026 Q2.1e",
+"prio": 2
+},
+{
+"id": "fin-c52",
+"ch": "projets",
+"r": "Quand le TIR global n'apporte rien ?",
+"v": "Quand le TIR est proche d'un taux de réinvestissement atteignable (≈ rentabilité moyenne des actifs).",
+"p": "Corrigé 2025 Q2.1c",
+"prio": 2
+},
+{
+"id": "fin-c53",
+"ch": "projets",
+"r": "Projets indépendants à VAN > 0 : on retient lesquels ?",
+"v": "Tous, sauf si l'entreprise est rationnée en capital (classement par l'indice de rentabilité).",
+"p": "C2 p37-38 ; Corrigés 2025 Q2.1f, 2026 Q2.2",
+"prio": 1
+},
+{
+"id": "fin-c54",
+"ch": "projets",
+"r": "Projets mutuellement exclusifs : VAN et TIR se contredisent ?",
+"v": "On retient le projet désigné par la VAN (création de valeur). Le DRCI renseigne sur le risque.",
+"p": "C2 p32-35 ; Corrigé rattrapage 2026 Q2.2",
+"prio": 1
+},
+{
+"id": "fin-c55",
+"ch": "projets",
+"r": "Indice de rentabilité ?",
+"v": "IR = 1 + VAN / FT0. Acceptable si IR > 1 ; sert en cas de rationnement.",
+"p": "C2 p37-38",
+"prio": 2
+},
+{
+"id": "fin-c56",
+"ch": "projets",
+"r": "Annuité équivalente ?",
+"v": "AE = VAN × Rc / [1 − (1 + Rc)<sup>−n</sup>] : compare des projets de durées différentes.",
+"p": "C2 p38-39",
+"prio": 3
+},
+{
+"id": "fin-c57",
+"ch": "projets",
+"r": "DRCI ?",
+"v": "Délai au bout duquel le cumul des flux actualisés couvre l'investissement. Critère de liquidité / de risque.",
+"p": "C2 p40-41",
+"prio": 2
+},
+{
+"id": "fin-c58",
+"ch": "cdc",
+"r": "CMPC (coût du capital) ?",
+"v": "Rc = Rcp × VCP/(VCP + VDF) + Rd × (1 − tis) × VDF/(VCP + VDF), en valeurs de marché.",
+"p": "C2 p19-24",
+"prio": 1
+},
+{
+"id": "fin-c59",
+"ch": "cdc",
+"r": "Conditions pour actualiser un projet au CMPC de l'entreprise ?",
+"v": "Même risque d'exploitation (même activité, même levier) et même risque financier (même structure de financement).",
+"p": "C2 p20 ; Corrigé 2025 Q2.1e",
+"prio": 1
+},
+{
+"id": "fin-c60",
+"ch": "cdc",
+"r": "Bêta de la dette ?",
+"v": "βd = (Rd − R0) / prime de risque du marché.",
+"p": "C2 p25-30",
+"prio": 1
+},
+{
+"id": "fin-c61",
+"ch": "cdc",
+"r": "Désendettement du bêta ?",
+"v": "βa = βcp × VCP/(VCP + VDF) + βd × VDF/(VCP + VDF).",
+"p": "C2 p25-30",
+"prio": 1
+},
+{
+"id": "fin-c62",
+"ch": "cdc",
+"r": "Réendettement du bêta ?",
+"v": "βcp = βa + (βa − βd) × VDF/VCP.",
+"p": "C2 p25-30 ; Corrigés 2025 Q2.2b, 2026 Q2.1c",
+"prio": 1
+},
+{
+"id": "fin-c63",
+"ch": "cdc",
+"r": "Projet plus endetté que le comparable : son βcp ?",
+"v": "Même βa (même activité). Plus de dette → βcp plus élevé que celui du comparable. βa est toujours inférieur à βcp.",
+"p": "Corrigé 2025 Q2.2a",
+"prio": 1
+},
+{
+"id": "fin-c64",
+"ch": "cdc",
+"r": "Démarche du coût du capital spécifique d'un projet ?",
+"v": "βcp du comparable → désendetter (βa) → réendetter avec la structure du projet → Medaf (Rcp) → CMPC.",
+"p": "C2 p25-30",
+"prio": 1
+},
+{
+"id": "fin-c65",
+"ch": "cdc",
+"r": "Titre peu liquide (société non cotée) : correction ?",
+"v": "On ajoute une prime d'illiquidité au coût des capitaux propres → valeur plus faible.",
+"p": "Corrigés 2026 Q3.1d, rattrapage 2026 Q2.3b",
+"prio": 1
+},
+{
+"id": "fin-c66",
+"ch": "cdc",
+"r": "Coût de la dette après impôt ?",
+"v": "Rd × (1 − tis).",
+"p": "C2 p20-21",
+"prio": 1
+},
+{
+"id": "fin-c67",
+"ch": "finan",
+"r": "Risques d'une augmentation de capital pour les actionnaires ?",
+"v": "Baisse du dividende par action, baisse du cours, perte de contrôle pour ceux qui ne souscrivent pas (dilution).",
+"p": "C2 p46-49 ; Corrigé 2025 Q2.3a",
+"prio": 2
+},
+{
+"id": "fin-c68",
+"ch": "finan",
+"r": "Rôle du DPS ?",
+"v": "Le droit préférentiel de souscription protège les anciens actionnaires contre la dilution.",
+"p": "C2 p46-49",
+"prio": 2
+},
+{
+"id": "fin-c69",
+"ch": "finan",
+"r": "OCA : cours à partir duquel la conversion est profitable ?",
+"v": "Nombre d'actions reçues × C > valeur de remboursement de l'obligation. Ex. 20 × C > 1 000 × 1,05 → C > 52,5.",
+"p": "C2 p53-57 ; Corrigé 2025 Q2.3b",
+"prio": 2
+},
+{
+"id": "fin-c70",
+"ch": "finan",
+"r": "OCA / OCEANE / ORA / OBSA ?",
+"v": "Convertible en actions / convertible ou échangeable en actions nouvelles ou existantes / remboursable en actions / à bons de souscription d'actions.",
+"p": "C2 p53-57",
+"prio": 3
+},
+{
+"id": "fin-c71",
+"ch": "finan",
+"r": "Covenants ?",
+"v": "Clauses (ratios) que l'emprunteur doit respecter, sinon la banque peut exiger le remboursement.",
+"p": "C2 p51-53",
+"prio": 3
+},
+{
+"id": "fin-c72",
+"ch": "finan",
+"r": "Modigliani-Miller avec IS ?",
+"v": "La dette crée de la valeur grâce à l'économie d'IS sur les intérêts.",
+"p": "C2 p59-60",
+"prio": 3
+},
+{
+"id": "fin-c73",
+"ch": "eval",
+"r": "Endettement financier net (FTDE) ?",
+"v": "Dette financière brute − trésorerie active + provisions pour engagement de retraite.",
+"p": "C2 p71 ; Corrigés 2025 Q3.1, 2026 Q3.1b",
+"prio": 1
+},
+{
+"id": "fin-c74",
+"ch": "eval",
+"r": "Valeur des capitaux propres par les FTDE ?",
+"v": "VCP = Σ FTDEt(1 + Rc)<sup>−t</sup> + VTn(1 + Rc)<sup>−n</sup> − endettement financier net. On actualise au CMPC, pas au Rcp.",
+"p": "C2 p67-73 ; Corrigé 2025 Q3.1",
+"prio": 1
+},
+{
+"id": "fin-c75",
+"ch": "eval",
+"r": "Valeur terminale ?",
+"v": "VTn = FTDEn+1 / (Rc − g) = FTDEn × (1 + g) / (Rc − g), puis actualisée sur n années.",
+"p": "C2 p68-69",
+"prio": 1
+},
+{
+"id": "fin-c76",
+"ch": "eval",
+"r": "FTDE = ?",
+"v": "CAF d'exploitation − variation du BFRE − investissements nets de cessions.",
+"p": "C2 p67-68",
+"prio": 1
+},
+{
+"id": "fin-c77",
+"ch": "eval",
+"r": "Taux 4 % hier, 3 % aujourd'hui : valeur de marché de la dette ?",
+"v": "Supérieure à sa valeur comptable (la dette coûte plus que le marché actuel).",
+"p": "Corrigé 2026 Q3.1c",
+"prio": 2
+},
+{
+"id": "fin-c78",
+"ch": "eval",
+"r": "Multiple de VGE et calcul de la VCP de la cible ?",
+"v": "Multiple = (VCP + VDF) / inducteur du comparable. VGE cible = multiple × inducteur cible ; VCP = VGE − VDF.",
+"p": "C2 p76-81 ; Corrigés 2025 Q3.2b, 2026 Q3.2b",
+"prio": 1
+},
+{
+"id": "fin-c79",
+"ch": "eval",
+"r": "PER et taux de rentabilité ?",
+"v": "PER = cours / BNPA ; taux de rentabilité attendu = 1 / PER (PER 10 → 10 %).",
+"p": "C2 p79 ; Corrigés 2026 Q3.2a, rattrapage 2026 Q3.2a",
+"prio": 1
+},
+{
+"id": "fin-c80",
+"ch": "eval",
+"r": "Pourquoi l'inducteur d'un multiple de VGE ne peut pas être le résultat net ?",
+"v": "Numérateur (VGE) indépendant du financement → dénominateur aussi : CA, EBE, REX (pas un résultat après intérêts).",
+"p": "Corrigé rattrapage 2026 Q3.2c",
+"prio": 1
+},
+{
+"id": "fin-c81",
+"ch": "eval",
+"r": "Deux limites de la méthode des comparables ?",
+"v": "Il faut une entreprise comparable (au moins en exploitation) et connaître sa valeur (transaction récente). Un seul inducteur simplifie trop.",
+"p": "C2 p96-97 ; Corrigé 2025 Q3.2a",
+"prio": 1
+},
+{
+"id": "fin-c82",
+"ch": "eval",
+"r": "ANCC ?",
+"v": "ANC corrigé : actifs réévalués − dettes − provisions, plus ou moins-values nettes de fiscalité différée (25 %).",
+"p": "C2 p82-89 ; formulaire p129",
+"prio": 2
+},
+{
+"id": "fin-c83",
+"ch": "eval",
+"r": "Méthode des praticiens ?",
+"v": "VCP = (VR + ANCC) / 2 ; goodwill = (VR − ANCC) / 2.",
+"p": "C2 p87-89",
+"prio": 3
+},
+{
+"id": "fin-c84",
+"ch": "eval",
+"r": "Apport de la valeur de rendement par rapport à l'ANCC ?",
+"v": "L'ANCC regarde le passé et ignore les immatériels créés (image, notoriété) ; la VR intègre la croissance future.",
+"p": "Corrigé 2025 Q3.3a",
+"prio": 2
+},
+{
+"id": "fin-c85",
+"ch": "eval",
+"r": "Prime de contrôle / décote d'illiquidité / de holding ?",
+"v": "Payer plus pour le contrôle / moins un titre difficile à revendre / moins une holding que ses participations.",
+"p": "C2 p93-95",
+"prio": 3
+}
+],
+"qcm": [
+{
+"id": "fin-q01",
+"ch": "base",
+"q": "On pose 10 000 × (1 + 0,03/4 × 8) pour une valeur acquise sur 8 trimestres. Quelle est l'erreur ?",
+"o": [
+"Il fallait le taux équivalent, pas le proportionnel",
+"8 trimestres = plus d'un an : il fallait des intérêts composés",
+"Il fallait diviser par 12",
+"Aucune erreur"
+],
+"a": 1,
+"e": "Au-delà d'un an on capitalise : intérêts composés.",
+"p": "C1 p24-26",
+"src": "Corrigé 2026 Q1.1"
+},
+{
+"id": "fin-q02",
+"ch": "base",
+"q": "Pour un taux équivalent semestriel à partir d'un taux annuel de 3 %, on pose :",
+"o": [
+"(1,03)^0,25 − 1",
+"3 % / 2",
+"(1,03)^0,5 − 1",
+"(1,03)^2 − 1"
+],
+"a": 2,
+"e": "Équivalent périodique = (1 + t)^(1/p) − 1 avec p = 2 semestres.",
+"p": "C1 p30-31",
+"src": "Corrigé 2026 Q1.1"
+},
+{
+"id": "fin-q03",
+"ch": "base",
+"q": "Dans Vn = C × [(1 + t)^n − 1] / t, n peut-il valoir 3,5 ?",
+"o": [
+"Oui, n est une durée",
+"Non : n est un nombre de versements, donc entier",
+"Oui si t est semestriel",
+"Seulement en intérêts simples"
+],
+"a": 1,
+"e": "La puissance désigne le nombre de versements : un nombre entier.",
+"p": "C1 p38",
+"src": "Corrigé 2026 Q1.1"
+},
+{
+"id": "fin-q04",
+"ch": "base",
+"q": "Rentabilité annualisée d'un gain de 4 000 sur 40 000 détenus 7 mois ?",
+"o": [
+"4 000/40 000 × 7/12",
+"4 000/40 000 × 12/7",
+"4 000/40 000 × 7",
+"4 000/40 000"
+],
+"a": 1,
+"e": "On ramène à l'année : × 12/7.",
+"p": "C1 p38-42",
+"src": "Corrigé 2026 Q1.1"
+},
+{
+"id": "fin-q05",
+"ch": "base",
+"q": "10 000 € placés 6 mois à 3 % (intérêts simples) donnent :",
+"o": [
+"10 300 €",
+"10 150 €",
+"10 015 €",
+"10 304,5 €"
+],
+"a": 1,
+"e": "10 000 × (1 + 0,03 × 6/12) = 10 150. [exercice inventé, méthode du cours]",
+"p": "C1 p24-25",
+"src": "[proposition personnelle]"
+},
+{
+"id": "fin-q06",
+"ch": "base",
+"q": "Deux justifications de l'intérêt attendu par un investisseur ?",
+"o": [
+"Inflation et fiscalité",
+"Privation du capital et risque de défaut",
+"Liquidité et dividende",
+"Prime de remboursement et coupon couru"
+],
+"a": 1,
+"e": "Le taux est le prix du temps (privation) + rémunération du risque de ne pas récupérer son capital.",
+"p": "C1 p25",
+"src": "Corrigé 2025 Q1.1b"
+},
+{
+"id": "fin-q07",
+"ch": "oblig",
+"q": "Une obligation est émise à 99 % et remboursée au pair, Tin 3,5 %. Son Trab à l'émission est :",
+"o": [
+"Égal à 3,5 %",
+"Inférieur à 3,5 %",
+"Supérieur à 3,5 %",
+"Impossible à situer"
+],
+"a": 2,
+"e": "Prime de remboursement (100 − 99) → rendement supérieur au taux nominal.",
+"p": "C1 p46, p53",
+"src": "Corrigé 2026 Q1.2b"
+},
+{
+"id": "fin-q08",
+"ch": "oblig",
+"q": "Une obligation émise et remboursée au pair, Tin 3 %. À l'émission, son Trab vaut :",
+"o": [
+"3 %",
+"Plus de 3 %",
+"Moins de 3 %",
+"Le taux sans risque"
+],
+"a": 0,
+"e": "Sans prime de remboursement, Trab = taux nominal.",
+"p": "C1 p53",
+"src": "Corrigé 2025 Q1.2a"
+},
+{
+"id": "fin-q09",
+"ch": "oblig",
+"q": "S = [(105 − 104)/104] ÷ (T2 − 3,5 %). T2 est :",
+"o": [
+"Supérieur à 3,5 %",
+"Inférieur à 3,5 %",
+"Égal à 3,5 %",
+"On ne peut pas savoir"
+],
+"a": 1,
+"e": "La valeur a monté → les taux ont baissé. Et S < 0 impose un dénominateur négatif.",
+"p": "C1 p57-58",
+"src": "Corrigé 2026 Q1.2a"
+},
+{
+"id": "fin-q10",
+"ch": "oblig",
+"q": "S = [(101,8 − 102)/102] ÷ (2,5 % − 2,7 %). Ce calcul est :",
+"o": [
+"Correct",
+"Incohérent : les taux baissent mais la valeur baisse aussi",
+"Incohérent : il faut diviser par V2",
+"Correct mais positif"
+],
+"a": 1,
+"e": "Une baisse de taux doit faire monter la valeur.",
+"p": "C1 p56-58",
+"src": "Corrigé rattrapage 2026 Q1.1b"
+},
+{
+"id": "fin-q11",
+"ch": "oblig",
+"q": "Sensibilité −3, le taux du marché passe de 3 % à 3,5 %. Variation relative du prix ?",
+"o": [
+"+1,5 %",
+"−1,5 %",
+"−3 %",
+"−0,5 %"
+],
+"a": 1,
+"e": "ΔV/V = S × ΔTrm = −3 × 0,5 % = −1,5 % (150 pb).",
+"p": "C1 p57-58",
+"src": "Corrigé rattrapage 2026 Q1.1f"
+},
+{
+"id": "fin-q12",
+"ch": "oblig",
+"q": "« Coupon couru de 4 % » pour un Tin de 3,5 %. Problème ?",
+"o": [
+"Aucun",
+"Le coupon couru ne peut pas dépasser le taux nominal",
+"Il faut l'exprimer en points de base",
+"Il faut l'ajouter au Trab"
+],
+"a": 1,
+"e": "Le coupon couru n'est qu'une fraction du coupon annuel.",
+"p": "C1 p49-50",
+"src": "Corrigé 2026 Q1.2b"
+},
+{
+"id": "fin-q13",
+"ch": "oblig",
+"q": "Prix total 106 %, coupon couru 3 %. Prix au pied du coupon ?",
+"o": [
+"109 %",
+"103 %",
+"106 %",
+"3 %"
+],
+"a": 1,
+"e": "Pied du coupon = prix total − coupon couru = 106 − 3.",
+"p": "C1 p49-50",
+"src": "Corrigé 2025 Q1.2e"
+},
+{
+"id": "fin-q14",
+"ch": "oblig",
+"q": "« Achat sur le marché primaire avec un coupon couru. » Incohérence ?",
+"o": [
+"Aucune",
+"Avec un coupon couru, le titre est acheté après l'émission : marché secondaire",
+"Le primaire n'existe que pour les actions",
+"Le coupon couru n'existe qu'au primaire"
+],
+"a": 1,
+"e": "Primaire = émission ; secondaire = revente ensuite.",
+"p": "C1 p45",
+"src": "Corrigé 2025 Q1.2e"
+},
+{
+"id": "fin-q15",
+"ch": "oblig",
+"q": "Une obligation notée AA− est classée « high yield ». C'est :",
+"o": [
+"Juste",
+"Faux : AA− est investment grade",
+"Juste si la maturité est longue",
+"Faux : AA− est spéculatif"
+],
+"a": 1,
+"e": "AAA à BBB− = investment grade ; high yield à partir de BB+.",
+"p": "C1 p60",
+"src": "Corrigé rattrapage 2026 Q1.1c"
+},
+{
+"id": "fin-q16",
+"ch": "oblig",
+"q": "Deux obligations parfaitement liquides, notées A et BB. Laquelle a la prime de risque la plus forte ?",
+"o": [
+"Celle notée A",
+"Celle notée BB",
+"Égales",
+"Ça dépend de la maturité"
+],
+"a": 1,
+"e": "Liquidité identique → seule la notation (risque de défaut) joue.",
+"p": "C1 p59-61",
+"src": "Corrigés 2025 Q1.2c, 2026 Q1.2e"
+},
+{
+"id": "fin-q17",
+"ch": "oblig",
+"q": "Le risque de taux est-il rémunéré par une prime ?",
+"o": [
+"Oui, c'est la prime de risque",
+"Non : seuls défaut et liquidité le sont",
+"Oui pour les obligations d'État",
+"Seulement en high yield"
+],
+"a": 1,
+"e": "Le risque de taux n'est pas rémunéré ; on y échappe en gardant le titre jusqu'à l'échéance.",
+"p": "C1 p59",
+"src": "Fiche 15/12"
+},
+{
+"id": "fin-q18",
+"ch": "oblig",
+"q": "Rendement X 2,25 %, Y 1,5 % (parfaitement liquide), même notation, taux sans risque 0,5 %. Prime de liquidité de X ?",
+"o": [
+"1,75 %",
+"1 %",
+"0,75 %",
+"0,5 %"
+],
+"a": 2,
+"e": "Prime Y = 1 % = défaut seul. Prime X = 1,75 % = 1 % défaut + 0,75 % liquidité.",
+"p": "C1 p61",
+"src": "Exercice du cours"
+},
+{
+"id": "fin-q19",
+"ch": "oblig",
+"q": "Prime de risque 300 pb, taux sans risque 2 %. Taux d'actualisation pour valoriser l'obligation ?",
+"o": [
+"2,3 %",
+"5 %",
+"3 %",
+"32 %"
+],
+"a": 1,
+"e": "2 % + 3 % = 5 %. 1 pb = 0,01 %.",
+"p": "C1 p58-61",
+"src": "Corrigé 2026 Q1.2d"
+},
+{
+"id": "fin-q20",
+"ch": "oblig",
+"q": "Émise pour 7 ans, on la valorise 3 ans après. n dans la formule ?",
+"o": [
+"7",
+"3",
+"4",
+"10"
+],
+"a": 2,
+"e": "Il reste 7 − 3 = 4 ans.",
+"p": "C1 p51-52",
+"src": "Corrigé 2026 Q1.2d"
+},
+{
+"id": "fin-q21",
+"ch": "oblig",
+"q": "Laquelle est la plus exposée au risque de taux ?",
+"o": [
+"Celle qui a la maturité la plus longue",
+"Celle qui a le meilleur rating",
+"Celle qui a le coupon le plus fort",
+"Celle qui est la plus liquide"
+],
+"a": 0,
+"e": "Plus la maturité est longue, plus l'exposition aux variations de taux est forte.",
+"p": "C1 p56-59",
+"src": "Corrigé 2026 Q1.2e"
+},
+{
+"id": "fin-q22",
+"ch": "actions",
+"q": "Prix d'achat 10 €, taux de rendement 3 %, rentabilité 10 %. Plus-value ?",
+"o": [
+"0,30 €",
+"0,70 €",
+"1 €",
+"0,10 €"
+],
+"a": 1,
+"e": "DPA = 0,3 € ; (0,3 + PV)/10 = 0,1 → PV = 0,7 €.",
+"p": "C1 p71",
+"src": "Corrigé rattrapage 2026 Q1.2a"
+},
+{
+"id": "fin-q23",
+"ch": "actions",
+"q": "Rentabilités 2 %, 6 %, 10 % (échantillon). Écart-type ?",
+"o": [
+"2,67 %",
+"4 %",
+"3,27 %",
+"16 %"
+],
+"a": 1,
+"e": "Moyenne 6 % ; Σ écarts² = 16 + 0 + 16 = 32 (en %²) ; / (n − 1) = 16 ; √16 = 4 %. [exercice inventé]",
+"p": "C1 p78-81",
+"src": "[proposition personnelle]"
+},
+{
+"id": "fin-q24",
+"ch": "actions",
+"q": "Action A : R = 5 %, σ = 15 %. Action B : R = 10 %, σ = 20 %. Laquelle préférer ?",
+"o": [
+"A, moins risquée",
+"B, son CV (2) est plus faible que celui de A (3)",
+"Aucune",
+"A, son CV est plus faible"
+],
+"a": 1,
+"e": "CV = σ / R : A = 3, B = 2. B offre moins de risque par unité de rentabilité.",
+"p": "C1 p79-81",
+"src": "Corrigé 2026 Q1.3d"
+},
+{
+"id": "fin-q25",
+"ch": "actions",
+"q": "Corrélation de −0,70 entre deux actions. Conclusion ?",
+"o": [
+"Ne pas les combiner",
+"Les combiner : la diversification atténue le risque spécifique",
+"Elles ont le même bêta",
+"Impossible, ρ est toujours positif"
+],
+"a": 1,
+"e": "Rentabilités qui ne varient pas dans le même sens → intérêt de la diversification.",
+"p": "C1 p88-89",
+"src": "Corrigé 2026 Q1.3d"
+},
+{
+"id": "fin-q26",
+"ch": "actions",
+"q": "Un ETF CAC 40 permet de réduire :",
+"o": [
+"Le risque de marché",
+"Le risque spécifique",
+"Le risque de taux",
+"Tous les risques"
+],
+"a": 1,
+"e": "Portefeuille diversifié → risque spécifique réduit ; le risque de marché demeure.",
+"p": "C1 p74, p81-82",
+"src": "Corrigés 2025 Q1.3a, 2026 Q1.3e"
+},
+{
+"id": "fin-q27",
+"ch": "actions",
+"q": "Indice CAC 40 à 8 000. Niveau à atteindre pour 10 % de rentabilité de l'ETF en un an ?",
+"o": [
+"8 080",
+"8 800",
+"8 000 / 1,1",
+"9 000"
+],
+"a": 1,
+"e": "L'ETF réplique l'indice : 8 000 × 1,1 = 8 800.",
+"p": "C1 p74",
+"src": "Corrigé 2026 Q1.3f"
+},
+{
+"id": "fin-q28",
+"ch": "actions",
+"q": "R0 = 2 %, prime de risque du marché 5 %, Rcp = 12 %. βcp ?",
+"o": [
+"1",
+"2",
+"2,4",
+"0,5"
+],
+"a": 1,
+"e": "βcp = (12 − 2) / 5 = 2 : l'action varie deux fois plus que le marché.",
+"p": "C1 p90",
+"src": "Corrigé 2026 Q1.3h"
+},
+{
+"id": "fin-q29",
+"ch": "actions",
+"q": "R0 = 2 %, βcp = 1,25, prime de risque 8 %. Rentabilité réelle 15 %. Alpha ?",
+"o": [
+"+3 %",
+"−3 %",
+"+5 %",
+"+13 %"
+],
+"a": 0,
+"e": "Rcp = 2 + 1,25 × 8 = 12 % ; α = 15 − 12 = +3 %.",
+"p": "C1 p90-91",
+"src": "Fiche 18/12"
+},
+{
+"id": "fin-q30",
+"ch": "actions",
+"q": "« L'action est sous-évaluée : son alpha de Jensen est négatif. » C'est :",
+"o": [
+"Juste",
+"Faux : sous-évaluée → rentabilité supérieure → alpha positif",
+"Juste si β > 1",
+"Sans rapport"
+],
+"a": 1,
+"e": "α = rentabilité réelle − Rcp ; sous-évaluation → α > 0.",
+"p": "C1 p90-91",
+"src": "Corrigé 2026 Q1.3g"
+},
+{
+"id": "fin-q31",
+"ch": "actions",
+"q": "Alpha −2,5 %, rentabilité Medaf 8,5 %. Rentabilité réelle ?",
+"o": [
+"11 %",
+"6 %",
+"−2,5 %",
+"8,5 %"
+],
+"a": 1,
+"e": "Réelle = 8,5 − 2,5 = 6 %.",
+"p": "C1 p90",
+"src": "Corrigé 2025 Q1.3e"
+},
+{
+"id": "fin-q32",
+"ch": "actions",
+"q": "Même activité. S1 a le levier opérationnel le plus fort, S2 la dette la plus forte. Qui a le βcp le plus élevé ?",
+"o": [
+"S1",
+"S2",
+"On ne peut pas conclure",
+"Égaux"
+],
+"a": 2,
+"e": "Les deux facteurs désignent des sociétés différentes : impossible de trancher.",
+"p": "C1 p82-86",
+"src": "Corrigé 2026 Q1.3c"
+},
+{
+"id": "fin-q33",
+"ch": "actions",
+"q": "Sélectionner un titre pour le mettre en portefeuille relève d'une gestion :",
+"o": [
+"Passive",
+"Active",
+"Indicielle",
+"Obligataire"
+],
+"a": 1,
+"e": "Passive = répliquer un indice ; sélectionner = active.",
+"p": "C1 p74-75",
+"src": "Corrigé rattrapage 2026 Q1.2b"
+},
+{
+"id": "fin-q34",
+"ch": "marches",
+"q": "Une « analyse fondamentale » des résistances, c'est :",
+"o": [
+"Correct",
+"Faux : supports et résistances relèvent de l'analyse graphique",
+"Correct pour les obligations",
+"Une analyse comportementale"
+],
+"a": 1,
+"e": "Supports et résistances = analyse technique (graphique).",
+"p": "C1 p95",
+"src": "Corrigés 2026 Q1.3g, rattrapage 2026 Q1.2b"
+},
+{
+"id": "fin-q35",
+"ch": "marches",
+"q": "Quand acheter selon l'analyse graphique ?",
+"o": [
+"Quand le cours atteint une résistance",
+"Sur un rebond sur un support",
+"Quand le PER est faible",
+"Jamais"
+],
+"a": 1,
+"e": "Acheter sur support (ou sortie d'un canal baissier), pas sur une résistance.",
+"p": "C1 p95",
+"src": "Corrigés 2025 Q1.3c, 2026 Q1.3g"
+},
+{
+"id": "fin-q36",
+"ch": "marches",
+"q": "Une introduction en bourse se fait sur :",
+"o": [
+"Le marché secondaire",
+"Le marché primaire",
+"Le marché dérivé",
+"Le marché monétaire"
+],
+"a": 1,
+"e": "IPO = primaire ; ensuite secondaire.",
+"p": "C1 p64",
+"src": "Corrigé rattrapage 2026 Q1.2b"
+},
+{
+"id": "fin-q37",
+"ch": "marches",
+"q": "Prix d'introduction 20 €, CB à l'IPO 400 M€, cours un an après 15 €. CB un an après ?",
+"o": [
+"30 M€",
+"300 M€",
+"400 M€",
+"15 M€"
+],
+"a": 1,
+"e": "400 / 20 = 20 millions d'actions ; 20 × 15 = 300 M€.",
+"p": "C1 p64-66",
+"src": "Corrigé rattrapage 2026 Q1.2b"
+},
+{
+"id": "fin-q38",
+"ch": "projets",
+"q": "Formule de la CAF d'exploitation d'un projet ?",
+"o": [
+"(CA × taux d'EBE − DADP) × (1 − tis) + DADP",
+"CA × taux d'EBE − DADP",
+"(EBE − intérêts) × (1 − tis)",
+"REX + DADP"
+],
+"a": 0,
+"e": "Équivalent : EBE × (1 − tis) + DADP × tis. Pas d'intérêts.",
+"p": "C2 p14-18",
+"src": "Corrigé 2026 Q2.1b"
+},
+{
+"id": "fin-q39",
+"ch": "projets",
+"q": "CA 10 000, taux d'EBE 30 %, DADP 1 000, tis 25 %. CAF d'exploitation ?",
+"o": [
+"2 000",
+"2 500",
+"2 250",
+"3 000"
+],
+"a": 1,
+"e": "(3 000 − 1 000) × 0,75 + 1 000 = 2 500 ; ou 3 000 × 0,75 + 1 000 × 0,25. [exercice inventé]",
+"p": "C2 p14-18",
+"src": "[proposition personnelle]"
+},
+{
+"id": "fin-q40",
+"ch": "projets",
+"q": "BFRE = 5 % du CA ; récupération du BFRE en fin de projet = 1 000. CA ?",
+"o": [
+"5 000",
+"20 000",
+"50 000",
+"1 050"
+],
+"a": 1,
+"e": "1 000 = 0,05 × CA → CA = 20 000.",
+"p": "C2 p12",
+"src": "Corrigé 2025 Q2.1a"
+},
+{
+"id": "fin-q41",
+"ch": "projets",
+"q": "Les intérêts de l'emprunt qui finance le projet :",
+"o": [
+"Se retirent des flux",
+"N'entrent pas dans les flux : le financement est dans le taux",
+"S'ajoutent à la CAF",
+"Se retirent seulement en année 1"
+],
+"a": 1,
+"e": "Séparation investissement / financement.",
+"p": "C2 p11",
+"src": "Fiche 20/12"
+},
+{
+"id": "fin-q42",
+"ch": "projets",
+"q": "TIR 17 %, rentabilité moyenne des actifs 10 %. Le TIR est :",
+"o": [
+"Réaliste",
+"Irréaliste : il suppose un réinvestissement des flux à 17 %",
+"Trop faible",
+"Égal au coût du capital"
+],
+"a": 1,
+"e": "On calcule alors un TIR global à 10 %.",
+"p": "C2 p33-36",
+"src": "Corrigé 2026 Q2.1d"
+},
+{
+"id": "fin-q43",
+"ch": "projets",
+"q": "Flux : −7 000 ; 2 750 ; 2 750 ; 4 250. TIR global à 10 % :",
+"o": [
+"7 000 = [2 750 × 1,1² + 2 750 × 1,1 + 4 250] × (1 + TIRG)^−3",
+"7 000 = 2 750 × 1,1^−1 + …",
+"TIRG = 10 %",
+"7 000 = [2 750 + 2 750 + 4 250] × 1,1^−3"
+],
+"a": 0,
+"e": "On capitalise jusqu'en 3 au taux de réinvestissement, puis on actualise au TIRG.",
+"p": "C2 p35-36",
+"src": "Corrigé 2026 Q2.1e"
+},
+{
+"id": "fin-q44",
+"ch": "projets",
+"q": "L'entreprise retient deux projets indépendants à VAN positive. Hypothèse ?",
+"o": [
+"Elle est rationnée en capital",
+"Elle n'est pas rationnée en capital",
+"Les projets sont mutuellement exclusifs",
+"Leur TIR est égal"
+],
+"a": 1,
+"e": "Sans rationnement, on réalise tous les projets indépendants à VAN > 0.",
+"p": "C2 p37",
+"src": "Corrigé 2026 Q2.2"
+},
+{
+"id": "fin-q45",
+"ch": "projets",
+"q": "Projets mutuellement exclusifs : VAN désigne P3, TIR désigne P2. Choix ?",
+"o": [
+"P2",
+"P3",
+"Les deux",
+"Aucun"
+],
+"a": 1,
+"e": "On privilégie la VAN (création de valeur).",
+"p": "C2 p32-35",
+"src": "Corrigé rattrapage 2026 Q2.2"
+},
+{
+"id": "fin-q46",
+"ch": "projets",
+"q": "Seul un des deux projets indépendants à VAN > 0 est retenu. Raison probable ?",
+"o": [
+"TIR trop faible",
+"Rationnement en capital",
+"DRCI trop court",
+"VAN trop forte"
+],
+"a": 1,
+"e": "Indépendants à VAN > 0 = tous retenus, sauf rationnement.",
+"p": "C2 p37",
+"src": "Corrigé 2025 Q2.1f"
+},
+{
+"id": "fin-q47",
+"ch": "projets",
+"q": "VAN 200, investissement 1 000. Indice de rentabilité ?",
+"o": [
+"0,2",
+"1,2",
+"5",
+"1 200"
+],
+"a": 1,
+"e": "IR = 1 + VAN / FT0 = 1,2. [exercice inventé]",
+"p": "C2 p37-38",
+"src": "[proposition personnelle]"
+},
+{
+"id": "fin-q48",
+"ch": "cdc",
+"q": "Rcp 12 %, Rd 4 %, tis 25 %, 60 % CP / 40 % dette. CMPC ?",
+"o": [
+"8 %",
+"8,4 %",
+"9,6 %",
+"7,2 %"
+],
+"a": 1,
+"e": "12 × 0,6 + 4 × 0,75 × 0,4 = 7,2 + 1,2 = 8,4 %. [exercice inventé]",
+"p": "C2 p19-24",
+"src": "[proposition personnelle]"
+},
+{
+"id": "fin-q49",
+"ch": "cdc",
+"q": "Rc = 6 %, Rcp = 12 %, Rd = 4 %, tis 25 %. Part des capitaux propres ?",
+"o": [
+"1/2",
+"1/3",
+"2/3",
+"1/4"
+],
+"a": 1,
+"e": "0,06 = 0,12x + 0,03(1 − x) → 0,03 = 0,09x → x = 1/3.",
+"p": "C2 p20",
+"src": "Corrigé rattrapage 2026 Q2.1b"
+},
+{
+"id": "fin-q50",
+"ch": "cdc",
+"q": "Conditions pour utiliser le coût du capital de l'entreprise pour un projet ?",
+"o": [
+"Même durée et même montant",
+"Même risque d'exploitation et même structure financière",
+"Même TIR",
+"Même secteur seulement"
+],
+"a": 1,
+"e": "Sinon : coût du capital spécifique (désendettement / réendettement).",
+"p": "C2 p20",
+"src": "Corrigé 2025 Q2.1e"
+},
+{
+"id": "fin-q51",
+"ch": "cdc",
+"q": "βa = 0,9, βd = 0,4, projet financé 1/3 CP, 2/3 dette. βcp ?",
+"o": [
+"0,9",
+"1,4",
+"1,9",
+"2,7"
+],
+"a": 2,
+"e": "βcp = 0,9 + (0,9 − 0,4) × (2/3)/(1/3) = 0,9 + 1 = 1,9 ≈ 2.",
+"p": "C2 p25-30",
+"src": "Corrigé 2026 Q2.1c"
+},
+{
+"id": "fin-q52",
+"ch": "cdc",
+"q": "Comparable financé à 20 % par dette, projet à 80 %. βcp du projet ?",
+"o": [
+"Inférieur",
+"Supérieur",
+"Égal",
+"Impossible à dire"
+],
+"a": 1,
+"e": "Même βa ; plus de dette → βcp plus élevé.",
+"p": "C2 p25-30",
+"src": "Corrigé 2025 Q2.2a"
+},
+{
+"id": "fin-q53",
+"ch": "cdc",
+"q": "Rd = 4 %, R0 = 2 %, prime de risque 8 %. βd ?",
+"o": [
+"0,25",
+"0,5",
+"2",
+"0,75"
+],
+"a": 0,
+"e": "βd = (4 − 2) / 8 = 0,25.",
+"p": "C2 p25-30",
+"src": "Fiche 18/12"
+},
+{
+"id": "fin-q54",
+"ch": "cdc",
+"q": "Société non cotée, titres peu liquides. Que corriger dans le coût du capital ?",
+"o": [
+"Baisser le Rcp",
+"Ajouter une prime d'illiquidité au coût des capitaux propres",
+"Retirer l'IS",
+"Prendre le Rd avant impôt"
+],
+"a": 1,
+"e": "Titre difficile à revendre → rentabilité exigée plus élevée → valeur plus faible.",
+"p": "C2 p93-95",
+"src": "Corrigé 2026 Q3.1d"
+},
+{
+"id": "fin-q55",
+"ch": "finan",
+"q": "Risques d'une augmentation de capital ?",
+"o": [
+"Hausse du dividende par action",
+"Baisse du DPA, du cours et du contrôle des non-souscripteurs",
+"Hausse de l'endettement",
+"Baisse du nombre d'actions"
+],
+"a": 1,
+"e": "Plus d'actions → dilution.",
+"p": "C2 p46-49",
+"src": "Corrigé 2025 Q2.3a"
+},
+{
+"id": "fin-q56",
+"ch": "finan",
+"q": "OCA remboursée 1 000 × 1,05, convertible en 20 actions. Conversion profitable si C > ?",
+"o": [
+"50",
+"52,5",
+"1 050",
+"21"
+],
+"a": 1,
+"e": "20 × C > 1 050 → C > 52,5.",
+"p": "C2 p53-57",
+"src": "Corrigé 2025 Q2.3b"
+},
+{
+"id": "fin-q57",
+"ch": "finan",
+"q": "CB 1 000 (100 actions), on émet 50 actions à 7 €. Valeur théorique de l'action après ?",
+"o": [
+"10",
+"9",
+"8,5",
+"7"
+],
+"a": 1,
+"e": "(1 000 + 350) / 150 = 9. [exercice inventé]",
+"p": "C2 p46-49",
+"src": "[proposition personnelle]"
+},
+{
+"id": "fin-q58",
+"ch": "eval",
+"q": "Endettement net 45, trésorerie active 1,5, provisions retraite 2,5. Endettement brut ?",
+"o": [
+"49",
+"44",
+"41",
+"46"
+],
+"a": 1,
+"e": "Net = brut − trésorerie + PPER → brut = 45 + 1,5 − 2,5 = 44.",
+"p": "C2 p71",
+"src": "Corrigé 2026 Q3.1b"
+},
+{
+"id": "fin-q59",
+"ch": "eval",
+"q": "Dans un FTDE, les provisions pour engagement de retraite :",
+"o": [
+"Se retranchent de l'endettement net",
+"S'ajoutent à l'endettement net",
+"Ne comptent pas",
+"S'ajoutent aux FTDE"
+],
+"a": 1,
+"e": "Endettement net = brut − trésorerie active + PPER.",
+"p": "C2 p71",
+"src": "Corrigé 2025 Q3.1"
+},
+{
+"id": "fin-q60",
+"ch": "eval",
+"q": "Dans la valorisation par les FTDE, on actualise au :",
+"o": [
+"Coût des capitaux propres",
+"Coût du capital (CMPC)",
+"Taux sans risque",
+"TIR"
+],
+"a": 1,
+"e": "Les FTDE rémunèrent tous les apporteurs de fonds → CMPC.",
+"p": "C2 p67-73",
+"src": "Corrigé 2025 Q3.1"
+},
+{
+"id": "fin-q61",
+"ch": "eval",
+"q": "Valeur terminale : FTDE n+1 = 10,5 ; Rc 8 % ; g 2 %. VT ?",
+"o": [
+"131,25",
+"175",
+"525",
+"105"
+],
+"a": 1,
+"e": "10,5 / (0,08 − 0,02) = 175, puis on l'actualise. [exercice inventé]",
+"p": "C2 p68-69",
+"src": "[proposition personnelle]"
+},
+{
+"id": "fin-q62",
+"ch": "eval",
+"q": "Endettée à 4 % dans le passé, elle peut emprunter à 3 % aujourd'hui. Valeur de marché de la dette ?",
+"o": [
+"Inférieure à la valeur comptable",
+"Supérieure à la valeur comptable",
+"Égale",
+"Nulle"
+],
+"a": 1,
+"e": "Taux de marché plus faible → valeur de marché supérieure.",
+"p": "C2 p72",
+"src": "Corrigé 2026 Q3.1c"
+},
+{
+"id": "fin-q63",
+"ch": "eval",
+"q": "Cours 50, BNPA 5. PER et taux de rentabilité ?",
+"o": [
+"PER 10, 10 %",
+"PER 0,1, 10 %",
+"PER 10, 5 %",
+"PER 250, 1 %"
+],
+"a": 0,
+"e": "PER = 50/5 = 10 ; rentabilité = 1/PER = 10 %.",
+"p": "C2 p79",
+"src": "Corrigé 2026 Q3.2a"
+},
+{
+"id": "fin-q64",
+"ch": "eval",
+"q": "Comparable : VCP 300, VDF 200, EBIT net d'IS 100. Cible : EBIT net 120, VDF 250. VCP de la cible ?",
+"o": [
+"600",
+"350",
+"250",
+"500"
+],
+"a": 1,
+"e": "Multiple = 500/100 = 5 ; VGE = 600 ; VCP = 600 − 250 = 350.",
+"p": "C2 p76-81",
+"src": "Corrigé 2026 Q3.2b"
+},
+{
+"id": "fin-q65",
+"ch": "eval",
+"q": "Multiple de VGE : l'inducteur peut être :",
+"o": [
+"Le résultat net",
+"Le résultat courant",
+"L'EBE ou le REX",
+"Le dividende"
+],
+"a": 2,
+"e": "VGE indépendante du financement → revenu indépendant du financement.",
+"p": "C2 p78-80",
+"src": "Corrigé rattrapage 2026 Q3.2c"
+},
+{
+"id": "fin-q66",
+"ch": "eval",
+"q": "Une limite de la méthode des comparables ?",
+"o": [
+"Elle exige des prévisions à 10 ans",
+"Il faut trouver une entreprise comparable dont la valeur est connue",
+"Elle ignore le marché",
+"Elle demande un ANCC"
+],
+"a": 1,
+"e": "Comparable en exploitation + transaction récente ; un seul inducteur simplifie.",
+"p": "C2 p96-97",
+"src": "Corrigé 2025 Q3.2a"
+},
+{
+"id": "fin-q67",
+"ch": "eval",
+"q": "Gordon : DPA1 = 2, Rcp = 10 %, g = 5 %. Valeur ?",
+"o": [
+"20",
+"40",
+"13,3",
+"42"
+],
+"a": 1,
+"e": "2 / (0,10 − 0,05) = 40. [exercice inventé]",
+"p": "C1 p68 ; C2 p74-75",
+"src": "[proposition personnelle]"
+},
+{
+"id": "fin-q68",
+"ch": "eval",
+"q": "1,5/0,05 × 1,1^−3 ; g = 5 %. Le Rcp et l'année du 1er dividende ?",
+"o": [
+"Rcp 5 %, N+1",
+"Rcp 10 %, N+4",
+"Rcp 10 %, N+3",
+"Rcp 15 %, N+4"
+],
+"a": 1,
+"e": "Rcp − g = 0,05 → Rcp = 10 %. 1,5/0,05 vaut fin N+3, actualisé 3 ans → 1er dividende en N+4.",
+"p": "C2 p74-75",
+"src": "Corrigé rattrapage 2026 Q3.3"
+},
+{
+"id": "fin-q69",
+"ch": "eval",
+"q": "Méthode des praticiens : VR 120, ANCC 80. VCP et goodwill ?",
+"o": [
+"100 et 20",
+"200 et 40",
+"100 et 40",
+"120 et 40"
+],
+"a": 0,
+"e": "(120 + 80)/2 = 100 ; (120 − 80)/2 = 20. [exercice inventé]",
+"p": "C2 p87-89",
+"src": "[proposition personnelle]"
+},
+{
+"id": "fin-q70",
+"ch": "eval",
+"q": "Ce que la valeur de rendement apporte en plus de l'ANCC ?",
+"o": [
+"Les dettes cachées",
+"La croissance future et les immatériels créés",
+"La fiscalité différée",
+"La valeur de liquidation"
+],
+"a": 1,
+"e": "L'ANCC ne regarde que le patrimoine passé.",
+"p": "C2 p87-89",
+"src": "Corrigé 2025 Q3.3a"
+}
+]
+}
