@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Révisions S1</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#111111">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Révisions S1">
+
+<meta name="claude:search" content="Agenda de révision cliquable pour les partiels de Master CCA : Finance, contrôle de gestion et management des SI. On clique sur un jour pour voir les séances, les horaires, les pages de cours à lire, et on coche les séances faites. Des fiches de révision avec formules, définitions et mini-exercices sont accessibles depuis l'agenda.">
+<style>
+:root{--fin:#1f6feb;--cdg:#c2410c;--msi:#15803d;--off:#9a9a9a;--ex:#111;--ink:#1c1c1c;--mut:#666;--line:#e2e2e2;--bg:#f7f7f5}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.45}
+header{padding:18px 16px 0;max-width:1000px;margin:0 auto}
+h1{font-size:1.4rem;margin:0}
+.sub{color:var(--mut);font-size:.9rem;margin:2px 0 12px}
+nav{display:flex;gap:4px;overflow-x:auto;border-bottom:2px solid var(--ink);max-width:1000px;margin:0 auto;padding:0 16px}
+nav button{border:0;background:none;padding:10px 14px;font:inherit;font-weight:600;color:var(--mut);cursor:pointer;border-radius:8px 8px 0 0;white-space:nowrap}
+nav button.on{background:var(--ink);color:#fff}
+main{max-width:1000px;margin:0 auto;padding:16px 16px 60px}
+section{display:none} section.on{display:block}
+.tag{display:inline-block;font-size:.7rem;font-weight:700;padding:1px 7px;border-radius:10px;color:#fff;margin:1px 2px 1px 0}
+.FIN{background:var(--fin)}.CDG{background:var(--cdg)}.MSI{background:var(--msi)}.OFF{background:var(--off)}.EX{background:var(--ex)}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:.85rem;color:var(--mut);margin-bottom:10px}
+.month{font-weight:700;margin:18px 0 6px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.dow{font-size:.72rem;text-transform:uppercase;color:var(--mut);text-align:center;padding:2px 0}
+.day{min-height:78px;border:1px solid var(--line);border-radius:8px;padding:5px;background:#fff;cursor:pointer;position:relative;transition:transform .08s}
+.day:hover{transform:translateY(-1px);box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.day.empty{background:transparent;border:0;cursor:default}
+.day.out{background:var(--bg);color:#bbb;cursor:default}
+.day.exam{background:#fff4d6;border-color:#e5a000}
+.day.today{outline:2px solid var(--ink)}
+.day.sel{background:#eef3ff;border-color:var(--fin)}
+.day.done::after{content:"✓";position:absolute;top:4px;right:7px;color:var(--msi);font-weight:800}
+.num{font-weight:700;font-size:.9rem}
+.hrs{font-size:.72rem;color:var(--mut);margin:2px 0}
+.panel{margin-top:16px;border:1px solid var(--line);border-radius:10px;padding:16px;background:var(--bg)}
+.panel h2{margin:0 0 4px;font-size:1.15rem}
+.panel .meta{color:var(--mut);font-size:.88rem;margin-bottom:10px}
+.slot{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:8px 0}
+.slot .t{font-size:.8rem;color:var(--mut);margin-left:4px}
+.slot p{margin:6px 0 0}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btns button{font:inherit;font-size:.88rem;padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.btns button.done{background:var(--msi);color:#fff;border-color:var(--msi)}
+.progress{font-size:.88rem;color:var(--mut);margin:6px 0 0}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--msi)}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{background:#f2f2f2;font-size:.78rem;text-transform:uppercase}
+h2.s{font-size:1.15rem;margin:22px 0 8px;padding-bottom:4px;border-bottom:2px solid var(--ink)}
+h3{font-size:1rem;margin:18px 0 6px}
+ol li,ul li{margin:5px 0}
+.why{color:var(--mut);font-size:.87rem}
+.note{border-left:4px solid #e5a000;background:#fff8e6;padding:10px 12px;margin:12px 0;border-radius:0 6px 6px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:8px 0 14px}
+.card{border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--bg);font-size:.88rem}
+.card b{display:block;font-size:1.3rem}
+@media(max-width:600px){.day{min-height:62px;padding:3px}.tag{font-size:.6rem;padding:0 4px}.hrs{font-size:.64rem}}
+.pg{margin-top:6px;padding:6px 9px;background:#fff8e1;border-left:3px solid #f59e0b;border-radius:4px;font-size:.92em;line-height:1.45}
+#tabs .tablink{display:inline-block;padding:8px 12px;border-radius:6px;background:#111;color:#fff;text-decoration:none;font-size:.92em;margin-left:4px}
+.fiche{display:inline-block;margin-top:8px;padding:6px 10px;border-radius:6px;background:#111;color:#fff;text-decoration:none;font-size:.9em}
+.syncinfo{font-size:.8em;color:#666;padding:2px 16px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Révisions S1 – Master CCA</h1>
+  <p class="sub">Du mar. 15/12/2026 au ven. 15/01/2027 · Partiels : Finance et CDG le mer. 13/01, MSI (et Anglais) le ven. 15/01</p>
+</header>
+<nav id="tabs">
+  <button data-t="agenda" class="on">Agenda</button>
+  <button data-t="horaires">Horaires et méthode</button>
+  <button data-t="fin">Finance</button>
+  <button data-t="cdg">CDG</button>
+  <button data-t="msi">MSI</button>
+  <a class="tablink" href="fiches.html">📚 Fiches de révision</a>
+  <button id="inst" hidden>Installer l'appli</button>
+</nav>
+<div id="sync" class="syncinfo"></div>
+<main>
+
+<!-- ===== AGENDA ===== -->
+<section id="agenda" class="on">
+  <div class="legend">
+    <span><span class="tag FIN">FIN</span> Finance</span>
+    <span><span class="tag CDG">CDG</span> Contrôle de gestion</span>
+    <span><span class="tag MSI">MSI</span> Management des SI</span>
+    <span><span class="tag OFF">OFF</span> Repos</span>
+    <span><span class="tag EX">EXAM</span> Partiel</span>
+  </div>
+  <div class="progress"><span id="prog"></span><div class="bar"><i id="progbar"></i></div></div>
+  <div id="calendar"></div>
+  <div class="panel" id="detail"></div>
+</section>
+
+<!-- ===== HORAIRES ===== -->
+<section id="horaires">
+  <div class="cards">
+    <div class="card"><span class="tag FIN">FIN</span><b>≈ 37 h</b>Partiel le 13/01</div>
+    <div class="card"><span class="tag CDG">CDG</span><b>≈ 37 h</b>Partiel le 13/01</div>
+    <div class="card"><span class="tag MSI">MSI</span><b>≈ 25 h</b>Partiel le 15/01</div>
+    <div class="card">Total<b>≈ 99 h</b>sur 31 jours</div>
+  </div>
+  <h2 class="s">Les horaires types</h2>
+  <table>
+    <tr><th>Type de jour</th><th>Horaire</th><th>Durée</th></tr>
+    <tr><td>Soir de semaine (travail ou cours)</td><td>19h00–20h15 · pause · 20h30–21h45</td><td><b>2 h 30</b></td></tr>
+    <tr><td>Week-end</td><td>9h30–12h30 · 14h00–17h00 · 17h30–19h30</td><td><b>8 h</b></td></tr>
+    <tr><td>Samedi 19/12 (journée chargée)</td><td>un créneau libre de 3 h</td><td><b>3 h</b></td></tr>
+    <tr><td>Vacances (25/12 → 30/12)</td><td>9h00–13h00, après-midi libre</td><td><b>4 h</b></td></tr>
+    <tr><td>31/12 et 01/01</td><td>séance légère</td><td><b>2 h</b></td></tr>
+    <tr><td>Voyages (02/01 avion, 03/01 train)</td><td>fiches pendant le trajet</td><td><b>1 h – 1 h 30</b></td></tr>
+    <tr><td>Veilles d'examen (11, 12 et 14/01)</td><td>19h00–22h00, coucher tôt</td><td><b>3 h</b></td></tr>
+  </table>
+  <div class="note"><b>À vérifier :</b> j'ai compté 4 h par jour pendant les vacances. Vérifie aussi les heures des deux épreuves du 13/01 (3 h chacune, le même jour).</div>
+  <h2 class="s">Les 4 phases</h2>
+  <ol>
+    <li><b>15 → 23 déc. : apprendre le cœur.</b> Les sujets de priorité 1, avec une fiche par séance.</li>
+    <li><b>25 déc. → 1er janv. : compléter et s'entraîner.</b> Les sujets de priorité 2, puis les premières annales en conditions réelles.</li>
+    <li><b>2 → 10 janv. : annales.</b> Les sujets 2025-2026 chronométrés, puis correction avec le corrigé officiel.</li>
+    <li><b>11 → 15 janv. : final.</b> Relecture des fiches et des erreurs, rien de nouveau.</li>
+  </ol>
+  <h2 class="s">Règles</h2>
+  <ul>
+    <li><b>Finance :</b> toujours sans calculatrice, en posant les calculs.</li>
+    <li><b>CDG :</b> calculatrice de type collège autorisée (sujet 2025).</li>
+    <li>Après chaque annale, note tes erreurs sur une feuille « pièges » par matière : tu la reliras du 10 au 14/01.</li>
+    <li>Les sujets et corrigés sont dans <i>Master CCA › M1 › S1 › [matière] › Sujets</i>.</li>
+  </ul>
+</section>
+
+<!-- ===== FINANCE ===== -->
+<section id="fin">
+  <p class="why">8 sujets analysés (examens et rattrapages 2023-2026). Toujours 3 dossiers : actifs financiers (42 à 50 pts), projets d'investissement (21 à 34 pts), évaluation d'entreprise (20 à 34 pts). La plupart des questions demandent de « poser le calcul » ou d'« expliciter l'erreur » : il faut connaître les formules et les pièges par cœur.</p>
+  <h3>Priorité 1 : tombe à chaque session (8 sur 8)</h3>
+  <ol>
+    <li><b>Obligations : Trab, valeur, sensibilité</b> (Cours 1 p44-62). Le Trab est égal au taux nominal sans prime de remboursement, et supérieur avec une prime. Variation de valeur = S × variation du taux ; la sensibilité est toujours négative. <span class="why">C'est le plus gros dossier, avec 3 à 5 questions par an.</span></li>
+    <li><b>MEDAF, bêta, alpha de Jensen</b> (p90-91). Rcp = R0 + β × (Rm − R0) (+ prime d'illiquidité). Alpha positif = sous-évaluée. <span class="why">Sert aussi au coût du capital.</span></li>
+    <li><b>Coût du capital</b> : le poser, ou retrouver la donnée manquante.</li>
+    <li><b>Flux d'un projet</b> : immobilisations, BFRE récupéré, CAF d'exploitation = (CA × taux d'EBE − DADP) × (1 − IS) + DADP ; retrouver le CA ou le taux d'EBE.</li>
+    <li><b>FTDE</b> : actualiser au coût du capital, valeur terminale FT × (1 + g) ÷ (Rc − g), retirer l'endettement net (dette − trésorerie + provisions pour retraite).</li>
+    <li><b>Comparables</b> : multiple = (VCP + VDF) ÷ inducteur ; 1 ÷ PER = taux de rentabilité ; deux limites à connaître.</li>
+  </ol>
+  <h3>Priorité 2 : 5 à 7 sessions sur 8</h3>
+  <ol start="7">
+    <li>Textes à incohérences sur les obligations : marché primaire, coupon couru inférieur au taux nominal, prix au pied du coupon, prix qui baisse quand les taux montent, AAA = investment grade.</li>
+    <li>Choix de projets : indépendants (VAN positive, sauf rationnement en capital), mutuellement exclusifs (la VAN prime sur le TIR).</li>
+    <li>Désendettement et réendettement du bêta : plus de dette donne un bêta des capitaux propres plus élevé, et le bêta des actifs est toujours inférieur au bêta des capitaux propres.</li>
+    <li>Placement et valeur acquise : intérêts composés au-delà d'un an, taux équivalent, nombre de versements entier, deux justifications de l'intérêt.</li>
+    <li>Actions : coefficient de variation, écart-type (n − 1), corrélation négative.</li>
+    <li>ETF et gestion passive, analyse graphique (support, résistance), arbitrage.</li>
+    <li>TIR irréaliste et TIR global ; OCA ; Gordon-Shapiro D1 ÷ (Rcp − g).</li>
+  </ol>
+  <h3>Priorité 3</h3>
+  <ul><li>Risques d'une augmentation de capital, conditions d'usage du coût du capital, inconvénients des FTDE, décotes, rendement et rentabilité, valeur de marché de la dette, ANCC.</li></ul>
+</section>
+
+<!-- ===== CDG ===== -->
+<section id="cdg">
+  <p class="why">7 sujets analysés (examens 2023-2026, rattrapages 2023-2025). Un gros dossier « gouvernance et stratégie » rédigé (60 à 70 % des points) et un dossier de calculs (30 à 40 %) dont le type change chaque année.</p>
+  <h3>Priorité 1</h3>
+  <ol>
+    <li><b>Segmentation stratégique (7 sur 7)</b> : 3 critères (technologie, clients, fonction) ; deux critères différents = deux DAS. Savoir la distinguer de la segmentation marketing. <span class="why">Seule question posée à toutes les sessions.</span></li>
+    <li><b>Coalitions et configuration de Mintzberg (6 sur 7)</b> (Cours 1 p108-114). Interne : personnalisée, bureaucratique, idéologique, professionnelle. Externe : dominée, divisée, passive. On en déduit la configuration : autocratique, missionnaire, méritocratique, instrumentale, arène politique.</li>
+    <li><b>Loi Pacte, entreprise à mission, RSE, parties prenantes (6 sur 7).</b> <span class="why">Des points de récitation.</span></li>
+    <li><b>PESTEL, puis opportunités et menaces (6 sur 7).</b> Le PESTEL décrit le contexte, pas l'entreprise.</li>
+    <li><b>Diversification liée ou non liée, synergies, Ansoff (6 sur 7).</b></li>
+    <li><b>Les 4 types de calcul (7 sur 7, en rotation)</b> :
+      <ul>
+        <li>coûts complets et marges (p62-71) ;</li>
+        <li>écarts sur matières et main-d'œuvre (prix/quantité/volume, taux/temps/volume, global et total) ;</li>
+        <li>seuil de rentabilité, marge de sécurité, levier opérationnel, point mort ;</li>
+        <li>ROI, ROE, bénéfice résiduel.</li>
+      </ul>
+      <span class="why">Un calcul juste rapporte tous ses points.</span></li>
+  </ol>
+  <h3>Priorité 2</h3>
+  <ol start="7">
+    <li>Modèles de gouvernance (familial, actionnarial, partenarial, managérial), avec avantages et limites (5 sur 7).</li>
+    <li>Stratégies génériques de Porter (5 sur 7).</li>
+    <li>5+1 forces notées sur 10, puis facteurs clés de succès (4 sur 7).</li>
+    <li>Chaîne de valeur et Canvas : différences, et 4 rubriques appliquées au cas (5 sur 7).</li>
+  </ol>
+  <h3>Priorité 3</h3>
+  <ul><li>Etzioni, 5 composantes de Mintzberg, Goold et Campbell, système de direction dual (p156-157), CSRD (p178-181), ressources et compétences.</li></ul>
+</section>
+
+<!-- ===== MSI ===== -->
+<section id="msi">
+  <p class="why">7 sujets analysés (examens 2023-2026, rattrapages 2023-2024, examen blanc 2022). Un cas d'entreprise en 2 ou 3 dossiers, avec presque toujours un ordonnancement chiffré.</p>
+  <h3>Priorité 1</h3>
+  <ol>
+    <li><b>Ordonnancement MPM ou Gantt (7 sur 7)</b> : durée, chemin critique, marges totales et libres. <span class="why">Jusqu'à 11 à 15 points sur un seul exercice, et c'est mécanique.</span></li>
+    <li><b>DSI (7 sur 7)</b> : place dans l'organigramme (rattachée à la direction générale, transversale), missions RUN/BUILD/VISION, absence de DSI, DSI centralisée (p68-79).</li>
+    <li><b>Désalignement et modèle SAM (6 sur 7)</b> : prouver le désalignement par le cas, puis ancrage, pivot, impact (p100-105).</li>
+    <li><b>PGI/ERP (6 sur 7)</b> : caractéristiques, gains, limites, alternatives (middleware/EAI), étapes, intégrateur.</li>
+    <li><b>Acteurs du projet (6 sur 7)</b> : MOA, MOE, comités, AMOA, PMO, directeur et chef de projet (Cours 2 p9-40).</li>
+  </ol>
+  <h3>Priorité 2</h3>
+  <ol start="6">
+    <li>Urbanisation, strates, hétérogénéité, cartographie (5 sur 7, p106-115).</li>
+    <li>Schéma directeur et SI cible (4 sur 7, p116-124).</li>
+    <li>Profil de risque, méthode agile, recette, résistance au changement.</li>
+    <li>Écarts de suivi de projet : écart de coût = CRTE − CPTE, écart de délai = CPTE − CPTP, budget réévalué.</li>
+  </ol>
+  <h3>Priorité 3</h3>
+  <ul><li>Maturité numérique (p37-50), processus et digitalisation (p51-58), CRM et SIRH, SI comme ressource stratégique, SQL.</li></ul>
+</section>
+</main>
+
+<script>
+const P1="Phase 1 – Apprendre le cœur",P2="Phase 2 – Compléter et s'entraîner (vacances)",P3="Phase 3 – Annales",P4="Phase 4 – Final";
+const D={
+"2026-12-15":{p:P1,h:"2 h 30",s:[["FIN","19h00–21h45","Obligations : Trab à l'émission, valeur à une date, sensibilité (signe toujours négatif). Cours 1 p44-62. Refaire les questions « obligations » du corrigé 2026.","Finance Cours 1 : p44-62 (généralités p44-50 ; valeur p51-52 ; taux actuariel p53-54 ; sensibilité p57-58 ; risque de taux p59 ; notation et prime de risque p60-61). Exercices autocorrigés : p107-124 (ceux sur les obligations)."]]},
+"2026-12-16":{p:P1,h:"2 h 30",s:[["CDG","19h00–21h45","Gouvernance : coalitions interne et externe, configurations de Mintzberg (p108-114), modèles de gouvernance, loi Pacte, entreprise à mission, RSE. Faire une fiche.","CDG Cours 1 : exercice du pouvoir p102-109 (coalitions p108-109) ; configurations de Mintzberg p110-114 ; gouvernance p119-141 (actionnariale p122, agence p128, partenariale p132, parties prenantes p136) ; modèles nationaux p142-157 ; loi Pacte et raison d'être p170-174 ; RSE p166."]]},
+"2026-12-17":{p:P1,h:"2 h 30",s:[["MSI","19h00–21h45","Désalignement (comment le prouver) et réalignement avec le modèle SAM : ancrage, pivot, impact (p100-105). DSI : place, missions RUN/BUILD/VISION, absence de DSI (p68-79). Faire une fiche.","MSI Cours 1 : alignement, modèle SAM p100-102 ; repérage du désalignement p103-105 ; fonction SI et DSI p68-79 (RUN/BUILD/VISION p72-73 ; organisation p74-75 ; facteurs de contingence p75-78 ; profil du DSI p78-79)."]]},
+"2026-12-18":{p:P1,h:"2 h 30",s:[["FIN","19h00–21h45","MEDAF, bêta, alpha de Jensen (p90-91), coût du capital (retrouver la donnée manquante), désendettement et réendettement du bêta.","Finance Cours 1 : bêta p82 ; Medaf p89-91 (alpha de Jensen p90) ; Sharpe/Treynor p79-80.<br>Finance Cours 2 : coût du capital p19-24 (CMPC p20) ; bêtas βa, βcp, βd et désendettement p25-30 ; coût du capital d'un projet p30."]]},
+"2026-12-19":{p:P1,h:"3 h",n:"Journée chargée : une seule séance.",s:[["CDG","créneau libre de 3 h","Segmentation stratégique (3 critères) et segmentation marketing ; diversification liée ou non liée, synergies, matrice d'Ansoff.","CDG Cours 2 : niveaux de stratégie et DAS p13 ; segmentation stratégique p30-32 ; BCG p33-34 ; voies de développement et Ansoff p48-49 ; diversification p49-52 (synergies p51-52)."]]},
+"2026-12-20":{p:P1,h:"8 h",s:[["FIN","9h30–12h30","Projets : tableau des flux (immobilisations, BFRE récupéré, CAF d'exploitation), retrouver le CA et le taux d'EBE, VAN, TIR irréaliste, TIR global, choix entre projets.","Finance Cours 2 : flux d'un projet p10-18 (CAF d'exploitation p14-16, BFRE p12) ; VAN p31-33 ; TIR p33-35 ; TIR global p36 ; indice de rentabilité p37-38 ; délai de récupération p40-41 ; avenir incertain p42."],["MSI","14h00–17h00","Ordonnancement MPM : durée totale, chemin critique, marges totales et libres. Refaire le MPM du corrigé 2023 (11 points) puis celui de 2026.","MSI Cours 2 : organiser un projet p14-26 (Gantt p20, MPM p22-26, chemin critique p24) ; découper un projet p27-39."],["CDG","17h30–19h30","Coûts complets : tableau de répartition, coût de l'unité d'œuvre, marges, résultat (p62-71). Refaire le dossier 2 de 2026 (Adidas).","CDG Cours 1 : coût complet p62-71 (centres d'analyse p63, tableau de répartition p64-65, imputation rationnelle p70-71) ; méthode ABC p71-78 si le temps le permet."]]},
+"2026-12-21":{p:P1,h:"2 h 30",s:[["FIN","19h00–21h45","Évaluation : FTDE (coût du capital, valeur terminale, endettement net), comparables (multiple, inducteur), Gordon-Shapiro, endettement brut à partir du net.","Finance Cours 2 : démarche d'évaluation p65-66 ; FTDE p67-73 (valeur terminale p68-69) ; dividendes et Gordon-Shapiro p74-75 ; comparables p76-81 (multiples p78-80, PER p79) ; synthèse primes et décotes p93-96."]]},
+"2026-12-22":{p:P1,h:"2 h 30",s:[["CDG","19h00–21h45","PESTEL puis opportunités et menaces ; 5+1 forces de Porter notées sur 10 puis facteurs clés de succès ; stratégies génériques ; chaîne de valeur et Canvas.","CDG Cours 2 : diagnostic interne p17-20 (chaîne de valeur p19-20) ; PESTEL p21 ; 5 forces de Porter p22-23 ; FCS p13 et p42 ; stratégies génériques p39-43 ; business model et Canvas p43-47."]]},
+"2026-12-23":{p:P1,h:"2 h 30",s:[["MSI","19h00–21h45","PGI/ERP : caractéristiques, avantages, limites, alternatives (point à point, middleware/EAI), étapes, éditeur, intégrateur, open source. Schéma directeur, SI cible, urbanisation (p106-124).","MSI Cours 2 : PGI/ERP p74-93 (définition p81, risques du choix p84) ; maintenance p94-100.<br>MSI Cours 1 : urbanisation p106-115 (cartographie p111-113) ; schéma directeur p116-124."]]},
+"2026-12-24":{p:P1,h:"0",s:[["OFF","","Voyage. Pas de révision."]]},
+"2026-12-25":{p:P2,h:"4 h",s:[["CDG","9h00–13h00","Écarts (prix/quantité/volume, taux/temps/volume, global et total) : refaire le dossier 3 de 2024 et le dossier 2 de 2025. Seuil de rentabilité, marge de sécurité, levier, point mort en jours : refaire les rattrapages 2023 (Vinted) et 2024 (Emmaüs).","CDG Cours 2 : analyse des écarts p91-104 (écart global p94, matières p93, main-d'œuvre p96, charges indirectes p98, chiffre d'affaires et marge p102-103) ; budgets p78-90.<br>CDG Cours 1 : direct costing et seuil de rentabilité p87-95 (exercice seuil p89-90)."]]},
+"2026-12-26":{p:P2,h:"4 h",s:[["FIN","9h00–13h00","Priorité 2 : textes à incohérences sur les obligations, valeur acquise et taux équivalent, coefficient de variation, écart-type (n − 1), diversification, ETF, analyse graphique, OCA. Refaire le dossier 1 du rattrapage 2026.","Finance Cours 1 : valeur acquise p24-30 ; taux équivalent p30-31 ; coefficient de variation et écart-type p78-81 ; diversification p87-89 ; ETF p74-75 ; analyse graphique p95.<br>Finance Cours 2 : OCA et OCEANE p53-57."]]},
+"2026-12-27":{p:P2,h:"4 h",s:[["MSI","9h00–13h00","Acteurs du projet (MOA, MOE, comités, AMOA, PMO, directeur et chef de projet), profil de risque, recette, méthode agile, résistance au changement. Écarts de projet (CRTE, CPTE, CPTP) : refaire 2025 Q7-8 et l'examen blanc 2022 Q14.","MSI Cours 2 : MOA/MOE p14 ; comités, directeur et chef de projet p16-18 ; WBS/PBS/OBS p18-19 ; cascade, cycle en V et agile p36-39 (recette p37-38) ; risque p40-45 ; suivi de l'avancement, CRTE/CBTE p45-52 ; qualité p53-64."]]},
+"2026-12-28":{p:P2,h:"4 h",s:[["CDG","9h00–13h00","ROI, ROE, bénéfice résiduel, CMPC (rattrapage 2025, Shein). Compléments : Etzioni, 5 composantes de Mintzberg, Goold et Campbell, système de direction (p156-157), CSRD (p178-181).","CDG Cours 1 : ROI p48-51 ; ROE p52 ; Medaf p54 ; EVA et MVA p57-58 ; Etzioni p40-41 ; 5 composantes de Mintzberg p105-107 ; conseil d'administration p157 ; comités p159-160 ; CSRD/ESRS p178-181.<br>CDG Cours 2 : styles de contrôle de Goold et Campbell p36-37 ; leviers de Simons p73-77."]]},
+"2026-12-29":{p:P2,h:"4 h",s:[["FIN","9h00–13h00","Annale : examen 2025 en 3 h, sans calculatrice, puis 1 h de correction.","Annale : Finance, examen 2025 (sujet + corrigé). En correction, retourner aux pages du cours pour chaque erreur."]]},
+"2026-12-30":{p:P2,h:"4 h",s:[["MSI","9h00–13h00","Annale : examen 2026 (Adalnum) en 3 h, puis 1 h de correction.","Annale : MSI, examen 2026 Adalnum (sujet + corrigé)."]]},
+"2026-12-31":{p:P2,h:"2 h",s:[["CDG","fin de matinée","Relire les fiches gouvernance et stratégie, s'interroger sur les définitions.","CDG Cours 1 p102-174 et Cours 2 p9-61 : relire seulement les titres et encadrés."]]},
+"2027-01-01":{p:P2,h:"2 h",s:[["FIN","fin de matinée","Formulaire (Cours 1 p127-128) : réécrire toutes les formules de mémoire.","Finance Cours 1 : formulaire p127-128. Finance Cours 2 : synthèse des formules p125-128 (annexe)."]]},
+"2027-01-02":{p:P3,h:"1 h",n:"Voyage retour.",s:[["MSI","pendant le vol","Relire les fiches MSI.","Tes fiches MSI (sinon MSI Cours 1 p100-124)."]]},
+"2027-01-03":{p:P3,h:"1 h 30",n:"Trajet en train.",s:[["FIN","pendant le trajet","Formules de Finance (45 min).","Finance Cours 1 p127-128."],["CDG","pendant le trajet","Définitions de CDG (45 min).","Index des définitions : CDG Cours 1 p223-224 et Cours 2 p183-184."]]},
+"2027-01-04":{p:P3,h:"2 h 30",s:[["CDG","19h00–21h45","Examen 2026 (Adidas), dossier 1 gouvernance et stratégie en 1 h 45, puis correction.","Annale : CDG, examen 2026 Adidas, dossier 1."]]},
+"2027-01-05":{p:P3,h:"2 h 30",s:[["CDG","19h00–21h45","Examen 2026, dossier 2 (calculs) en 1 h, puis correction et reprise de ce qui a coincé.","Annale : CDG, examen 2026 Adidas, dossier 2. Révision : CDG Cours 1 p62-71 ; Cours 2 p91-104."]]},
+"2027-01-06":{p:P3,h:"2 h 30",s:[["FIN","19h00–21h45","Examen 2026, dossier 1 (actifs financiers, 50 points) en 1 h 30, puis correction.","Annale : Finance, examen 2026, dossier 1. Révision : Finance Cours 1 p44-92."]]},
+"2027-01-07":{p:P3,h:"2 h 30",s:[["FIN","19h00–21h45","Examen 2026, dossiers 2 et 3, puis correction.","Annale : Finance, examen 2026, dossiers 2 et 3. Révision : Finance Cours 2 p9-42 et p65-81."]]},
+"2027-01-08":{p:P3,h:"2 h 30",s:[["MSI","19h00–21h45","Rattrapage 2024 (Canon) : MPM et PGI, puis correction.","Annale : MSI, rattrapage 2024 Canon. Révision : MSI Cours 2 p20-26 (MPM) et p74-93 (PGI)."]]},
+"2027-01-09":{p:P3,h:"8 h",s:[["CDG","9h30–13h30","Rattrapage 2025 (Shein) en 3 h, puis 1 h de correction.","Annale : CDG, rattrapage 2025 Shein."],["FIN","14h30–18h30","Rattrapage 2026 en 3 h, puis 1 h de correction.","Annale : Finance, rattrapage 2026."]]},
+"2027-01-10":{p:P3,h:"8 h",s:[["CDG","9h30–13h30","Examen 2025 (Michelin) en 3 h, puis 1 h de correction.","Annale : CDG, examen 2025 Michelin."],["FIN","14h30–18h30","Rattrapage 2025, dossiers 1 et 3 (2 h), puis reprise de toutes les erreurs notées depuis le 29/12 (2 h).","Annale : Finance, rattrapage 2025."]]},
+"2027-01-11":{p:P4,h:"3 h",s:[["FIN","19h00–22h00","Fiche de formules, questions ratées, pièges des « textes à incohérences ». Rien de nouveau.","Finance Cours 1 p127-128 + ta liste d'erreurs."]]},
+"2027-01-12":{p:P4,h:"3 h",s:[["CDG","19h00–22h00","Fiche de définitions, plus un exercice court de chaque calcul : coûts complets, écarts, seuil de rentabilité, ROI. Coucher tôt.","Exercices autocorrigés de CDG : Cours 1 p191-220 et Cours 2 p149-180 (un seul de chaque type de calcul)."]]},
+"2027-01-13":{p:P4,h:"2 h",ex:1,n:"PARTIELS DE FINANCE ET DE CDG.",s:[["EX","journée","Partiels de Finance et de CDG. Bon courage !"],["MSI","soir","Uniquement du MSI : fiches alignement, DSI, PGI et projet.","Tes fiches ; au besoin MSI Cours 1 p68-79 et p100-105 ; Cours 2 p74-93."]]},
+"2027-01-14":{p:P4,h:"3 h",s:[["MSI","19h00–22h00","Après les cours : un MPM chronométré, un calcul d'écarts de projet, relecture des fiches. Coucher tôt.","MSI Cours 2 p22-26 (MPM) et p45-52 (CRTE/CBTE) ; exercice autocorrigé p207-212."]]},
+"2027-01-15":{p:P4,h:"30 min",ex:1,n:"PARTIELS DE MSI ET D'ANGLAIS.",s:[["MSI","matin","Relecture de la fiche MSI."],["EX","journée","Partiels de MSI et d'Anglais."]]}
+};
+const MN=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+const DN=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
+const LBL={FIN:"Finance",CDG:"Contrôle de gestion",MSI:"Management des SI",OFF:"Repos",EX:"Examen"};
+const FICHE={"2026-12-15": "d15", "2026-12-16": "d16", "2026-12-17": "d17", "2026-12-18": "d18", "2026-12-19": "d19", "2026-12-20": "d20", "2027-01-01": "fin", "2027-01-03": "fin", "2027-01-11": "fin"};
+const KEY="revS1done";
+let done={};try{done=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}}
+const pad=n=>String(n).padStart(2,"0");
+const iso=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const todayIso=iso(new Date());
+let sel=D[todayIso]?todayIso:"2026-12-15";
+
+function cal(){
+  const box=document.getElementById("calendar");box.innerHTML="";
+  [[2026,11],[2027,0]].forEach(([y,m])=>{
+    const t=document.createElement("div");t.className="month";t.textContent=MN[m][0].toUpperCase()+MN[m].slice(1)+" "+y;box.appendChild(t);
+    const g=document.createElement("div");g.className="cal";
+    ["lun","mar","mer","jeu","ven","sam","dim"].forEach(x=>{const e=document.createElement("div");e.className="dow";e.textContent=x;g.appendChild(e)});
+    const first=new Date(y,m,1),off=(first.getDay()+6)%7,last=new Date(y,m+1,0).getDate();
+    for(let i=0;i<off;i++){const e=document.createElement("div");e.className="day empty";g.appendChild(e)}
+    for(let d=1;d<=last;d++){
+      const k=y+"-"+pad(m+1)+"-"+pad(d),info=D[k],e=document.createElement("div");
+      e.className="day"+(info?"":" out")+(info&&info.ex?" exam":"")+(k===todayIso?" today":"")+(k===sel?" sel":"")+(done[k]?" done":"");
+      let h='<div class="num">'+d+'</div>';
+      if(info){h+='<div class="hrs">'+info.h+'</div>';[...new Set(info.s.map(s=>s[0]))].forEach(s=>h+='<span class="tag '+s+'">'+(s==="EX"?"EXAM":s)+'</span>');e.onclick=()=>{sel=k;cal();det();document.getElementById("detail").scrollIntoView({behavior:"smooth",block:"nearest"})}}
+      e.innerHTML=h;g.appendChild(e);
+    }
+    box.appendChild(g);
+  });
+  const keys=Object.keys(D).filter(k=>D[k].h!=="0"),n=keys.filter(k=>done[k]).length;
+  document.getElementById("prog").textContent="Séances faites : "+n+" / "+keys.length;
+  document.getElementById("progbar").style.width=(100*n/keys.length)+"%";
+}
+function det(){
+  const info=D[sel],dt=new Date(sel+"T12:00:00"),keys=Object.keys(D),i=keys.indexOf(sel);
+  let h='<h2>'+DN[dt.getDay()][0].toUpperCase()+DN[dt.getDay()].slice(1)+' '+dt.getDate()+' '+MN[dt.getMonth()]+'</h2>';
+  h+='<div class="meta">'+info.p+' · Travail prévu : <b>'+info.h+'</b></div>';
+  if(info.n)h+='<div class="note">'+info.n+'</div>';
+  info.s.forEach(s=>h+='<div class="slot"><span class="tag '+s[0]+'">'+(s[0]==="EX"?"EXAM":s[0])+'</span><b>'+LBL[s[0]]+'</b>'+(s[1]?'<span class="t">· '+s[1]+'</span>':'')+'<p>'+s[2]+'</p>'+(s[3]?'<div class="pg">📖 <b>Pages :</b> '+s[3]+'</div>':'')+'</div>');
+  if(FICHE[sel])h+='<a class="fiche" href="fiches.html#'+FICHE[sel]+'">📚 Ouvrir la fiche de révision du jour</a>';
+  h+='<div class="btns">'+(i>0?'<button onclick="go('+(i-1)+')">← Jour précédent</button>':'')+
+     (info.h!=="0"?'<button class="'+(done[sel]?'done':'')+'" onclick="tog()">'+(done[sel]?'✓ Séance faite':'Marquer comme faite')+'</button>':'')+
+     (i<keys.length-1?'<button onclick="go('+(i+1)+')">Jour suivant →</button>':'')+'</div>';
+  document.getElementById("detail").innerHTML=h;
+}
+function go(i){sel=Object.keys(D)[i];cal();det()}
+function tog(){done[sel]=!done[sel];if(!done[sel])delete done[sel];saveLocal();push();cal();det()}
+let ref=null,ready=false;
+function push(){if(ref&&ready)ref.set({days:done}).catch(()=>{})}
+(async()=>{try{
+  if(!window.claude||!claude.use)return;
+  const u=await claude.use("user"),db=await claude.use("db");
+  if(!u||!db)return;
+  const id=await u.id();if(!id)return;
+  ref=db.doc("data/users/"+id+"/state/done");
+  ref.onSnapshot(s=>{
+    if(s.exists){done=Object.assign({},(s.data()||{}).days||{});saveLocal();ready=true;cal();det();}
+    else if(!s.metadata||!s.metadata.fromCache){ready=true;if(Object.keys(done).length)push();}
+    document.getElementById("sync").textContent=ready?"✓ Séances cochées synchronisées entre ton téléphone et ton PC":"";
+  },()=>{});
+}catch(e){}})();
+(async()=>{try{
+  if(!window.claude||!claude.use)return;
+  const d=await claude.use("desktop");if(!d||!d.install)return;
+  const st=await d.install.state(),b=document.getElementById("inst");
+  if(st==="available"){b.hidden=false;b.onclick=()=>d.install.request().catch(()=>{})}
+}catch(e){}})();
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x===b));
+  document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===b.dataset.t));
+});
+cal();det();
+</script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
+</body>
+</html>
