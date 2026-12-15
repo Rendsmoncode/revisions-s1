@@ -202,7 +202,8 @@
 "Annale : examen 2025 en 3 h, sans calculatrice, puis 1 h de correction.",
 "Annale : Finance, examen 2025 (sujet + corrigé). En correction, retourner aux pages du cours pour chaque erreur."
 ]
-]
+],
+"f": "a29"
 },
 "2026-12-30": {
 "p": "Phase 2 – Compléter et s'entraîner",
@@ -214,7 +215,8 @@
 "Annale : examen 2026 (Adalnum) en 3 h, puis 1 h de correction.",
 "Annale : MSI, examen 2026 Adalnum (sujet + corrigé)."
 ]
-]
+],
+"f": "a30"
 },
 "2026-12-31": {
 "p": "Phase 2 – Compléter et s'entraîner",
@@ -226,7 +228,8 @@
 "Relire les fiches gouvernance et stratégie, s'interroger sur les définitions.",
 "CDG Cours 1 p102-174 et Cours 2 p9-61 : relire seulement les titres et encadrés."
 ]
-]
+],
+"f": "cdg"
 },
 "2027-01-01": {
 "p": "Phase 2 – Compléter et s'entraîner",
@@ -252,7 +255,8 @@
 "Relire les fiches MSI.",
 "Tes fiches MSI (sinon MSI Cours 1 p100-124)."
 ]
-]
+],
+"f": "msi"
 },
 "2027-01-03": {
 "p": "Phase 3 – Annales",
@@ -284,7 +288,8 @@
 "Examen 2026 (Adidas), dossier 1 gouvernance et stratégie en 1 h 45, puis correction.",
 "Annale : CDG, examen 2026 Adidas, dossier 1."
 ]
-]
+],
+"f": "a04"
 },
 "2027-01-05": {
 "p": "Phase 3 – Annales",
@@ -296,7 +301,8 @@
 "Examen 2026, dossier 2 (calculs) en 1 h, puis correction et reprise de ce qui a coincé.",
 "Annale : CDG, examen 2026 Adidas, dossier 2. Révision : CDG Cours 1 p62-71 ; Cours 2 p91-104."
 ]
-]
+],
+"f": "a04"
 },
 "2027-01-06": {
 "p": "Phase 3 – Annales",
@@ -308,7 +314,8 @@
 "Examen 2026, dossier 1 (actifs financiers, 50 points) en 1 h 30, puis correction.",
 "Annale : Finance, examen 2026, dossier 1. Révision : Finance Cours 1 p44-92."
 ]
-]
+],
+"f": "a06"
 },
 "2027-01-07": {
 "p": "Phase 3 – Annales",
@@ -320,7 +327,8 @@
 "Examen 2026, dossiers 2 et 3, puis correction.",
 "Annale : Finance, examen 2026, dossiers 2 et 3. Révision : Finance Cours 2 p9-42 et p65-81."
 ]
-]
+],
+"f": "a06"
 },
 "2027-01-08": {
 "p": "Phase 3 – Annales",
@@ -329,10 +337,11 @@
 [
 "MSI",
 "19h00–21h45",
-"Rattrapage 2024 (Canon) : MPM et PGI, puis correction.",
+"Devoir 2023-2024 (Canon) : MPM et PGI, puis correction.",
 "Annale : MSI, rattrapage 2024 Canon. Révision : MSI Cours 2 p20-26 (MPM) et p74-93 (PGI)."
 ]
-]
+],
+"f": "a08"
 },
 "2027-01-09": {
 "p": "Phase 3 – Annales",
@@ -350,7 +359,8 @@
 "Rattrapage 2026 en 3 h, puis 1 h de correction.",
 "Annale : Finance, rattrapage 2026."
 ]
-]
+],
+"f": "a09"
 },
 "2027-01-10": {
 "p": "Phase 3 – Annales",
@@ -368,7 +378,8 @@
 "Rattrapage 2025, dossiers 1 et 3 (2 h), puis reprise de toutes les erreurs notées depuis le 29/12 (2 h).",
 "Annale : Finance, rattrapage 2025."
 ]
-]
+],
+"f": "a10"
 },
 "2027-01-11": {
 "p": "Phase 4 – Final",
@@ -381,7 +392,7 @@
 "Finance Cours 1 p127-128 + ta liste d'erreurs."
 ]
 ],
-"f": "fin"
+"f": "v13"
 },
 "2027-01-12": {
 "p": "Phase 4 – Final",
@@ -393,7 +404,8 @@
 "Fiche de définitions, plus un exercice court de chaque calcul : coûts complets, écarts, seuil de rentabilité, ROI. Coucher tôt.",
 "Exercices autocorrigés de CDG : Cours 1 p191-220 et Cours 2 p149-180 (un seul de chaque type de calcul)."
 ]
-]
+],
+"f": "v13"
 },
 "2027-01-13": {
 "p": "Phase 4 – Final",
@@ -412,7 +424,8 @@
 "Uniquement du MSI : fiches alignement, DSI, PGI et projet.",
 "Tes fiches ; au besoin MSI Cours 1 p68-79 et p100-105 ; Cours 2 p74-93."
 ]
-]
+],
+"f": "v15"
 },
 "2027-01-14": {
 "p": "Phase 4 – Final",
@@ -424,7 +437,8 @@
 "Après les cours : un MPM chronométré, un calcul d'écarts de projet, relecture des fiches. Coucher tôt.",
 "MSI Cours 2 p22-26 (MPM) et p45-52 (CRTE/CBTE) ; exercice autocorrigé p207-212."
 ]
-]
+],
+"f": "v15"
 },
 "2027-01-15": {
 "p": "Phase 4 – Final",
@@ -442,6 +456,7 @@
 "journée",
 "Partiels de MSI et d'Anglais."
 ]
-]
+],
+"f": "v15"
 }
 }
