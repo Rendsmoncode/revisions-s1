@@ -1,6 +1,11 @@
 /* Révisions S1 – appli de révision hors ligne (sans framework) – v2 */
 "use strict";
-const APP_VERSION = "2.0.0";
+const APP_VERSION = "2.1.0";
+/* Deux interfaces : « admin » (tout) et « classe » (fiches + ce qui a le plus de chances de tomber) */
+const CLASSE = window.RS1_MODE === "classe";
+const BASE = CLASSE ? "../" : "";
+const PERSO = ["mode", "horaires"];                          // fiches personnelles, jamais montrées à la classe
+const PROBA = ["prio-fin", "prio-cdg", "prio-msi", "v13", "v15"]; // les plus probables à l'examen
 const MATS = {FIN:"Finance", CDG:"Contrôle de gestion", MSI:"Management des SI"};
 const EXAMS = [["2027-01-13", "Finance + CDG", "FIN"], ["2027-01-15", "MSI", "MSI"]];
 const $ = (s, el = document) => el.querySelector(s);
@@ -57,7 +62,7 @@ const PG = html => `<div class="pg">${ic("open")}<span>${html}</span></div>`;
 const LOGO = '<svg viewBox="0 0 24 24" fill="none" stroke="#0b0c14" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9 12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v5c3 2.5 8 2.5 11 0v-5"/><path d="M21.5 9v5"/></svg>';
 
 /* ---------- stockage local ---------- */
-const PREFIX = "rs1.";
+const PREFIX = CLASSE ? "rs1c." : "rs1.";
 const store = {
   get(k, def) { try { const v = localStorage.getItem(PREFIX + k); return v == null ? def : JSON.parse(v); } catch (e) { return def; } },
   set(k, v) { try { localStorage.setItem(PREFIX + k, JSON.stringify(v)); } catch (e) { toast("Mémoire du téléphone pleine ?"); } }
@@ -67,10 +72,10 @@ const store = {
 const DB = {agenda:{}, fiches:[], mats:{}};
 async function getJSON(url) { const r = await fetch(url); if (!r.ok) throw new Error(url); return r.json(); }
 async function loadData() {
-  const [idx, agenda, fiches] = await Promise.all([getJSON("data/index.json"), getJSON("data/agenda.json"), getJSON("data/fiches.json")]);
-  DB.agenda = agenda; DB.fiches = fiches;
+  const [idx, agenda, fiches] = await Promise.all([getJSON(BASE + "data/index.json"), CLASSE ? {} : getJSON(BASE + "data/agenda.json"), getJSON(BASE + "data/fiches.json")]);
+  DB.agenda = agenda; DB.fiches = CLASSE ? fiches.filter(f => !PERSO.includes(f.id)) : fiches;
   for (const f of idx.matieres) {
-    try { const d = await getJSON("data/" + f + ".json"); DB.mats[d.m] = d; } catch (e) { console.warn(e); }
+    try { const d = await getJSON(BASE + "data/" + f + ".json"); if (CLASSE) d.cartes = d.cartes.filter(c => c.prio === 1); DB.mats[d.m] = d; } catch (e) { console.warn(e); }
   }
 }
 const allCards = () => Object.values(DB.mats).flatMap(m => m.cartes.map(c => ({...c, m:m.m})));
@@ -101,16 +106,17 @@ const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 const jLabel = j => j < 0 ? "Passé" : j === 0 ? "Jour J" : "J−" + j;
 
 /* ---------- navigation ---------- */
-const NAV = [["accueil","Accueil","home","c-sky",1],["agenda","Agenda","cal","c-blue",1],["fiches","Fiches","book","c-violet",1],["cartes","Cartes","cards","c-green",1],["qcm","QCM","qcm","c-amber",1],["erreurs","Carnet d'erreurs","err","c-pink",0],["chrono","Chrono d'examen","clock","c-sky",0]];
+const NAV = CLASSE ? [["accueil","Accueil","home","c-sky",1],["probables","Probables","flag","c-pink",1],["fiches","Fiches","book","c-violet",1],["cartes","Cartes","cards","c-green",1]] : [["accueil","Accueil","home","c-sky",1],["agenda","Agenda","cal","c-blue",1],["fiches","Fiches","book","c-violet",1],["cartes","Cartes","cards","c-green",1],["qcm","QCM","qcm","c-amber",1],["erreurs","Carnet d'erreurs","err","c-pink",0],["chrono","Chrono d'examen","clock","c-sky",0]];
 function buildNav() {
   $("#sidenav").innerHTML = NAV.map(([r, l, i, c]) => `<a href="#${r}" data-r="${r}">${bdg(i, c, "s")}<span>${l}</span></a>`).join("") + `<hr><a href="#reglages" data-r="reglages">${bdg("gear", "", "s")}<span>Réglages</span></a>`;
   $("#tabs").innerHTML = NAV.filter(n => n[4]).map(([r, l, i]) => `<a href="#${r}" data-r="${r}">${ic(i)}<span>${l}</span></a>`).join("");
+  if (CLASSE) $(".bt small").textContent = "Master CCA · classe";
   $("#logo1").innerHTML = LOGO; $("#logo2").innerHTML = LOGO;
   $("#back").innerHTML = ic("back"); $("#gear").innerHTML = ic("gear");
   const e = EXAMS.find(([d]) => daysTo(d) >= 0);
   $("#sidefoot").innerHTML = e ? `<div class="mini"><span class="lab">Prochain partiel</span><b class="grad">${jLabel(daysTo(e[0]))}</b><span>${esc(e[1])} · ${esc(fmtDay(e[0]))}</span></div>` : "";
 }
-const routes = {accueil: viewAccueil, agenda: viewAgenda, fiches: viewFiches, fiche: viewFiche, cartes: viewCartes, qcm: viewQcm, erreurs: viewErreurs, chrono: viewChrono, reglages: viewReglages};
+const routes = CLASSE ? {accueil: viewAccueilClasse, probables: viewProbables, fiches: viewFiches, fiche: viewFiche, cartes: viewCartes, reglages: viewReglages} : {accueil: viewAccueil, agenda: viewAgenda, fiches: viewFiches, fiche: viewFiche, cartes: viewCartes, qcm: viewQcm, erreurs: viewErreurs, chrono: viewChrono, reglages: viewReglages};
 let enterT;
 function route() {
   const [r, arg] = (location.hash.slice(1) || "accueil").split("/");
@@ -183,6 +189,35 @@ function viewAccueil() {
   V().innerHTML = h;
   $("#tog") && ($("#tog").onclick = () => { toggleDone(focus); viewAccueil(); });
   V().querySelectorAll(".wd[data-k]").forEach(b => b.onclick = () => { agSel = b.dataset.k; location.hash = "#agenda"; });
+}
+
+/* ---------- interface « classe » ---------- */
+const fcard = f => { const ms = f.m ? f.m.split(/\s+/) : [];
+  return `<a class="fcard ${ms[0] || ""}" href="#fiche/${esc(f.id)}">${ms.length ? matB(ms[0]) : bdg("info", "c-sky")}<div class="ft">${ms.length ? `<span>${ms.map(m => `<span class="tag ${m}">${m}</span>`).join("")}</span>` : ""}<b>${esc(f.t)}</b><small>${PROBA.includes(f.id) ? "Le plus probable à l'examen" : f.d ? "Séance du " + esc(f.d) : "Fiche générale"}</small></div>${ic("arrow")}</a>`; };
+function viewAccueilClasse() {
+  const t = today(); setTitle("Accueil", false, cap(fmtDay(t)));
+  const next = EXAMS.find(([d]) => daysTo(d) >= 0), j = next ? daysTo(next[0]) : -1;
+  const st = store.get("leitner", {}), cards = allCards(), due = cards.filter(c => st[c.id] && st[c.id].d <= t).length, seen = cards.filter(c => st[c.id]).length;
+  const prob = PROBA.map(id => DB.fiches.find(f => f.id === id)).filter(Boolean);
+  let h = `<section class="hero"><span class="eyebrow"><i></i>Master CCA · révisions du S1</span>`;
+  h += next ? (j === 0 ? `<h1 class="display">C'est le <span class="grad">jour J</span>.<br>Bon courage !</h1>` : `<h1 class="display">Plus que <span class="grad">${j} jour${j > 1 ? "s" : ""}</span><br>avant les partiels.</h1>`) : `<h1 class="display">Partiels <span class="grad">terminés</span>.</h1>`;
+  h += `<p class="lead">Les fiches de révision et ce qui a le plus de chances de tomber, d'après les annales 2023-2026.</p></section><div class="bento">`;
+  h += `<section class="tile t-exams"><div class="th"><span class="lab">Partiels</span></div>` + EXAMS.map(([d, l, m]) => `<div class="ex ${m}">${bdg("cap", m === "FIN" ? "c-blue" : "c-green", "s")}<div><b>${esc(l)}</b><span>${esc(cap(fmtDay(d)))}</span></div><strong>${jLabel(daysTo(d))}</strong></div>`).join("") + `</section>`;
+  const tl = (href, i, c, name, num, sub) => `<a class="tile t-link" href="${href}">${bdg(i, c)}<span class="nm">${name}</span><b class="num">${num}</b><span class="mut">${sub}</span><span class="go">${ic("arrow")}</span></a>`;
+  h += tl("#probables", "flag", "c-pink", "Les plus probables", prob.length, "fiches priorités");
+  h += tl("#fiches", "book", "c-violet", "Fiches", DB.fiches.length, "toutes les fiches");
+  h += tl("#cartes", "cards", "c-green", "Cartes mémoire", due || cards.length, due ? "à revoir aujourd'hui" : `essentielles · ${seen} vues`);
+  h += `</div><h3 class="sec">À voir en priorité</h3><div class="fgrid">${prob.map(fcard).join("")}</div>`;
+  V().innerHTML = h;
+}
+function viewProbables() {
+  setTitle("Les plus probables", false, "D'après les annales 2023-2026");
+  const prob = PROBA.map(id => DB.fiches.find(f => f.id === id)).filter(Boolean);
+  const ann = DB.fiches.filter(f => /^a\d/.test(f.id));
+  V().innerHTML = head("flag", "c-pink", "Les plus probables", "Les sujets qui reviennent le plus souvent aux examens, et ce qu'il faut revoir la veille.")
+    + `<div class="fgrid">${prob.map(fcard).join("")}</div>`
+    + `<a class="tile t-link" href="#cartes" style="min-height:0">${bdg("cards", "c-green")}<span class="nm">Cartes mémoire essentielles</span><span class="mut">${allCards().length} cartes sur les notions qui tombent le plus</span><span class="go">${ic("arrow")}</span></a>`
+    + (ann.length ? `<h3 class="sec">Annales corrigées</h3><div class="fgrid">${ann.map(fcard).join("")}</div>` : "");
 }
 
 /* =========================================================
@@ -531,7 +566,7 @@ function viewReglages() {
   const nC = allCards().length, nQ = allQ().length;
   V().innerHTML = head("gear", "", "Réglages", "")
   + `<section class="tile set"><div class="th">${bdg("refresh", "c-blue", "s")}<h3>Ma progression</h3></div>
-  <p style="margin-top:0">Séances, cartes, QCM et carnet sont enregistrés <b>sur cet appareil uniquement</b>. Pour passer du téléphone au PC (ou l'inverse) :</p>
+  <p style="margin-top:0">${CLASSE ? "Tes cartes mémoire sont enregistrées" : "Séances, cartes, QCM et carnet sont enregistrés"} <b>sur cet appareil uniquement</b>. Pour passer du téléphone au PC (ou l'inverse) :</p>
   <ol class="small mut"><li>sur l'appareil de départ : « Exporter », puis envoie-toi le code par message ;</li><li>sur l'autre appareil : colle le code ci-dessous, puis « Importer ».</li></ol>
   <button class="btn big pri" id="exp">${ic("up")} Exporter ma progression</button>
   <textarea id="code" placeholder="Le code apparaît ici, ou colle ici un code à importer" style="margin-top:10px;font-family:var(--mono);font-size:.78rem"></textarea>
@@ -543,7 +578,7 @@ function viewReglages() {
     ios ? "Sur iPhone : ouvre ce site dans <b>Safari</b>, touche <b>Partager</b> (carré avec une flèche), puis <b>« Sur l'écran d'accueil »</b>." :
     "Sur Android (Chrome) : menu <b>⋮</b> puis <b>« Installer l'application »</b>."}
   <p class="small mut" style="margin-bottom:0">Une fois ouverte une première fois, l'appli marche sans connexion.</p></section>
-  <section class="tile set"><div class="th">${bdg("info", "c-sky", "s")}<h3>À propos</h3></div><p class="small mut" style="margin-top:0">Version ${APP_VERSION} · ${nC} cartes · ${nQ} questions · ${DB.fiches.length} fiches. Fiches reformulées à partir des cours et des corrigés, avec les numéros de pages ; ce qui ne vient pas des cours est marqué [proposition personnelle].</p>
+  <section class="tile set"><div class="th">${bdg("info", "c-sky", "s")}<h3>À propos</h3></div><p class="small mut" style="margin-top:0">Version ${APP_VERSION}${CLASSE ? " (classe)" : ""} · ${nC} cartes${CLASSE ? "" : " · " + nQ + " questions"} · ${DB.fiches.length} fiches. Fiches reformulées à partir des cours et des corrigés, avec les numéros de pages ; ce qui ne vient pas des cours est marqué [proposition personnelle].</p>
   <button class="btn sm" id="upd">${ic("refresh")} Rechercher une mise à jour</button></section>`;
   $("#exp").onclick = () => { $("#code").value = exportCode(); $("#code").select(); toast("Code prêt : copie-le"); };
   $("#copy").onclick = async () => { const v = $("#code").value || exportCode(); $("#code").value = v; try { await navigator.clipboard.writeText(v); toast("Code copié"); } catch (e) { $("#code").select(); document.execCommand("copy"); toast("Code copié"); } };
@@ -563,7 +598,7 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", themeUI)
   try { await loadData(); } catch (e) { V().innerHTML = `<section class="tile">Impossible de charger les données. Ouvre l'appli une première fois avec une connexion internet.</section>`; return; }
   route();
   if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register("sw.js").then(reg => {
+    navigator.serviceWorker.register(BASE + "sw.js").then(reg => {
       reg.addEventListener("updatefound", () => {
         const w = reg.installing;
         w && w.addEventListener("statechange", () => { if (w.state === "installed" && navigator.serviceWorker.controller) toast("Mise à jour installée : elle s'affichera au prochain lancement."); });
