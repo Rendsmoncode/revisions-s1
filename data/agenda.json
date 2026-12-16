@@ -1,6 +1,32 @@
 {
 "2026-12-15": {
 "p": "Phase 1 – Apprendre le cœur",
+"h": "0",
+"s": [
+[
+"OFF",
+"",
+"Séance non faite. Les obligations sont rattrapées jeudi 17/12."
+]
+],
+"f": "d15",
+"n": "Séance reportée au 17/12."
+},
+"2026-12-16": {
+"p": "Phase 1 – Apprendre le cœur",
+"h": "0",
+"s": [
+[
+"OFF",
+"",
+"Foot ce soir. La gouvernance est rattrapée le 26/12 après-midi."
+]
+],
+"f": "d16",
+"n": "Séance reportée au 26/12."
+},
+"2026-12-17": {
+"p": "Phase 1 – Apprendre le cœur",
 "h": "2 h 30",
 "s": [
 [
@@ -10,33 +36,8 @@
 "Finance Cours 1 : p44-62 (généralités p44-50 ; valeur p51-52 ; taux actuariel p53-54 ; sensibilité p57-58 ; risque de taux p59 ; notation et prime de risque p60-61). Exercices autocorrigés : p107-124 (ceux sur les obligations)."
 ]
 ],
-"f": "d15"
-},
-"2026-12-16": {
-"p": "Phase 1 – Apprendre le cœur",
-"h": "2 h 30",
-"s": [
-[
-"CDG",
-"19h00–21h45",
-"Gouvernance : coalitions interne et externe, configurations de Mintzberg (p108-114), modèles de gouvernance, loi Pacte, entreprise à mission, RSE. Faire une fiche.",
-"CDG Cours 1 : exercice du pouvoir p102-109 (coalitions p108-109) ; configurations de Mintzberg p110-114 ; gouvernance p119-141 (actionnariale p122, agence p128, partenariale p132, parties prenantes p136) ; modèles nationaux p142-157 ; loi Pacte et raison d'être p170-174 ; RSE p166."
-]
-],
-"f": "d16"
-},
-"2026-12-17": {
-"p": "Phase 1 – Apprendre le cœur",
-"h": "2 h 30",
-"s": [
-[
-"MSI",
-"19h00–21h45",
-"Désalignement (comment le prouver) et réalignement avec le modèle SAM : ancrage, pivot, impact (p100-105). DSI : place, missions RUN/BUILD/VISION, absence de DSI (p68-79). Faire une fiche.",
-"MSI Cours 1 : alignement, modèle SAM p100-102 ; repérage du désalignement p103-105 ; fonction SI et DSI p68-79 (RUN/BUILD/VISION p72-73 ; organisation p74-75 ; facteurs de contingence p75-78 ; profil du DSI p78-79)."
-]
-],
-"f": "d17"
+"f": "d15",
+"n": "On commence ce soir : séance du 15/12 (obligations). La séance MSI prévue ce soir passe au 31/12."
 },
 "2026-12-18": {
 "p": "Phase 1 – Apprendre le cœur",
@@ -155,16 +156,23 @@
 },
 "2026-12-26": {
 "p": "Phase 2 – Compléter et s'entraîner",
-"h": "4 h",
+"h": "6 h 30",
 "s": [
 [
 "FIN",
 "9h00–13h00",
 "Priorité 2 : textes à incohérences sur les obligations, valeur acquise et taux équivalent, coefficient de variation, écart-type (n − 1), diversification, ETF, analyse graphique, OCA. Refaire le dossier 1 du rattrapage 2026.",
 "Finance Cours 1 : valeur acquise p24-30 ; taux équivalent p30-31 ; coefficient de variation et écart-type p78-81 ; diversification p87-89 ; ETF p74-75 ; analyse graphique p95.<br>Finance Cours 2 : OCA et OCEANE p53-57."
+],
+[
+"CDG",
+"14h00–16h30",
+"Rattrapage du 16/12 (fiche « Pouvoir et gouvernance ») : Gouvernance : coalitions interne et externe, configurations de Mintzberg (p108-114), modèles de gouvernance, loi Pacte, entreprise à mission, RSE. Faire une fiche.",
+"CDG Cours 1 : exercice du pouvoir p102-109 (coalitions p108-109) ; configurations de Mintzberg p110-114 ; gouvernance p119-141 (actionnariale p122, agence p128, partenariale p132, parties prenantes p136) ; modèles nationaux p142-157 ; loi Pacte et raison d'être p170-174 ; RSE p166."
 ]
 ],
-"f": "d26"
+"f": "d26",
+"n": "Après-midi : rattrapage de la séance du 16/12."
 },
 "2026-12-27": {
 "p": "Phase 2 – Compléter et s'entraîner",
@@ -220,16 +228,17 @@
 },
 "2026-12-31": {
 "p": "Phase 2 – Compléter et s'entraîner",
-"h": "2 h",
+"h": "2 h 30",
 "s": [
 [
-"CDG",
+"MSI",
 "fin de matinée",
-"Relire les fiches gouvernance et stratégie, s'interroger sur les définitions.",
-"CDG Cours 1 p102-174 et Cours 2 p9-61 : relire seulement les titres et encadrés."
+"Rattrapage du 17/12 (fiche « Alignement et DSI ») : Désalignement (comment le prouver) et réalignement avec le modèle SAM : ancrage, pivot, impact (p100-105). DSI : place, missions RUN/BUILD/VISION, absence de DSI (p68-79). Faire une fiche.",
+"MSI Cours 1 : alignement, modèle SAM p100-102 ; repérage du désalignement p103-105 ; fonction SI et DSI p68-79 (RUN/BUILD/VISION p72-73 ; organisation p74-75 ; facteurs de contingence p75-78 ; profil du DSI p78-79)."
 ]
 ],
-"f": "cdg"
+"f": "d17",
+"n": "Séance du 17/12 déplacée ici. La relecture CDG se fait à la place le 3/01 dans le train."
 },
 "2027-01-01": {
 "p": "Phase 2 – Compléter et s'entraîner",
