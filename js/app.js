@@ -5,7 +5,7 @@ const APP_VERSION = "2.1.0";
 const CLASSE = window.RS1_MODE === "classe";
 const BASE = CLASSE ? "../" : "";
 const PERSO = ["mode", "horaires"];                          // fiches personnelles, jamais montrées à la classe
-const PROBA = ["prio-fin", "prio-cdg", "prio-msi", "v13", "v15"]; // les plus probables à l'examen
+const PROBA = ["formules-fin", "prio-fin", "prio-cdg", "prio-msi", "v13", "v15"]; // les plus probables à l'examen
 const MATS = {FIN:"Finance", CDG:"Contrôle de gestion", MSI:"Management des SI"};
 const EXAMS = [["2027-01-13", "Finance + CDG", "FIN"], ["2027-01-15", "MSI", "MSI"]];
 const $ = (s, el = document) => el.querySelector(s);
