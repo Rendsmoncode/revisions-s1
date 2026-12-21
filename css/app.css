@@ -505,3 +505,10 @@ main{max-width:1080px}
 .pr .pb span{font-size:.8125rem;color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
 .pr p{margin:6px 0 0;font-size:.875rem;color:var(--mut)}
 .pr em{font-style:normal;color:var(--faint)}
+/* v5.2 : probabilités en 3 groupes */
+.top3 ol{margin:4px 0 0;padding-left:1.3em}
+.top3 li{margin:8px 0}
+.top3 li b{display:block;font-weight:650}
+.top3 li span{font-size:.875rem;color:var(--mut)}
+.sec .mut{font-weight:400;font-size:.85em}
+.vd.v3{background:var(--card2);color:var(--mut)}

@@ -1,6 +1,6 @@
 /* Révisions S1 – appli de révision hors ligne (sans framework) – v2 */
 "use strict";
-const APP_VERSION = "5.1.0";
+const APP_VERSION = "5.2.0";
 /* Deux interfaces : « admin » (tout) et « classe » (fiches + ce qui a le plus de chances de tomber) */
 const CLASSE = window.RS1_MODE === "classe";
 const BASE = CLASSE ? "../" : "";
@@ -201,61 +201,144 @@ function viewAccueil() {
 }
 
 
-/* ---------- probabilités (source : fiches « Priorités des annales », sujets 2023-2026) ---------- */
-// [sujet, sessions où c'est tombé (nombre, "5-7" ou null), pourquoi, pages]
+/* ---------- probabilités (recomptage complet des annales : FIN 8 sujets, CDG 7, MSI 7) ---------- */
+// groupes : [titre, sous-titre, [[sujet, nb de sessions, pourquoi / points, pages]]]
 const PROBAS = {
-  FIN: {n: 8, intro: "Toujours 3 dossiers : actifs financiers (42 à 50 pts), projets (21 à 34 pts), évaluation (20 à 34 pts).", l: [
-    ["Obligations : Trab, valeur, sensibilité", 8, "Le plus gros dossier : 3 à 5 questions chaque année.", "Cours 1 p44-62"],
-    ["MEDAF, bêta, alpha de Jensen", 8, "Tombe seul et sert aussi à calculer le coût du capital.", "p90-91"],
-    ["Coût du capital", 8, "À poser, ou à retrouver quand une donnée manque.", ""],
-    ["Flux d'un projet (CAF, BFRE)", 8, "Le dossier projets est présent à toutes les sessions.", ""],
-    ["FTDE et valeur terminale", 8, "Le dossier évaluation est présent à toutes les sessions.", ""],
-    ["Comparables (multiples, PER)", 8, "Deuxième méthode du dossier évaluation, avec 2 limites à citer.", ""],
-    ["Textes à incohérences sur les obligations", "5-7", "Repérer les erreurs : coupon couru, prix au pied du coupon, taux et prix.", ""],
-    ["Choix de projets : VAN ou TIR", "5-7", "Projets exclusifs : la VAN l'emporte sur le TIR.", ""],
-    ["Bêta désendetté / réendetté", "5-7", "Plus de dette donne un bêta des capitaux propres plus élevé.", ""],
-    ["Placement et valeur acquise", "5-7", "Intérêts composés, taux équivalent.", ""],
-    ["Actions : écart-type, coefficient de variation, corrélation", "5-7", "Calcul court, écart-type en n − 1.", ""],
-    ["ETF, analyse graphique, arbitrage", "5-7", "Questions de cours rapides.", ""],
-    ["TIR global, OCA, Gordon-Shapiro", "5-7", "Revient souvent en fin de dossier.", ""],
-    ["Augmentation de capital, décotes, ANCC…", null, "Priorité 3 : déjà tombé, mais rarement.", ""]]},
-  CDG: {n: 7, intro: "Un gros dossier rédigé (60 à 70 % des points) et un dossier de calcul (30 à 40 %) dont le type change chaque année.", l: [
-    ["Segmentation stratégique (DAS)", 7, "La seule question posée à toutes les sessions.", ""],
-    ["Un dossier de calcul", 7, "Toujours là, mais le type tourne : coûts complets, écarts, seuil de rentabilité ou ROI. Impossible de savoir lequel, donc il faut revoir les 4.", "p62-71"],
-    ["Coalitions et configurations de Mintzberg", 6, "Interne + externe, puis on en déduit la configuration.", "Cours 1 p108-114"],
-    ["Loi Pacte, entreprise à mission, RSE", 6, "Des points de récitation faciles à prendre.", ""],
+  FIN: {n: 8, src: "8 sujets : examens et rattrapages 2023 à 2026", intro: "Toujours 3 dossiers : actifs financiers (42 à 50 pts), projets (21 à 34 pts), évaluation (20 à 34 pts).",
+  top: [["Obligations : Trab, valeur, sensibilité", "8 sur 8, et c'est le plus gros dossier (42 à 50 pts)."], ["MEDAF et coût du capital", "8 sur 8, et ça sert aussi dans les dossiers projets et évaluation."], ["CAF, BFRE et flux d'un projet", "8 sur 8, calcul mécanique : des points sûrs."]],
+  g: [["Tombe souvent", "4 fois ou plus", [
+    ["Obligations : Trab, valeur, sensibilité", 8, "3 à 5 questions chaque année.", "Cours 1 p44-62"],
+    ["MEDAF, bêta, alpha de Jensen", 8, "Tombe seul et sert au coût du capital.", "Cours 1 p90-91"],
+    ["Flux d'un projet : CAF, taux d'EBE, BFRE", 8, "Le dossier projets est là à chaque session.", ""],
+    ["Coût du capital (poser, conditions, prime d'illiquidité)", 8, "À poser, ou à retrouver quand une donnée manque.", ""],
+    ["FTDE et valeur terminale", 8, "Le dossier évaluation est là à chaque session.", ""],
+    ["Comparables : calcul par les multiples", 8, "Deuxième méthode du dossier évaluation.", ""],
+    ["Choix de projets : indépendants, exclusifs, rationnement", 7, "Projets exclusifs : la VAN l'emporte sur le TIR.", ""],
+    ["Bêta désendetté / réendetté", 7, "Plus de dette donne un bêta des capitaux propres plus élevé.", ""],
+    ["Gordon-Shapiro", 7, "Valeur = D1 / (k − g).", ""],
+    ["Placement et valeur acquise", 6, "Intérêts composés, taux équivalent.", ""],
+    ["Textes à incohérences sur les obligations", 6, "Coupon couru, pied du coupon, sens taux / prix.", ""],
+    ["Risque de taux ou de crédit : quelle obligation choisir", 5, "", ""],
+    ["Choisir entre actions : diversification, corrélation, CV", 5, "", ""],
+    ["Analyse graphique, fondamentale, arbitrage", 5, "Questions de cours rapides.", ""],
+    ["OCA (obligations convertibles)", 5, "", ""],
+    ["Notation : investment grade, high yield", 4, "", ""],
+    ["Erreurs sur l'écart-type et la variance", 4, "Écart-type en n − 1.", ""],
+    ["ETF, gestion passive ou active", 4, "", ""],
+    ["Limites des comparables", 4, "2 limites à citer.", ""]]],
+  ["Tombe parfois", "1 à 3 fois", [
+    ["Deux justifications de l'intérêt", 3, "", ""],
+    ["Rendement ou rentabilité d'une action", 3, "", ""],
+    ["Textes à incohérences sur les actions", 3, "", ""],
+    ["TIR irréaliste, TIR global", 3, "", ""],
+    ["Poser une VAN", 3, "", ""],
+    ["Inconvénients de la méthode des FTDE", 3, "", ""],
+    ["Passer du PER au taux de rentabilité", 3, "", ""],
+    ["ANCC (actif net comptable corrigé)", 3, "", ""],
+    ["Valeur de marché de la dette, sens des taux", 3, "", ""],
+    ["Valeur d'un actif selon la date du 1er revenu", 2, "", ""],
+    ["Risques d'une augmentation de capital", 2, "", ""],
+    ["Primes et décotes (liquidité, capitalisation)", 2, "", ""],
+    ["Courbe des taux", 1, "", ""],
+    ["Leviers opérationnel et financier, effet sur le bêta", 1, "", ""],
+    ["Méthode mixte, valeur de rendement", 1, "", ""],
+    ["Poser un TIR", 1, "", ""]]],
+  ["Jamais tombé", "impasse possible", [
+    ["Fintechs, crowdfunding, blockchain, cryptoactifs, trading haute fréquence", 0, "", "Cours 1, partie 1, ch. 5"],
+    ["Finance comportementale et anomalies boursières", 0, "", "Cours 1, partie 1, ch. 4"],
+    ["Droit préférentiel de souscription (valeur du DPS)", 0, "", "Cours 2, partie 2, ch. 2"],
+    ["OBSA (bons de souscription)", 0, "", "Cours 2, partie 2, ch. 2"],
+    ["Financements internes : autofinancement, dividendes", 0, "", "Cours 2, partie 2, ch. 2"],
+    ["Évaluation immobilière et des start-up", 0, "", "Cours 2, partie 3, ch. 5"]]]]},
+  CDG: {n: 7, src: "7 sujets : examens 2023 à 2026, rattrapages 2023 à 2025", intro: "Un gros dossier rédigé (60 à 70 % des points) et un dossier de calcul (5 à 15 pts) dont le type change chaque année.",
+  top: [["Segmentation stratégique (DAS)", "6 sur 7, et facile à appliquer au cas."], ["Mintzberg : coalitions et configuration", "Configuration 6 sur 7, coalitions 5 sur 7 : souvent dans la même question."], ["PESTEL et RSE / loi Pacte", "6 sur 7 chacun : de la récitation, des points rapides."]],
+  g: [["Tombe souvent", "4 fois ou plus", [
+    ["Un dossier de calcul", 7, "Toujours là, mais le type tourne (voir « parfois »).", "Cours 1 p62-71"],
+    ["Segmentation stratégique (DAS)", 6, "", ""],
     ["PESTEL, opportunités et menaces", 6, "Le PESTEL décrit le contexte, pas l'entreprise.", ""],
-    ["Diversification, synergies, Ansoff", 6, "Liée ou non liée, avec justification par le cas.", ""],
-    ["Modèles de gouvernance", 5, "Familial, actionnarial, partenarial, managérial, avec avantages et limites.", ""],
-    ["Stratégies génériques de Porter", 5, "Domination par les coûts, différenciation, focalisation.", ""],
-    ["Chaîne de valeur et Canvas", 5, "Différences, puis 4 rubriques appliquées au cas.", ""],
-    ["5 + 1 forces et facteurs clés de succès", 4, "Forces notées sur 10.", ""],
-    ["Etzioni, Goold et Campbell, CSRD…", null, "Priorité 3 : déjà tombé, mais rarement.", "p156-157, p178-181"]]},
-  MSI: {n: 7, intro: "Un cas d'entreprise en 2 ou 3 dossiers, presque toujours avec un ordonnancement chiffré.", l: [
-    ["Ordonnancement MPM ou Gantt", 7, "11 à 15 points sur un seul exercice, et c'est mécanique.", ""],
-    ["DSI : place, missions, organisation", 7, "RUN / BUILD / VISION, rattachement à la direction générale.", "p68-79"],
-    ["Désalignement et modèle SAM", 6, "Prouver le désalignement avec le cas, puis ancrage, pivot, impact.", "p100-105"],
-    ["PGI / ERP", 6, "Caractéristiques, gains, limites, alternatives.", ""],
-    ["Acteurs du projet (MOA, MOE, comités…)", 6, "Questions de cours appliquées au cas.", "Cours 2 p9-40"],
-    ["Urbanisation et cartographie", 5, "Strates et hétérogénéité du SI.", "p106-115"],
-    ["Schéma directeur et SI cible", 4, "", "p116-124"],
-    ["Écarts de suivi de projet", "5-7", "Écart de coût = CRTE − CPTE ; écart de délai = CPTE − CPTP.", ""],
-    ["Risques, agilité, recette, résistance au changement", "5-7", "Priorité 2, sans comptage précis.", ""],
-    ["Maturité numérique, CRM, SIRH, SQL…", null, "Priorité 3 : déjà tombé, mais rarement.", "p37-58"]]}
+    ["Configuration de Mintzberg", 6, "", "Cours 1 p108-114"],
+    ["RSE, loi Pacte, entreprise à mission, parties prenantes", 6, "", ""],
+    ["Diversification, synergies, croissance, Ansoff", 6, "Liée ou non liée, justifiée par le cas.", ""],
+    ["Coalitions interne et externe", 5, "", "Cours 1 p108-114"],
+    ["Stratégies génériques de Porter", 5, "Coûts, différenciation, focalisation.", ""],
+    ["Chaîne de valeur", 5, "", ""],
+    ["Modèle de gouvernance", 5, "Familial, actionnarial, partenarial, managérial.", ""],
+    ["5 (+1) forces de Porter et facteurs clés de succès", 4, "", ""]]],
+  ["Tombe parfois", "1 à 3 fois", [
+    ["Calcul : seuil de rentabilité, marge de sécurité, levier", 3, "Le type de calcul le plus fréquent.", ""],
+    ["Canvas / business model", 3, "", ""],
+    ["Calcul : coûts complets, répartition, marges", 2, "", "Cours 1 p62-71"],
+    ["Calcul : écarts sur matières et main-d'œuvre", 2, "", ""],
+    ["Segmentation stratégique ou marketing", 2, "", ""],
+    ["Les 5 composantes de Mintzberg", 2, "", ""],
+    ["Etzioni (types de pouvoir)", 2, "", ""],
+    ["Calcul : ROI, ROE, bénéfice résiduel, CMPC", 1, "", ""],
+    ["Goold et Campbell (styles de gestion)", 1, "", ""],
+    ["Ressources, compétences, forces et faiblesses", 1, "", ""],
+    ["Système de direction", 1, "", ""],
+    ["Indicateur extra-financier", 1, "", "Cours 1 p178-181"]]],
+  ["Jamais tombé", "impasse possible", [
+    ["Modes de contrôle et fonction contrôleur de gestion", 0, "", "Cours 1, partie 1, ch. 1"],
+    ["Budgets, tableaux de bord, balanced scorecard", 0, "", "Cours 2, partie 2, ch. 3"],
+    ["Contrôle interne (COSO), leviers de Simons", 0, "", "Cours 2, partie 2, ch. 3"],
+    ["Contrôle des projets", 0, "", "Cours 2, partie 2, ch. 3"],
+    ["Externalisation (faire ou faire faire), coopération", 0, "", "Cours 1, partie 3, ch. 2"],
+    ["Gestion par les activités (ABC)", 0, "", "Cours 1, partie 3, ch. 3"],
+    ["Fonction RH et sa performance", 0, "", "Cours 1, partie 4"]]]]},
+  MSI: {n: 7, src: "7 sujets : examens 2023 à 2026, rattrapages 2023 et 2024, examen blanc 2022", intro: "Un cas d'entreprise en 2 ou 3 dossiers (stratégie, projet, DSI), presque toujours avec un ordonnancement chiffré.",
+  top: [["Ordonnancement MPM (chemin critique, marges)", "7 sur 7, 11 à 15 pts, et c'est mécanique."], ["DSI : missions, place, organigramme", "7 sur 7."], ["Désalignement et réalignement (SAM)", "6 sur 7."]],
+  g: [["Tombe souvent", "4 fois ou plus", [
+    ["Ordonnancement MPM ou Gantt : durée, chemin critique, marges", 7, "11 à 15 pts sur un seul exercice.", ""],
+    ["DSI : missions, place, rattachement", 7, "RUN / BUILD / VISION.", "Cours 1 p68-79"],
+    ["Désalignement prouvé par le cas, puis réalignement", 6, "Modèle SAM : ancrage, pivot, impact.", "Cours 1 p100-105"],
+    ["Acteurs et équipes du projet (MOA, MOE, AMOA, comités)", 6, "", "Cours 2 p9-40"],
+    ["PGI / ERP : principes, avantages, limites", 5, "", ""],
+    ["Étapes d'un projet PGI", 4, "", ""],
+    ["Alternatives au PGI : EAI, middleware", 4, "", ""],
+    ["Schéma directeur", 4, "", "Cours 1 p116-124"]]],
+  ["Tombe parfois", "1 à 3 fois", [
+    ["Gouvernance des SI", 3, "", ""],
+    ["Fonctionner sans DSI : avantages, risques, solutions", 3, "", ""],
+    ["Rôle de l'intégrateur", 3, "", ""],
+    ["Profil de risque du projet", 3, "", ""],
+    ["Méthodes agiles", 3, "", ""],
+    ["Urbanisation, hétérogénéité, strates", 3, "", "Cours 1 p106-115"],
+    ["Processus, workflow, approche processus", 3, "", ""],
+    ["La recette", 2, "", ""],
+    ["Progiciel ou spécifique, choix de l'éditeur, open source", 2, "", ""],
+    ["Causes d'échec, résistance au changement", 2, "", ""],
+    ["Écarts de coût et de délai, réévaluation du budget", 2, "Écart de coût = CRTE − CPTE ; écart de délai = CPTE − CPTP.", ""],
+    ["Fonctionnalités d'un CRM ou d'un SIRH", 2, "", ""],
+    ["Base de données, requête SQL", 2, "", ""],
+    ["Apports et retombées d'un projet", 2, "", ""],
+    ["Maturité numérique", 1, "", "Cours 2 p37-58"],
+    ["Intelligence économique", 1, "", ""],
+    ["Maintenance", 1, "", ""],
+    ["Cartographie du SI", 1, "", ""],
+    ["Critères pour recruter un DSI", 1, "", ""]]],
+  ["Jamais tombé", "impasse possible", [
+    ["Gestion des connaissances", 0, "", "Cours 2, ch. 5"],
+    ["Contrats avec les ESN, externalisation, cloud", 0, "", "Cours 2, ch. 4"],
+    ["Mesure de la performance informatique, coûts et budgets", 0, "", "Cours 2, ch. 6"],
+    ["Audit informatique", 0, "", "Cours 2, ch. 7"],
+    ["Qualité du projet", 0, "", "Cours 2, ch. 2"],
+    ["Sécurité informatique (jamais en question directe)", 0, "", ""]]]]}
 };
 let probaM = "FIN";
-function verdict(p) { return p >= 100 ? ["Quasi sûr", "v1"] : p >= 80 ? ["Très probable", "v2"] : p >= 55 ? ["Probable", "v3"] : ["Possible", "v4"]; }
 function viewProba() {
   setTitle("Probabilités", false, "Ce qui a le plus de chances de tomber");
   const P = PROBAS[probaM];
-  let h = head("flag", "c-pink", "Ce qui va tomber", `Calcul : nombre de sessions où le sujet est tombé, sur ${P.n} sujets d'examen analysés (2023-2026). Ce qui est tombé souvent a de fortes chances de retomber, mais rien n'est garanti.`);
+  let h = head("flag", "c-pink", "Ce qui va tomber", `J'ai relu les ${P.n} sujets d'annales et compté combien de fois chaque sujet est tombé. Ce qui tombe souvent a de fortes chances de retomber, mais rien n'est garanti.`);
   h += chips([["FIN", "Finance", "FIN"], ["CDG", "Contrôle de gestion", "CDG"], ["MSI", "MSI", "MSI"]], probaM, "pm");
-  h += `<p class="note">${esc(P.intro)}</p><div class="group proba ${probaM}">`;
-  h += P.l.map(([t, n, why, pg]) => {
-    const p = n == null ? 25 : typeof n === "string" ? Math.round((+n.split("-")[0] + +n.split("-")[1]) / 2 / P.n * 100) : Math.round(n / P.n * 100);
-    const [v, vc] = n == null ? ["Possible", "v4"] : verdict(p), lab = n == null ? "rare" : typeof n === "string" ? n.replace("-", " à ") + " sur " + P.n : n + " sur " + P.n;
-    return `<div class="pr"><div class="pt"><b>${esc(t)}</b><span class="vd ${vc}">${v}</span></div><div class="pb"><div class="bar"><i style="width:${p}%"></i></div><span>${lab}</span></div>${why ? `<p>${esc(why)}${pg ? ` <em>(${esc(pg)})</em>` : ""}</p>` : pg ? `<p><em>${esc(pg)}</em></p>` : ""}</div>`;
-  }).join("") + `</div><p class="small mut">Source : analyse des annales dans les fiches « Priorités des annales ». Le verdict (quasi sûr, très probable…) est une lecture de ces chiffres [proposition personnelle].</p>`;
+  h += `<p class="note">${esc(P.intro)}</p>`;
+  h += `<section class="panel top3"><div class="ph"><div><h2>Si tu n'as que 2 h</h2><p>Points en jeu × fréquence × facilité [proposition personnelle]</p></div></div><ol>${P.top.map(([t, w]) => `<li><b>${esc(t)}</b><span>${esc(w)}</span></li>`).join("")}</ol></section>`;
+  P.g.forEach(([gt, gs, l], gi) => {
+    h += `<h3 class="sec">${esc(gt)} <span class="mut">· ${esc(gs)}</span></h3><div class="group proba g${gi + 1} ${probaM}">`;
+    h += l.map(([t, n, why, pg]) => `<div class="pr"><div class="pt"><b>${esc(t)}</b><span class="vd v${gi + 1}">${n ? n + " / " + P.n : "0 / " + P.n}</span></div>${gi < 2 ? `<div class="pb"><div class="bar"><i style="width:${Math.round(n / P.n * 100)}%"></i></div></div>` : ""}${why || pg ? `<p>${esc(why)}${pg ? ` <em>(${esc(pg)})</em>` : ""}</p>` : ""}</div>`).join("");
+    h += `</div>`;
+    if (gi === 2) h += `<p class="small mut">Impasse possible sur ces chapitres, et aussi sur ceux tombés une seule fois, si le temps manque [proposition personnelle]. Une impasse reste un pari : un sujet jamais tombé peut tomber un jour.</p>`;
+  });
+  h += `<p class="small mut">Source : ${esc(P.src)} (dossier Drive, fichiers « Sujets »), et sommaires des cours pour les chapitres jamais tombés.</p>`;
   V().innerHTML = h;
   V().querySelectorAll("[data-pm]").forEach(b => b.onclick = () => { probaM = b.dataset.pm; viewProba(); });
 }
