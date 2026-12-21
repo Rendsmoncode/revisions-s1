@@ -1,6 +1,6 @@
 /* Révisions S1 – appli de révision hors ligne (sans framework) – v2 */
 "use strict";
-const APP_VERSION = "5.2.0";
+const APP_VERSION = "5.3.0";
 /* Deux interfaces : « admin » (tout) et « classe » (fiches + ce qui a le plus de chances de tomber) */
 const CLASSE = window.RS1_MODE === "classe";
 const BASE = CLASSE ? "../" : "";
@@ -60,7 +60,7 @@ const MATIC = {FIN:["fin","c-blue"], CDG:["cdg","c-violet"], MSI:["msi","c-green
 const bdg = (n, col = "", size = "") => `<span class="bdg ${col} ${size}">${ic(n)}</span>`;
 const matB = (m, size = "") => { const x = MATIC[m] || ["info", ""]; return bdg(x[0], x[1], size); };
 const PG = html => `<div class="pg">${ic("open")}<span>${html}</span></div>`;
-const LOGO = '<svg viewBox="0 0 24 24" fill="none" stroke="#0b0c14" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9 12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v5c3 2.5 8 2.5 11 0v-5"/><path d="M21.5 9v5"/></svg>';
+const LOGO = '<svg viewBox="6 34 88 42" aria-hidden="true"><path d="M31 60 C31 46 36 37 50 37 C64 37 69 46 69 60 Z" fill="#e9c46a"/><ellipse cx="50" cy="62" rx="42" ry="8" fill="#e9c46a"/><path class="g" d="M30 60 C40 63.5 60 63.5 70 60" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M30.6 51.2 C40 54.4 60 54.4 69.4 51.2 L69.1 49 C60 52.2 40 52.2 30.9 49 Z" fill="#d62828"/></svg>';
 
 /* ---------- stockage local ---------- */
 let PREFIX = CLASSE ? "rs1c." : "rs1.";

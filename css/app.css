@@ -512,3 +512,7 @@ main{max-width:1080px}
 .top3 li span{font-size:.875rem;color:var(--mut)}
 .sec .mut{font-weight:400;font-size:.85em}
 .vd.v3{background:var(--card2);color:var(--mut)}
+/* v5.3 : logo chapeau de paille (Rendsmoncode) */
+.logo svg{width:26px;height:auto}
+.logo svg path{stroke:none}
+.logo svg path.g{stroke:var(--ink)}
