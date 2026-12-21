@@ -1,6 +1,6 @@
 /* Révisions S1 – appli de révision hors ligne (sans framework) – v2 */
 "use strict";
-const APP_VERSION = "2.1.0";
+const APP_VERSION = "3.0.0";
 /* Deux interfaces : « admin » (tout) et « classe » (fiches + ce qui a le plus de chances de tomber) */
 const CLASSE = window.RS1_MODE === "classe";
 const BASE = CLASSE ? "../" : "";
@@ -31,6 +31,7 @@ const IC = {
   moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
   back:'<path d="M15 5l-7 7 7 7"/>',
   arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+  chev:'<path d="m9 5 7 7-7 7"/>',
   check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',
   x:'<path d="M6 6l12 12M18 6 6 18"/>',
   search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
@@ -114,7 +115,7 @@ function buildNav() {
   $("#logo1").innerHTML = LOGO; $("#logo2").innerHTML = LOGO;
   $("#back").innerHTML = ic("back"); $("#gear").innerHTML = ic("gear");
   const e = EXAMS.find(([d]) => daysTo(d) >= 0);
-  $("#sidefoot").innerHTML = e ? `<div class="mini"><span class="lab">Prochain partiel</span><b class="grad">${jLabel(daysTo(e[0]))}</b><span>${esc(e[1])} · ${esc(fmtDay(e[0]))}</span></div>` : "";
+  $("#sidefoot").innerHTML = e ? `<div class="mini"><span class="lab">Prochain partiel</span><b>${jLabel(daysTo(e[0]))}</b><span>${esc(e[1])} · ${esc(fmtDay(e[0]))}</span></div>` : "";
 }
 const routes = CLASSE ? {accueil: viewAccueilClasse, probables: viewProbables, fiches: viewFiches, fiche: viewFiche, cartes: viewCartes, reglages: viewReglages} : {accueil: viewAccueil, agenda: viewAgenda, fiches: viewFiches, fiche: viewFiche, cartes: viewCartes, qcm: viewQcm, erreurs: viewErreurs, chrono: viewChrono, reglages: viewReglages};
 let enterT;
@@ -123,6 +124,7 @@ function route() {
   const key = routes[r] ? r : "accueil", nav = key === "fiche" ? "fiches" : key;
   document.querySelectorAll("#tabs a, #sidenav a").forEach(a => a.classList.toggle("on", a.dataset.r === nav));
   if (key !== "chrono") stopChronoTick();
+  document.body.classList.toggle("home", key === "accueil");
   routes[key](decodeURIComponent(arg || ""));
   const v = V(); v.classList.remove("enter"); void v.offsetWidth; v.classList.add("enter");
   clearTimeout(enterT); enterT = setTimeout(() => v.classList.remove("enter"), 1000);
@@ -134,7 +136,7 @@ function curTheme() { return document.documentElement.dataset.theme || (matchMed
 function themeUI() {
   const d = curTheme() === "dark";
   $("#themebtn").innerHTML = ic(d ? "sun" : "moon"); $("#themebtn").title = d ? "Passer en mode clair" : "Passer en mode sombre";
-  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = d ? "#04050a" : "#eceffa";
+  document.querySelectorAll('meta[name="theme-color"]').forEach(m => m.content = d ? "#000000" : "#f2f2f7");
 }
 $("#themebtn").onclick = () => { const n = curTheme() === "dark" ? "light" : "dark"; document.documentElement.dataset.theme = n; localStorage.setItem(PREFIX + "theme", n); themeUI(); if (location.hash === "#reglages") viewReglages(); };
 function toggleDone(k) { const d = store.get("done", {}); if (d[k]) delete d[k]; else d[k] = 1; store.set("done", d); if (d[k]) toast("Bravo, séance cochée !"); }
@@ -148,44 +150,45 @@ function slotHTML(s) {
    ========================================================= */
 function viewAccueil() {
   const D = DB.agenda, t = today(), done = store.get("done", {});
-  setTitle("Accueil", false, cap(fmtDay(t)));
-  const keys = Object.keys(D).filter(k => D[k].h !== "0"), n = keys.filter(k => done[k]).length, pct = keys.length ? Math.round(n / keys.length * 100) : 0;
-  const next = EXAMS.find(([d]) => daysTo(d) >= 0), j = next ? daysTo(next[0]) : -1;
+  setTitle("Aujourd'hui", false, cap(fmtDay(t)));
   const focus = D[t] ? t : (Object.keys(D).find(k => k >= t) || t), info = D[focus];
-  const st = store.get("leitner", {}), cards = allCards(), due = cards.filter(c => st[c.id] && st[c.id].d <= t).length, seen = cards.filter(c => st[c.id]).length;
+  const st = store.get("leitner", {}), cards = allCards(), due = cards.filter(c => st[c.id] && st[c.id].d <= t).length;
   const hist = store.get("qhist", []), avg = hist.length ? Math.round(hist.reduce((p, x) => p + x.s / x.n, 0) / hist.length * 100) : null;
-  const errs = store.get("err", []), errTodo = errs.filter(e => !e.rev).length, ch = store.get("chrono", null);
-  const hr = new Date().getHours();
-  let h = `<section class="hero"><span class="eyebrow"><i></i>${hr < 18 ? "Bonjour" : "Bonsoir"} · ${esc(cap(fmtDay(t)))}</span>`;
-  h += next ? (j === 0 ? `<h1 class="display">C'est le <span class="grad">jour J</span>.<br>On y est.</h1>` : `<h1 class="display">Plus que <span class="grad">${j} jour${j > 1 ? "s" : ""}</span><br>avant les partiels.</h1>`) : `<h1 class="display">Partiels <span class="grad">terminés</span>.</h1>`;
-  h += info ? `<p class="lead">${esc(info.p)}</p>` : "";
-  h += `</section><div class="bento">`;
+  const errs = store.get("err", []), ch = store.get("chrono", null);
+  const ex = EXAMS.map(([d, l]) => [daysTo(d), l]).filter(([j]) => j >= 0);
+  const dans = j => j === 0 ? "aujourd'hui" : j === 1 ? "demain" : "dans <b>" + j + " jours</b>";
+  let h = `<h1 class="big-title">Aujourd'hui</h1><p class="big-sub">${esc(cap(fmtDay(t)))}${ex.length ? " · " + ex.map(([j, l]) => esc(l) + " " + dans(j)).join(", ") : " · partiels terminés"}</p>`;
   // séance du jour
-  h += `<section class="tile t-today"><div class="th"><div class="tt">${bdg("bolt", "g")}<div><b>${focus === t ? "Séance du jour" : "Prochaine séance"}</b><span>${esc(cap(fmtDay(focus)))}${info && info.h !== "0" ? " · " + esc(info.h) : ""}</span></div></div></div>`;
-  if (!info) h += `<p class="mut">Rien de prévu.</p>`;
-  else if (info.h === "0") h += `<div class="rest">${bdg("rest", "c-sky", "s")}<span>Jour de repos. Recharge les batteries.</span></div>`;
+  const m0 = info && info.s[0] ? info.s[0][0] : "OFF";
+  h += `<div class="home-cols"><div><section class="tile today ${m0}"><div class="tt"><h2>${focus === t ? "Séance du jour" : "Prochaine séance"}</h2><span>${focus === t ? (info && info.h !== "0" ? esc(info.h) : "") : esc(cap(fmtDay(focus)))}</span></div>`;
+  if (!info) h += `<p class="rest">Rien de prévu.</p></section>`;
+  else if (info.h === "0") h += `<div class="rest">${ic("rest")}<span>Jour de repos. Les cartes mémoire restent là si tu as 5 minutes.</span></div></section>`;
   else {
-    h += info.s.map(slotHTML).join("");
-    h += `<div class="acts">${info.f ? `<a class="btn pri" href="#fiche/${esc(info.f)}">Ouvrir la fiche ${ic("arrow")}</a>` : ""}<button class="btn${done[focus] ? " ok" : ""}" id="tog">${done[focus] ? ic("check") + " Séance faite" : "Marquer comme faite"}</button></div>`;
+    h += `<div class="slots">${info.s.map(slotHTML).join("")}</div>`;
+    if (info.n) h += `<div class="slots"><p class="note">${esc(info.n)}</p></div>`;
+    h += `<div class="acts">${info.f ? `<a class="btn pri ${m0}" href="#fiche/${esc(info.f)}">Ouvrir la fiche</a>` : ""}<button class="btn${done[focus] ? " ok" : ""}" id="tog">${done[focus] ? ic("check") + " Séance faite" : "Marquer comme faite"}</button></div></section>`;
   }
-  h += `</section>`;
-  // partiels
-  h += `<section class="tile t-exams"><div class="th"><span class="lab">Partiels</span></div>` + EXAMS.map(([d, l, m]) => `<div class="ex ${m}">${bdg("cap", m === "FIN" ? "c-blue" : "c-green", "s")}<div><b>${esc(l)}</b><span>${esc(cap(fmtDay(d)))}</span></div><strong>${jLabel(daysTo(d))}</strong></div>`).join("") + `</section>`;
-  // programme
-  h += `<section class="tile t-prog">${donut(pct, pct + " %", "fait", 104)}<div class="pt"><span class="lab">Programme</span><b>${n} séance${n > 1 ? "s" : ""} sur ${keys.length}</b><span>${keys.length - n} restante${keys.length - n > 1 ? "s" : ""} avant le 15 janvier</span><div class="bar"><i style="width:${pct}%"></i></div></div></section>`;
-  // raccourcis
-  const tl = (href, i, c, name, num, sub) => `<a class="tile t-link" href="${href}">${bdg(i, c)}<span class="nm">${name}</span><b class="num">${num}</b><span class="mut">${sub}</span><span class="go">${ic("arrow")}</span></a>`;
-  h += tl("#cartes", "cards", "c-green", "Cartes mémoire", due, `à revoir · ${seen}/${cards.length} vues`);
-  h += tl("#qcm", "qcm", "c-amber", "QCM", avg == null ? "—" : avg + "<small>%</small>", hist.length ? `moyenne sur ${hist.length} quiz` : "aucun quiz fait");
-  h += tl("#erreurs", "err", "c-pink", "Carnet d'erreurs", errs.length, `${errTodo} jamais relue${errTodo > 1 ? "s" : ""}`);
-  h += tl("#chrono", "clock", "c-sky", "Chrono d'examen", ch ? fmtT(remaining(ch)) : "3 h", ch ? (ch.paused != null ? "en pause" : "en cours") : "épreuve blanche");
   // semaine
-  h += `<section class="tile t-week"><div class="th"><span class="lab">Les 7 prochains jours</span><a class="lnk" href="#agenda">Agenda ${ic("arrow")}</a></div><div class="week">`;
+  h += `<h3 class="sec">Cette semaine</h3><div class="group"><div class="week">`;
   for (let i = 0; i < 7; i++) {
     const k = addDays(t, i), x = D[k], dd = new Date(k + "T12:00:00");
-    h += `<button class="wd${i === 0 ? " now" : ""}${x && x.ex ? " exam" : ""}${done[k] ? " done" : ""}" data-k="${k}"${x ? "" : " disabled"}><span>${DN[dd.getDay()].slice(0, 3)}</span><b>${dd.getDate()}</b><span class="dots">${x ? [...new Set(x.s.map(s => s[0]))].map(s => `<i class="${s}"></i>`).join("") : ""}</span></button>`;
+    h += `<button class="wd${i === 0 ? " now" : ""}${x && x.ex ? " exam" : ""}${done[k] ? " done" : ""}" data-k="${k}"${x ? "" : " disabled"} aria-label="${esc(fmtDay(k))}"><span>${DN[dd.getDay()].slice(0, 3)}</span><b>${dd.getDate()}</b><span class="dots">${x ? [...new Set(x.s.map(s => s[0]))].filter(m => m !== "OFF").map(s => `<i class="${s}"></i>`).join("") : ""}</span></button>`;
   }
-  h += `</div></section></div>`;
+  h += `</div></div></div><div>`;
+  // progression par matière
+  const keys = Object.keys(D).filter(k => D[k].h !== "0");
+  h += `<h3 class="sec">Programme</h3><div class="group prog">` + ["FIN", "CDG", "MSI"].map(m => {
+    const ks = keys.filter(k => D[k].s.some(s => s[0] === m)), n = ks.filter(k => done[k]).length, p = ks.length ? Math.round(n / ks.length * 100) : 0;
+    return `<div class="li ${m}">${matB(m, "s")}<div class="tx"><b>${MATS[m]}</b><div class="bar"><i style="width:${p}%"></i></div></div><span class="val">${n}/${ks.length}</span></div>`;
+  }).join("") + `</div>`;
+  // entraînement
+  const row = (href, i, c, name, sub, val, on) => `<a class="li ${c}" href="${href}">${bdg(i, c, "s")}<div class="tx"><b>${name}</b><span>${sub}</span></div><span class="val${on ? " on" : ""}">${val}</span>${ic("chev", "chev")}</a>`;
+  h += `<h3 class="sec">S'entraîner</h3><div class="group">`;
+  h += row("#cartes", "cards", "c-green", "Cartes mémoire", due ? "à revoir aujourd'hui" : `${cards.length} cartes`, due || "", due > 0);
+  h += row("#qcm", "qcm", "c-blue", "QCM", hist.length ? `moyenne sur ${hist.length} quiz` : "style des annales", avg == null ? "" : avg + " %", false);
+  h += row("#erreurs", "err", "c-pink", "Carnet d'erreurs", errs.length ? "à relire avant l'examen" : "vide pour l'instant", errs.length || "", false);
+  h += row("#chrono", "clock", "c-violet", "Chrono d'examen", ch ? (ch.paused != null ? "en pause" : "en cours") : "épreuve blanche", ch ? fmtT(remaining(ch)) : "", !!ch);
+  h += `</div></div></div>`;
   V().innerHTML = h;
   $("#tog") && ($("#tog").onclick = () => { toggleDone(focus); viewAccueil(); });
   V().querySelectorAll(".wd[data-k]").forEach(b => b.onclick = () => { agSel = b.dataset.k; location.hash = "#agenda"; });
@@ -391,7 +394,7 @@ function viewQcm() {
   const hist = store.get("qhist", []);
   if (hist.length) {
     const byM = {}; hist.forEach(x => { (byM[x.m] = byM[x.m] || []).push(x.s / x.n); });
-    h += `<h3 class="sec">Mes moyennes</h3><div class="avgs">` + Object.entries(byM).map(([m, a]) => { const p = Math.round(a.reduce((s, c) => s + c, 0) / a.length * 100); return `<div class="tile">${donut(p, p + "%", a.length + " quiz", 96)}<span class="tag ${m || "OFF"}">${m ? MATS[m] || m : "Toutes"}</span></div>`; }).join("") + `</div>`;
+    h += `<h3 class="sec">Mes moyennes</h3><div class="avgs">` + Object.entries(byM).map(([m, a]) => { const p = Math.round(a.reduce((s, c) => s + c, 0) / a.length * 100); return `<div class="tile"><span class="pc">${p} %</span><span class="small mut">${a.length} quiz</span><span class="tag ${m || "OFF"}">${m ? MATS[m] || m : "Toutes"}</span></div>`; }).join("") + `</div>`;
     h += `<h3 class="sec">Historique</h3><section class="tile"><table class="hist"><tr><th>Date</th><th>Matière</th><th>Score</th></tr>` + hist.slice(-25).reverse().map(x => `<tr><td>${esc(x.d)}</td><td>${x.m ? `<span class="tag ${x.m}">${x.m}</span>` : "Toutes"} ${esc(x.ch ? chapName(x.m, x.ch) : "")}</td><td><b>${x.s}/${x.n}</b></td></tr>`).join("") + `</table></section>`;
   }
   V().innerHTML = h;
@@ -592,6 +595,7 @@ function viewReglages() {
 function netState() { $("#offline").hidden = navigator.onLine; }
 window.addEventListener("online", netState); window.addEventListener("offline", netState);
 window.addEventListener("hashchange", route);
+window.addEventListener("scroll", () => document.body.classList.toggle("scrolled", scrollY > 4), {passive: true});
 matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", themeUI);
 (async () => {
   buildNav(); themeUI(); netState();
