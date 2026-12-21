@@ -1,6 +1,6 @@
 /* Service worker : met toute l'appli en cache pour qu'elle marche hors ligne.
    Changer VERSION à chaque mise à jour du contenu. */
-const VERSION = "rs1-v5.0.0";
+const VERSION = "rs1-v5.1.0";
 const FILES = [
   "./", "index.html", "manifest.webmanifest", "css/app.css", "js/app.js",
   "data/index.json", "data/prive.enc", "data/fiches.json", "data/fin.json", "data/cdg.json", "data/msi.json",

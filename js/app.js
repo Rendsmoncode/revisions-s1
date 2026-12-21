@@ -1,6 +1,6 @@
 /* Révisions S1 – appli de révision hors ligne (sans framework) – v2 */
 "use strict";
-const APP_VERSION = "5.0.0";
+const APP_VERSION = "5.1.0";
 /* Deux interfaces : « admin » (tout) et « classe » (fiches + ce qui a le plus de chances de tomber) */
 const CLASSE = window.RS1_MODE === "classe";
 const BASE = CLASSE ? "../" : "";
@@ -109,7 +109,7 @@ const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 const jLabel = j => j < 0 ? "Passé" : j === 0 ? "Jour J" : "J−" + j;
 
 /* ---------- navigation ---------- */
-const NAV = CLASSE ? [["accueil","Accueil","home","c-sky",1],["probables","Probables","flag","c-pink",1],["fiches","Fiches","book","c-violet",1],["cartes","Cartes","cards","c-green",1]] : [["accueil","Accueil","home","c-sky",1],["agenda","Agenda","cal","c-blue",1],["fiches","Fiches","book","c-violet",1],["cartes","Cartes","cards","c-green",1],["qcm","QCM","qcm","c-amber",1],["erreurs","Carnet d'erreurs","err","c-pink",0],["chrono","Chrono d'examen","clock","c-sky",0]];
+const NAV = CLASSE ? [["accueil","Accueil","home","c-sky",1],["probables","Probables","flag","c-pink",1],["fiches","Fiches","book","c-violet",1],["cartes","Cartes","cards","c-green",1]] : [["accueil","Accueil","home","c-sky",1],["agenda","Agenda","cal","c-blue",1],["fiches","Fiches","book","c-violet",1],["cartes","Cartes","cards","c-green",1],["qcm","QCM","qcm","c-amber",1],["proba","Probabilités","flag","c-pink",0],["erreurs","Carnet d'erreurs","err","c-pink",0],["chrono","Chrono d'examen","clock","c-sky",0]];
 function buildNav() {
   $("#sidenav").innerHTML = NAV.map(([r, l, i, c]) => `<a href="#${r}" data-r="${r}">${bdg(i, c, "s")}<span>${l}</span></a>`).join("") + `<hr><a href="#reglages" data-r="reglages">${bdg("gear", "", "s")}<span>Réglages</span></a>`;
   $("#tabs").innerHTML = NAV.filter(n => n[4]).map(([r, l, i]) => `<a href="#${r}" data-r="${r}">${ic(i)}<span>${l}</span></a>`).join("");
@@ -188,6 +188,7 @@ function viewAccueil() {
   // entraînement en cartes
   const tr = (href, i, c, name, sub, val, on) => `<a class="tr ${c}" href="${href}"><div class="top">${bdg(i, c, "s")}<span class="val${on ? " on" : ""}">${val}</span></div><b>${name}</b><span>${sub}</span></a>`;
   h += `<h3 class="sec">S'entraîner</h3><div class="train">`;
+  h += tr("#proba", "flag", "c-pink", "Ce qui va tomber", "probabilités par sujet", "", false);
   h += tr("#cartes", "cards", "c-green", "Cartes mémoire", due ? "à revoir aujourd'hui" : `${cards.length} cartes`, due || "", due > 0);
   h += tr("#qcm", "qcm", "c-blue", "QCM", hist.length ? `moyenne sur ${hist.length} quiz` : "style des annales", avg == null ? "" : avg + " %", false);
   h += tr("#erreurs", "err", "c-pink", "Carnet d'erreurs", errs.length ? "à relire avant l'examen" : "vide pour l'instant", errs.length || "", false);
@@ -197,6 +198,66 @@ function viewAccueil() {
   V().innerHTML = h;
   $("#tog") && ($("#tog").onclick = () => { toggleDone(focus); viewAccueil(); });
   V().querySelectorAll(".wd[data-k]").forEach(b => b.onclick = () => { agSel = b.dataset.k; location.hash = "#agenda"; });
+}
+
+
+/* ---------- probabilités (source : fiches « Priorités des annales », sujets 2023-2026) ---------- */
+// [sujet, sessions où c'est tombé (nombre, "5-7" ou null), pourquoi, pages]
+const PROBAS = {
+  FIN: {n: 8, intro: "Toujours 3 dossiers : actifs financiers (42 à 50 pts), projets (21 à 34 pts), évaluation (20 à 34 pts).", l: [
+    ["Obligations : Trab, valeur, sensibilité", 8, "Le plus gros dossier : 3 à 5 questions chaque année.", "Cours 1 p44-62"],
+    ["MEDAF, bêta, alpha de Jensen", 8, "Tombe seul et sert aussi à calculer le coût du capital.", "p90-91"],
+    ["Coût du capital", 8, "À poser, ou à retrouver quand une donnée manque.", ""],
+    ["Flux d'un projet (CAF, BFRE)", 8, "Le dossier projets est présent à toutes les sessions.", ""],
+    ["FTDE et valeur terminale", 8, "Le dossier évaluation est présent à toutes les sessions.", ""],
+    ["Comparables (multiples, PER)", 8, "Deuxième méthode du dossier évaluation, avec 2 limites à citer.", ""],
+    ["Textes à incohérences sur les obligations", "5-7", "Repérer les erreurs : coupon couru, prix au pied du coupon, taux et prix.", ""],
+    ["Choix de projets : VAN ou TIR", "5-7", "Projets exclusifs : la VAN l'emporte sur le TIR.", ""],
+    ["Bêta désendetté / réendetté", "5-7", "Plus de dette donne un bêta des capitaux propres plus élevé.", ""],
+    ["Placement et valeur acquise", "5-7", "Intérêts composés, taux équivalent.", ""],
+    ["Actions : écart-type, coefficient de variation, corrélation", "5-7", "Calcul court, écart-type en n − 1.", ""],
+    ["ETF, analyse graphique, arbitrage", "5-7", "Questions de cours rapides.", ""],
+    ["TIR global, OCA, Gordon-Shapiro", "5-7", "Revient souvent en fin de dossier.", ""],
+    ["Augmentation de capital, décotes, ANCC…", null, "Priorité 3 : déjà tombé, mais rarement.", ""]]},
+  CDG: {n: 7, intro: "Un gros dossier rédigé (60 à 70 % des points) et un dossier de calcul (30 à 40 %) dont le type change chaque année.", l: [
+    ["Segmentation stratégique (DAS)", 7, "La seule question posée à toutes les sessions.", ""],
+    ["Un dossier de calcul", 7, "Toujours là, mais le type tourne : coûts complets, écarts, seuil de rentabilité ou ROI. Impossible de savoir lequel, donc il faut revoir les 4.", "p62-71"],
+    ["Coalitions et configurations de Mintzberg", 6, "Interne + externe, puis on en déduit la configuration.", "Cours 1 p108-114"],
+    ["Loi Pacte, entreprise à mission, RSE", 6, "Des points de récitation faciles à prendre.", ""],
+    ["PESTEL, opportunités et menaces", 6, "Le PESTEL décrit le contexte, pas l'entreprise.", ""],
+    ["Diversification, synergies, Ansoff", 6, "Liée ou non liée, avec justification par le cas.", ""],
+    ["Modèles de gouvernance", 5, "Familial, actionnarial, partenarial, managérial, avec avantages et limites.", ""],
+    ["Stratégies génériques de Porter", 5, "Domination par les coûts, différenciation, focalisation.", ""],
+    ["Chaîne de valeur et Canvas", 5, "Différences, puis 4 rubriques appliquées au cas.", ""],
+    ["5 + 1 forces et facteurs clés de succès", 4, "Forces notées sur 10.", ""],
+    ["Etzioni, Goold et Campbell, CSRD…", null, "Priorité 3 : déjà tombé, mais rarement.", "p156-157, p178-181"]]},
+  MSI: {n: 7, intro: "Un cas d'entreprise en 2 ou 3 dossiers, presque toujours avec un ordonnancement chiffré.", l: [
+    ["Ordonnancement MPM ou Gantt", 7, "11 à 15 points sur un seul exercice, et c'est mécanique.", ""],
+    ["DSI : place, missions, organisation", 7, "RUN / BUILD / VISION, rattachement à la direction générale.", "p68-79"],
+    ["Désalignement et modèle SAM", 6, "Prouver le désalignement avec le cas, puis ancrage, pivot, impact.", "p100-105"],
+    ["PGI / ERP", 6, "Caractéristiques, gains, limites, alternatives.", ""],
+    ["Acteurs du projet (MOA, MOE, comités…)", 6, "Questions de cours appliquées au cas.", "Cours 2 p9-40"],
+    ["Urbanisation et cartographie", 5, "Strates et hétérogénéité du SI.", "p106-115"],
+    ["Schéma directeur et SI cible", 4, "", "p116-124"],
+    ["Écarts de suivi de projet", "5-7", "Écart de coût = CRTE − CPTE ; écart de délai = CPTE − CPTP.", ""],
+    ["Risques, agilité, recette, résistance au changement", "5-7", "Priorité 2, sans comptage précis.", ""],
+    ["Maturité numérique, CRM, SIRH, SQL…", null, "Priorité 3 : déjà tombé, mais rarement.", "p37-58"]]}
+};
+let probaM = "FIN";
+function verdict(p) { return p >= 100 ? ["Quasi sûr", "v1"] : p >= 80 ? ["Très probable", "v2"] : p >= 55 ? ["Probable", "v3"] : ["Possible", "v4"]; }
+function viewProba() {
+  setTitle("Probabilités", false, "Ce qui a le plus de chances de tomber");
+  const P = PROBAS[probaM];
+  let h = head("flag", "c-pink", "Ce qui va tomber", `Calcul : nombre de sessions où le sujet est tombé, sur ${P.n} sujets d'examen analysés (2023-2026). Ce qui est tombé souvent a de fortes chances de retomber, mais rien n'est garanti.`);
+  h += chips([["FIN", "Finance", "FIN"], ["CDG", "Contrôle de gestion", "CDG"], ["MSI", "MSI", "MSI"]], probaM, "pm");
+  h += `<p class="note">${esc(P.intro)}</p><div class="group proba ${probaM}">`;
+  h += P.l.map(([t, n, why, pg]) => {
+    const p = n == null ? 25 : typeof n === "string" ? Math.round((+n.split("-")[0] + +n.split("-")[1]) / 2 / P.n * 100) : Math.round(n / P.n * 100);
+    const [v, vc] = n == null ? ["Possible", "v4"] : verdict(p), lab = n == null ? "rare" : typeof n === "string" ? n.replace("-", " à ") + " sur " + P.n : n + " sur " + P.n;
+    return `<div class="pr"><div class="pt"><b>${esc(t)}</b><span class="vd ${vc}">${v}</span></div><div class="pb"><div class="bar"><i style="width:${p}%"></i></div><span>${lab}</span></div>${why ? `<p>${esc(why)}${pg ? ` <em>(${esc(pg)})</em>` : ""}</p>` : pg ? `<p><em>${esc(pg)}</em></p>` : ""}</div>`;
+  }).join("") + `</div><p class="small mut">Source : analyse des annales dans les fiches « Priorités des annales ». Le verdict (quasi sûr, très probable…) est une lecture de ces chiffres [proposition personnelle].</p>`;
+  V().innerHTML = h;
+  V().querySelectorAll("[data-pm]").forEach(b => b.onclick = () => { probaM = b.dataset.pm; viewProba(); });
 }
 
 function viewAccueilAmi() {
@@ -212,6 +273,7 @@ function viewAccueilAmi() {
   h += `</div></section>`;
   const tr = (href, i, c, name, sub, val, on) => `<a class="tr ${c}" href="${href}"><div class="top">${bdg(i, c, "s")}<span class="val${on ? " on" : ""}">${val}</span></div><b>${name}</b><span>${sub}</span></a>`;
   h += `<h3 class="sec">S'entraîner</h3><div class="train">`;
+  h += tr("#proba", "flag", "c-pink", "Ce qui va tomber", "probabilités par sujet", "", false);
   h += tr("#cartes", "cards", "c-green", "Cartes mémoire", due ? "à revoir aujourd'hui" : `${cards.length} cartes`, due || "", due > 0);
   h += tr("#qcm", "qcm", "c-blue", "QCM", hist.length ? `moyenne sur ${hist.length} quiz` : "style des annales", avg == null ? "" : avg + " %", false);
   h += tr("#erreurs", "err", "c-pink", "Carnet d'erreurs", errs.length ? "à relire avant l'examen" : "vide pour l'instant", errs.length || "", false);
@@ -710,6 +772,7 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", themeUI)
 (async () => {
   themeUI(); netState();
   await login();
+  routes.proba = viewProba;
   if (!ADMIN) { routes.accueil = viewAccueilAmi; }
   buildNav();
   $(".bt small").textContent = USER;

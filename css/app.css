@@ -489,3 +489,19 @@ main{max-width:1080px}
 #login .lnk{background:none;border:0;padding:0;cursor:pointer;align-self:flex-start}
 #login .err{color:var(--ko);min-height:1.2em;font-size:.875rem}
 #login input{margin-top:4px}
+
+/* v5.1 : probabilités */
+.proba .pr{padding:14px 16px;border-top:1px solid var(--line)}
+.proba .pr:first-child{border-top:0}
+.pr .pt{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.pr .pt b{font-weight:600;line-height:1.3}
+.vd{flex:none;font-size:.75rem;font-weight:650;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.vd.v1{background:color-mix(in srgb,var(--exm) 14%,var(--card));color:var(--exm)}
+.vd.v2{background:color-mix(in srgb,var(--cdg) 14%,var(--card));color:var(--cdg)}
+.vd.v3{background:color-mix(in srgb,var(--fin) 13%,var(--card));color:var(--fin)}
+.vd.v4{background:var(--card2);color:var(--mut)}
+.pr .pb{display:flex;align-items:center;gap:10px;margin-top:6px}
+.pr .pb .bar{flex:1;margin:0}
+.pr .pb span{font-size:.8125rem;color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pr p{margin:6px 0 0;font-size:.875rem;color:var(--mut)}
+.pr em{font-style:normal;color:var(--faint)}
