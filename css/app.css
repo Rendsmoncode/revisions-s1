@@ -512,3 +512,6 @@ main{max-width:1080px}
 .top3 li span{font-size:.875rem;color:var(--mut)}
 .sec .mut{font-weight:400;font-size:.85em}
 .vd.v3{background:var(--card2);color:var(--mut)}
+/* v5.4 : logo en couleur */
+.logo{background:linear-gradient(135deg,#2c5cc5,#6a44c2);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.logo svg path{stroke:#f7f2e9}
