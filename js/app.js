@@ -1,6 +1,6 @@
 /* Révisions S1 – appli de révision hors ligne (sans framework) – v2 */
 "use strict";
-const APP_VERSION = "5.3.0";
+const APP_VERSION = "5.3.1";
 /* Deux interfaces : « admin » (tout) et « classe » (fiches + ce qui a le plus de chances de tomber) */
 const CLASSE = window.RS1_MODE === "classe";
 const BASE = CLASSE ? "../" : "";
@@ -60,7 +60,7 @@ const MATIC = {FIN:["fin","c-blue"], CDG:["cdg","c-violet"], MSI:["msi","c-green
 const bdg = (n, col = "", size = "") => `<span class="bdg ${col} ${size}">${ic(n)}</span>`;
 const matB = (m, size = "") => { const x = MATIC[m] || ["info", ""]; return bdg(x[0], x[1], size); };
 const PG = html => `<div class="pg">${ic("open")}<span>${html}</span></div>`;
-const LOGO = '<svg viewBox="6 34 88 42" aria-hidden="true"><path d="M31 60 C31 46 36 37 50 37 C64 37 69 46 69 60 Z" fill="#e9c46a"/><ellipse cx="50" cy="62" rx="42" ry="8" fill="#e9c46a"/><path class="g" d="M30 60 C40 63.5 60 63.5 70 60" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M30.6 51.2 C40 54.4 60 54.4 69.4 51.2 L69.1 49 C60 52.2 40 52.2 30.9 49 Z" fill="#d62828"/></svg>';
+const LOGO = '<svg viewBox="-37 -24 74 48" aria-hidden="true"><path d="M-4.5,-5.5C-12,-13.5 -26,-19 -30.5,-12C-34,-5 -33,6 -29.5,12.5C-25,19.5 -12,13.5 -4.5,5.5L4.5,5.5C12,13.5 25,19.5 29.5,12.5C33,6 34,-5 30.5,-12C26,-19 12,-13.5 4.5,-5.5Z" fill="#d62828" style="stroke:#111;stroke-width:3;stroke-linejoin:round"/><path d="M-8,-1.5Q-16,-3.0 -22,-9.9M-8,1.5Q-16,3.0 -22,9.9M8,-1.5Q16,-3.0 22,-9.9M8,1.5Q16,3.0 22,9.9" fill="none" style="stroke:#111;stroke-width:.8;stroke-linecap:round"/><circle r="6.2" fill="#b51d1d" style="stroke:#111;stroke-width:2"/><text x="-19.5" y="6" text-anchor="middle" font-family="Archivo Black,sans-serif" font-size="17" fill="#fff" style="stroke:#111;stroke-width:3;paint-order:stroke;stroke-linejoin:round">R</text><text x="19.5" y="6" text-anchor="middle" font-family="Archivo Black,sans-serif" font-size="17" fill="#fff" style="stroke:#111;stroke-width:3;paint-order:stroke;stroke-linejoin:round">C</text></svg>';
 
 /* ---------- stockage local ---------- */
 let PREFIX = CLASSE ? "rs1c." : "rs1.";

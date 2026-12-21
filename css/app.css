@@ -95,7 +95,6 @@ body.home #top .ttl{visibility:hidden}
 main{max-width:760px;margin:0 auto;padding:6px 16px 32px;outline:none}
 .logo{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:10px;background:var(--ink)}
 .logo svg{width:20px;height:20px}
-.logo svg path{stroke:var(--bg)}
 .logo.sm{display:none}
 
 #side{display:none}
@@ -481,8 +480,7 @@ main{max-width:1080px}
 #login{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px;background:var(--bg);overflow:auto}
 #login .lg{width:min(380px,100%);display:flex;flex-direction:column;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:28px;box-shadow:var(--sh)}
 #login .logo{width:44px;height:44px;border-radius:14px}
-#login .logo svg path{stroke:var(--bg)}
-#login h1{margin:8px 0 0;font-family:"Bricolage Grotesque",var(--font);font-weight:700;font-size:2rem;letter-spacing:-.03em}
+#login #login h1{margin:8px 0 0;font-family:"Bricolage Grotesque",var(--font);font-weight:700;font-size:2rem;letter-spacing:-.03em}
 #login p{margin:0;color:var(--mut)}
 #login .who{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
 #login .who .btn{min-height:56px;font-size:1rem;background:var(--card2)}
@@ -512,7 +510,8 @@ main{max-width:1080px}
 .top3 li span{font-size:.875rem;color:var(--mut)}
 .sec .mut{font-weight:400;font-size:.85em}
 .vd.v3{background:var(--card2);color:var(--mut)}
-/* v5.3 : logo chapeau de paille (Rendsmoncode) */
-.logo svg{width:26px;height:auto}
-.logo svg path{stroke:none}
-.logo svg path.g{stroke:var(--ink)}
+/* v5.3.1 : logo Rendsmoncode (nœud rouge R C) */
+@font-face{font-family:"Archivo Black";font-style:normal;font-weight:400;font-display:swap;src:url("../assets/fonts/archivo-black-400-latin.woff2") format("woff2")}
+.logo{background:none;width:46px;border-radius:0}
+.logo svg{width:46px;height:auto}
+#login .logo,#login .logo svg{width:88px;height:auto}
