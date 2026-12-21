@@ -1,6 +1,6 @@
 /* Révisions S1 – appli de révision hors ligne (sans framework) – v2 */
 "use strict";
-const APP_VERSION = "3.0.0";
+const APP_VERSION = "4.0.0";
 /* Deux interfaces : « admin » (tout) et « classe » (fiches + ce qui a le plus de chances de tomber) */
 const CLASSE = window.RS1_MODE === "classe";
 const BASE = CLASSE ? "../" : "";
@@ -136,7 +136,7 @@ function curTheme() { return document.documentElement.dataset.theme || (matchMed
 function themeUI() {
   const d = curTheme() === "dark";
   $("#themebtn").innerHTML = ic(d ? "sun" : "moon"); $("#themebtn").title = d ? "Passer en mode clair" : "Passer en mode sombre";
-  document.querySelectorAll('meta[name="theme-color"]').forEach(m => m.content = d ? "#000000" : "#f2f2f7");
+  document.querySelectorAll('meta[name="theme-color"]').forEach(m => m.content = d ? "#14120f" : "#f7f2e9");
 }
 $("#themebtn").onclick = () => { const n = curTheme() === "dark" ? "light" : "dark"; document.documentElement.dataset.theme = n; localStorage.setItem(PREFIX + "theme", n); themeUI(); if (location.hash === "#reglages") viewReglages(); };
 function toggleDone(k) { const d = store.get("done", {}); if (d[k]) delete d[k]; else d[k] = 1; store.set("done", d); if (d[k]) toast("Bravo, séance cochée !"); }
@@ -156,39 +156,42 @@ function viewAccueil() {
   const hist = store.get("qhist", []), avg = hist.length ? Math.round(hist.reduce((p, x) => p + x.s / x.n, 0) / hist.length * 100) : null;
   const errs = store.get("err", []), ch = store.get("chrono", null);
   const ex = EXAMS.map(([d, l]) => [daysTo(d), l]).filter(([j]) => j >= 0);
-  const dans = j => j === 0 ? "aujourd'hui" : j === 1 ? "demain" : "dans <b>" + j + " jours</b>";
-  let h = `<h1 class="big-title">Aujourd'hui</h1><p class="big-sub">${esc(cap(fmtDay(t)))}${ex.length ? " · " + ex.map(([j, l]) => esc(l) + " " + dans(j)).join(", ") : " · partiels terminés"}</p>`;
-  // séance du jour
+  const hr = new Date().getHours();
+  let h = `<div class="hello"><div><h1>${hr >= 18 ? "Bonsoir" : "Bonjour"} Ayoub</h1><p>${esc(cap(fmtDay(t)))} · voici ce qui t'attend.</p></div><div class="cds">${ex.length ? ex.map(([j, l]) => `<span class="cd"><b>${j === 0 ? "Jour J" : "J-" + j}</b>${esc(l)}</span>`).join("") : `<span class="cd">Partiels terminés</span>`}</div></div>`;
+  // grand panneau : la séance
   const m0 = info && info.s[0] ? info.s[0][0] : "OFF";
-  h += `<div class="home-cols"><div><section class="tile today ${m0}"><div class="tt"><h2>${focus === t ? "Séance du jour" : "Prochaine séance"}</h2><span>${focus === t ? (info && info.h !== "0" ? esc(info.h) : "") : esc(cap(fmtDay(focus)))}</span></div>`;
-  if (!info) h += `<p class="rest">Rien de prévu.</p></section>`;
-  else if (info.h === "0") h += `<div class="rest">${ic("rest")}<span>Jour de repos. Les cartes mémoire restent là si tu as 5 minutes.</span></div></section>`;
+  h += `<section class="panel ${m0}"><div class="ph"><div><h2>${focus === t ? "Séance du jour" : "Prochaine séance"}</h2><p>${focus === t ? "Sur quoi te concentrer maintenant" + (info && info.h !== "0" ? " · " + esc(info.h) : "") : esc(cap(fmtDay(focus)))}</p></div>`;
+  if (info && info.h !== "0") h += `<button class="btn${done[focus] ? " ok" : ""}" id="tog">${done[focus] ? ic("check") + " Séance faite" : ic("check") + " Marquer comme faite"}</button>`;
+  h += `</div>`;
+  if (!info) h += `<p class="rest">Rien de prévu.</p>`;
+  else if (info.h === "0") h += `<div class="rest">${ic("rest")}<span>Jour de repos. Les cartes mémoire restent là si tu as 5 minutes.</span></div>`;
   else {
-    h += `<div class="slots">${info.s.map(slotHTML).join("")}</div>`;
-    if (info.n) h += `<div class="slots"><p class="note">${esc(info.n)}</p></div>`;
-    h += `<div class="acts">${info.f ? `<a class="btn pri ${m0}" href="#fiche/${esc(info.f)}">Ouvrir la fiche</a>` : ""}<button class="btn${done[focus] ? " ok" : ""}" id="tog">${done[focus] ? ic("check") + " Séance faite" : "Marquer comme faite"}</button></div></section>`;
+    h += `<div class="acts-row">${info.s.map(s => slotHTML(s).replace('class="slot ', 'class="act ')).join("")}</div>`;
+    if (info.n) h += `<p class="note">${esc(info.n)}</p>`;
+    if (info.f) h += `<div class="go"><a class="btn pri" href="#fiche/${esc(info.f)}">Ouvrir la fiche ${ic("arrow")}</a></div>`;
   }
-  // semaine
-  h += `<h3 class="sec">Cette semaine</h3><div class="group"><div class="week">`;
+  h += `</section>`;
+  // semaine + programme
+  h += `<div class="home-grid"><div><h3 class="sec">Cette semaine</h3><div class="group"><div class="week">`;
   for (let i = 0; i < 7; i++) {
     const k = addDays(t, i), x = D[k], dd = new Date(k + "T12:00:00");
     h += `<button class="wd${i === 0 ? " now" : ""}${x && x.ex ? " exam" : ""}${done[k] ? " done" : ""}" data-k="${k}"${x ? "" : " disabled"} aria-label="${esc(fmtDay(k))}"><span>${DN[dd.getDay()].slice(0, 3)}</span><b>${dd.getDate()}</b><span class="dots">${x ? [...new Set(x.s.map(s => s[0]))].filter(m => m !== "OFF").map(s => `<i class="${s}"></i>`).join("") : ""}</span></button>`;
   }
   h += `</div></div></div><div>`;
-  // progression par matière
   const keys = Object.keys(D).filter(k => D[k].h !== "0");
   h += `<h3 class="sec">Programme</h3><div class="group prog">` + ["FIN", "CDG", "MSI"].map(m => {
     const ks = keys.filter(k => D[k].s.some(s => s[0] === m)), n = ks.filter(k => done[k]).length, p = ks.length ? Math.round(n / ks.length * 100) : 0;
     return `<div class="li ${m}">${matB(m, "s")}<div class="tx"><b>${MATS[m]}</b><div class="bar"><i style="width:${p}%"></i></div></div><span class="val">${n}/${ks.length}</span></div>`;
-  }).join("") + `</div>`;
-  // entraînement
-  const row = (href, i, c, name, sub, val, on) => `<a class="li ${c}" href="${href}">${bdg(i, c, "s")}<div class="tx"><b>${name}</b><span>${sub}</span></div><span class="val${on ? " on" : ""}">${val}</span>${ic("chev", "chev")}</a>`;
-  h += `<h3 class="sec">S'entraîner</h3><div class="group">`;
-  h += row("#cartes", "cards", "c-green", "Cartes mémoire", due ? "à revoir aujourd'hui" : `${cards.length} cartes`, due || "", due > 0);
-  h += row("#qcm", "qcm", "c-blue", "QCM", hist.length ? `moyenne sur ${hist.length} quiz` : "style des annales", avg == null ? "" : avg + " %", false);
-  h += row("#erreurs", "err", "c-pink", "Carnet d'erreurs", errs.length ? "à relire avant l'examen" : "vide pour l'instant", errs.length || "", false);
-  h += row("#chrono", "clock", "c-violet", "Chrono d'examen", ch ? (ch.paused != null ? "en pause" : "en cours") : "épreuve blanche", ch ? fmtT(remaining(ch)) : "", !!ch);
-  h += `</div></div></div>`;
+  }).join("") + `</div></div></div>`;
+  // entraînement en cartes
+  const tr = (href, i, c, name, sub, val, on) => `<a class="tr ${c}" href="${href}"><div class="top">${bdg(i, c, "s")}<span class="val${on ? " on" : ""}">${val}</span></div><b>${name}</b><span>${sub}</span></a>`;
+  h += `<h3 class="sec">S'entraîner</h3><div class="train">`;
+  h += tr("#cartes", "cards", "c-green", "Cartes mémoire", due ? "à revoir aujourd'hui" : `${cards.length} cartes`, due || "", due > 0);
+  h += tr("#qcm", "qcm", "c-blue", "QCM", hist.length ? `moyenne sur ${hist.length} quiz` : "style des annales", avg == null ? "" : avg + " %", false);
+  h += tr("#erreurs", "err", "c-pink", "Carnet d'erreurs", errs.length ? "à relire avant l'examen" : "vide pour l'instant", errs.length || "", false);
+  h += tr("#chrono", "clock", "c-violet", "Chrono d'examen", ch ? (ch.paused != null ? "en pause" : "en cours") : "épreuve blanche", ch ? fmtT(remaining(ch)) : "", !!ch);
+  h += `</div>`;
+  if (info && info.f && info.h !== "0") h += `<a class="fab" href="#fiche/${esc(info.f)}">${ic("book")} Réviser maintenant</a>`;
   V().innerHTML = h;
   $("#tog") && ($("#tog").onclick = () => { toggleDone(focus); viewAccueil(); });
   V().querySelectorAll(".wd[data-k]").forEach(b => b.onclick = () => { agSel = b.dataset.k; location.hash = "#agenda"; });
