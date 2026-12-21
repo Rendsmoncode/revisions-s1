@@ -1,6 +1,6 @@
 /* Révisions S1 – appli de révision hors ligne (sans framework) – v2 */
 "use strict";
-const APP_VERSION = "4.1.0";
+const APP_VERSION = "5.0.0";
 /* Deux interfaces : « admin » (tout) et « classe » (fiches + ce qui a le plus de chances de tomber) */
 const CLASSE = window.RS1_MODE === "classe";
 const BASE = CLASSE ? "../" : "";
@@ -63,7 +63,8 @@ const PG = html => `<div class="pg">${ic("open")}<span>${html}</span></div>`;
 const LOGO = '<svg viewBox="0 0 24 24" fill="none" stroke="#0b0c14" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9 12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v5c3 2.5 8 2.5 11 0v-5"/><path d="M21.5 9v5"/></svg>';
 
 /* ---------- stockage local ---------- */
-const PREFIX = CLASSE ? "rs1c." : "rs1.";
+let PREFIX = CLASSE ? "rs1c." : "rs1.";
+let USER = null, ADMIN = false, PRIV = null;
 const store = {
   get(k, def) { try { const v = localStorage.getItem(PREFIX + k); return v == null ? def : JSON.parse(v); } catch (e) { return def; } },
   set(k, v) { try { localStorage.setItem(PREFIX + k, JSON.stringify(v)); } catch (e) { toast("Mémoire du téléphone pleine ?"); } }
@@ -73,8 +74,9 @@ const store = {
 const DB = {agenda:{}, fiches:[], mats:{}};
 async function getJSON(url) { const r = await fetch(url); if (!r.ok) throw new Error(url); return r.json(); }
 async function loadData() {
-  const [idx, agenda, fiches] = await Promise.all([getJSON(BASE + "data/index.json"), CLASSE ? {} : getJSON(BASE + "data/agenda.json"), getJSON(BASE + "data/fiches.json")]);
-  DB.agenda = agenda; DB.fiches = CLASSE ? fiches.filter(f => !PERSO.includes(f.id)) : fiches;
+  const [idx, agenda, fiches] = await Promise.all([getJSON(BASE + "data/index.json"), {}, getJSON(BASE + "data/fiches.json")]);
+  if (ADMIN && PRIV) { DB.agenda = PRIV.agenda; DB.fiches = [...PRIV.fiches, ...fiches]; }
+  else { DB.agenda = Object.fromEntries(EXAMS.map(([d, l, m]) => [d, {p: "Partiels", h: "journée", ex: 1, n: "Partiels : " + l + ". Bon courage !", s: [["EX", "journée", "Partiels de " + l + "."]]}])); DB.fiches = fiches; }
   for (const f of idx.matieres) {
     try { const d = await getJSON(BASE + "data/" + f + ".json"); if (CLASSE) d.cartes = d.cartes.filter(c => c.prio === 1); DB.mats[d.m] = d; } catch (e) { console.warn(e); }
   }
@@ -117,7 +119,7 @@ function buildNav() {
   const e = EXAMS.find(([d]) => daysTo(d) >= 0);
   $("#sidefoot").innerHTML = e ? `<div class="mini"><span class="lab">Prochain partiel</span><b>${jLabel(daysTo(e[0]))}</b><span>${esc(e[1])} · ${esc(fmtDay(e[0]))}</span></div>` : "";
 }
-const routes = CLASSE ? {accueil: viewAccueilClasse, probables: viewProbables, fiches: viewFiches, fiche: viewFiche, cartes: viewCartes, reglages: viewReglages} : {accueil: viewAccueil, agenda: viewAgenda, fiches: viewFiches, fiche: viewFiche, cartes: viewCartes, qcm: viewQcm, erreurs: viewErreurs, chrono: viewChrono, reglages: viewReglages};
+let routes = CLASSE ? {accueil: viewAccueilClasse, probables: viewProbables, fiches: viewFiches, fiche: viewFiche, cartes: viewCartes, reglages: viewReglages} : {accueil: viewAccueil, agenda: viewAgenda, fiches: viewFiches, fiche: viewFiche, cartes: viewCartes, qcm: viewQcm, erreurs: viewErreurs, chrono: viewChrono, reglages: viewReglages};
 let enterT;
 function route() {
   const [r, arg] = (location.hash.slice(1) || "accueil").split("/");
@@ -197,6 +199,84 @@ function viewAccueil() {
   V().querySelectorAll(".wd[data-k]").forEach(b => b.onclick = () => { agSel = b.dataset.k; location.hash = "#agenda"; });
 }
 
+function viewAccueilAmi() {
+  const t = today(); setTitle("Accueil", false, cap(fmtDay(t)));
+  const st = store.get("leitner", {}), cards = allCards(), due = cards.filter(c => st[c.id] && st[c.id].d <= t).length;
+  const hist = store.get("qhist", []), avg = hist.length ? Math.round(hist.reduce((p, x) => p + x.s / x.n, 0) / hist.length * 100) : null;
+  const errs = store.get("err", []), ch = store.get("chrono", null), hr = new Date().getHours();
+  const ex = EXAMS.map(([d, l]) => [daysTo(d), l]).filter(([j]) => j >= 0);
+  let h = `<div class="hello"><div><h1>${hr >= 18 ? "Bonsoir" : "Bonjour"} ${esc(USER)}</h1><p>${esc(cap(fmtDay(t)))} · bonnes révisions.</p></div><div class="cds">${ex.length ? ex.map(([j, l]) => `<span class="cd"><b>${j === 0 ? "Jour J" : "J-" + j}</b>${esc(l)}</span>`).join("") : `<span class="cd">Partiels terminés</span>`}</div></div>`;
+  const pick = ["fin", "cdg", "msi", "formules-fin", "prio-fin", "prio-cdg", "prio-msi"].map(id => DB.fiches.find(f => f.id === id)).filter(Boolean);
+  h += `<section class="panel"><div class="ph"><div><h2>Par où commencer</h2><p>Les fiches générales et ce qui tombe le plus souvent aux annales</p></div><a class="btn" href="#fiches">Toutes les fiches</a></div><div class="acts-row">`;
+  h += pick.map(f => { const m = (f.m || "").split(/\s+/)[0]; return `<a class="act ${m}" href="#fiche/${esc(f.id)}" style="text-decoration:none;color:inherit;min-height:0"><div class="sh"><span class="tag ${m}">${esc(MATS[m] || m)}</span></div><div class="sx"><b>${esc(f.t)}</b></div></a>`; }).join("");
+  h += `</div></section>`;
+  const tr = (href, i, c, name, sub, val, on) => `<a class="tr ${c}" href="${href}"><div class="top">${bdg(i, c, "s")}<span class="val${on ? " on" : ""}">${val}</span></div><b>${name}</b><span>${sub}</span></a>`;
+  h += `<h3 class="sec">S'entraîner</h3><div class="train">`;
+  h += tr("#cartes", "cards", "c-green", "Cartes mémoire", due ? "à revoir aujourd'hui" : `${cards.length} cartes`, due || "", due > 0);
+  h += tr("#qcm", "qcm", "c-blue", "QCM", hist.length ? `moyenne sur ${hist.length} quiz` : "style des annales", avg == null ? "" : avg + " %", false);
+  h += tr("#erreurs", "err", "c-pink", "Carnet d'erreurs", errs.length ? "à relire avant l'examen" : "vide pour l'instant", errs.length || "", false);
+  h += tr("#chrono", "clock", "c-violet", "Chrono d'examen", ch ? (ch.paused != null ? "en pause" : "en cours") : "épreuve blanche", ch ? fmtT(remaining(ch)) : "", !!ch);
+  h += `</div><h3 class="sec">Calendrier</h3><a class="tr" href="#agenda" style="max-width:420px"><b>Dates des partiels</b><span>Finance + CDG le mercredi 13 janvier, MSI le vendredi 15 janvier</span></a>`;
+  V().innerHTML = h;
+}
+
+/* ---------- comptes ---------- */
+const USERS = ["Ayoub", "Amine", "Mehdi", "Yanny"];
+const sub = globalThis.crypto && crypto.subtle;
+const b64e = u => btoa(String.fromCharCode(...new Uint8Array(u))), b64d = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function pbkdf(pw, salt, iter) { return sub.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey", "deriveBits"]).then(k => ({k, salt, iter})); }
+async function aesKey(pw, salt, iter) { const {k} = await pbkdf(pw); return sub.deriveKey({name: "PBKDF2", salt, iterations: iter, hash: "SHA-256"}, k, {name: "AES-GCM", length: 256}, true, ["decrypt"]); }
+async function hashPw(pw, salt) { const {k} = await pbkdf(pw); return b64e(await sub.deriveBits({name: "PBKDF2", salt, iterations: 150000, hash: "SHA-256"}, k, 256)); }
+async function openPriv(key) {
+  const e = await getJSON("data/prive.enc");
+  const pt = await sub.decrypt({name: "AES-GCM", iv: b64d(e.iv)}, key, b64d(e.ct));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+function asUser(u) { USER = u; ADMIN = u === "Ayoub"; PREFIX = ADMIN ? "rs1." : "rs1.u." + u + "."; }
+function logout() { localStorage.removeItem("rs1.user"); localStorage.removeItem("rs1.key"); location.hash = ""; location.reload(); }
+async function login() {
+  const u = localStorage.getItem("rs1.user");
+  if (u === "Ayoub") {
+    try { const raw = localStorage.getItem("rs1.key"); const key = await sub.importKey("raw", b64d(raw), "AES-GCM", false, ["decrypt"]); PRIV = await openPriv(key); asUser(u); return; }
+    catch (e) { if (!navigator.onLine && localStorage.getItem("rs1.key")) { toast("Hors ligne : ouvre l'appli une fois avec internet"); } localStorage.removeItem("rs1.user"); localStorage.removeItem("rs1.key"); }
+  } else if (USERS.includes(u)) { asUser(u); return; }
+  return new Promise(done => {
+    const box = document.createElement("div"); box.id = "login"; document.body.appendChild(box);
+    const names = () => {
+      box.innerHTML = `<div class="lg"><span class="logo">${LOGO}</span><h1>Révisions S1</h1><p>Qui es-tu ?</p><div class="who">${USERS.map(n => `<button class="btn" data-u="${n}">${n}</button>`).join("")}</div></div>`;
+      box.querySelector(".logo svg path") && 0;
+      box.querySelectorAll("[data-u]").forEach(b => b.onclick = () => pw(b.dataset.u));
+    };
+    const pw = name => {
+      const rec = JSON.parse(localStorage.getItem("rs1.pw." + name) || "null"), create = name !== "Ayoub" && !rec;
+      box.innerHTML = `<form class="lg"><button type="button" class="lnk" id="lgb">${ic("back")} Changer de nom</button><h1>${esc(name)}</h1><p>${create ? "Première connexion : choisis ton mot de passe." : "Entre ton mot de passe."}</p>
+        <input type="password" id="p1" placeholder="Mot de passe" autocomplete="${create ? "new-password" : "current-password"}" required>
+        ${create ? `<input type="password" id="p2" placeholder="Retape-le" autocomplete="new-password" required>` : ""}
+        <p class="err" id="lge"></p><button class="btn pri big" id="lgo">${create ? "Créer mon compte" : "Se connecter"}</button></form>`;
+      const f = box.querySelector("form"), err = m => { box.querySelector("#lge").textContent = m; box.querySelector("#lgo").disabled = false; };
+      box.querySelector("#lgb").onclick = names; box.querySelector("#p1").focus();
+      f.onsubmit = async ev => {
+        ev.preventDefault(); const p = box.querySelector("#p1").value; box.querySelector("#lgo").disabled = true;
+        if (!sub) return err("Ouvre le site en https pour te connecter.");
+        try {
+          if (name === "Ayoub") {
+            const e = await getJSON("data/prive.enc"), key = await aesKey(p, b64d(e.salt), e.iter);
+            try { PRIV = await openPriv(key); } catch (x) { return err("Mot de passe incorrect."); }
+            localStorage.setItem("rs1.key", b64e(await sub.exportKey("raw", key)));
+          } else if (create) {
+            if (p.length < 4) return err("Au moins 4 caractères.");
+            if (p !== box.querySelector("#p2").value) return err("Les deux mots de passe sont différents.");
+            const salt = crypto.getRandomValues(new Uint8Array(16));
+            localStorage.setItem("rs1.pw." + name, JSON.stringify({s: b64e(salt), h: await hashPw(p, salt)}));
+          } else if (await hashPw(p, b64d(rec.s)) !== rec.h) return err("Mot de passe incorrect.");
+        } catch (x) { return err("Connexion impossible : vérifie ta connexion internet."); }
+        localStorage.setItem("rs1.user", name); asUser(name); box.remove(); done();
+      };
+    };
+    names();
+  });
+}
+
 /* ---------- interface « classe » ---------- */
 const fcard = f => { const ms = f.m ? f.m.split(/\s+/) : [];
   return `<a class="fcard ${ms[0] || ""}" href="#fiche/${esc(f.id)}">${ms.length ? matB(ms[0]) : bdg("info", "c-sky")}<div class="ft">${ms.length ? `<span>${ms.map(m => `<span class="tag ${m}">${m}</span>`).join("")}</span>` : ""}<b>${esc(f.t)}</b><small>${PROBA.includes(f.id) ? "Le plus probable à l'examen" : f.d ? "Séance du " + esc(f.d) : "Fiche générale"}</small></div>${ic("arrow")}</a>`; };
@@ -234,8 +314,9 @@ function viewAgenda() {
   setTitle("Agenda", false, "Du 15 décembre au 15 janvier");
   const D = DB.agenda, done = store.get("done", {}), t = today();
   if (!agSel || !D[agSel]) agSel = D[t] ? t : (t < "2026-12-15" ? "2026-12-15" : Object.keys(D).filter(k => k <= t).pop() || "2026-12-15");
+  if (!D[agSel]) agSel = Object.keys(D)[0];
   const keys = Object.keys(D).filter(k => D[k].h !== "0"), n = keys.filter(k => done[k]).length, pct = keys.length ? Math.round(n / keys.length * 100) : 0;
-  let h = `<div class="ag"><div class="ag-cal"><section class="tile ag-head">${bdg("flag", "c-blue")}<div><span class="lab">Avancement</span><b class="num-s">${n} / ${keys.length} séances</b></div><div class="pct grad">${pct} %</div><div class="bar"><i style="width:${pct}%"></i></div></section>`;
+  let h = `<div class="ag"><div class="ag-cal"><section class="tile ag-head"${ADMIN ? "" : " hidden"}>${bdg("flag", "c-blue")}<div><span class="lab">Avancement</span><b class="num-s">${n} / ${keys.length} séances</b></div><div class="pct grad">${pct} %</div><div class="bar"><i style="width:${pct}%"></i></div></section>`;
   h += `<div class="legend"><span class="tag FIN">Finance</span><span class="tag CDG">Contrôle de gestion</span><span class="tag MSI">MSI</span><span class="tag OFF">Repos</span><span class="tag EX">Partiel</span></div>`;
   h += `<div id="cal"></div></div><div class="ag-side"><div id="detail"></div></div></div>`;
   V().innerHTML = h;
@@ -270,7 +351,7 @@ function drawDetail() {
   h += info.s.map(slotHTML).join("");
   h += `<div class="acts">`;
   if (info.f) h += `<a class="btn pri" href="#fiche/${esc(info.f)}">Ouvrir la fiche ${ic("arrow")}</a>`;
-  if (info.h !== "0") h += `<button class="btn${done[agSel] ? " ok" : ""}" id="tog">${done[agSel] ? ic("check") + " Séance faite" : "Marquer comme faite"}</button>`;
+  if (ADMIN && info.h !== "0") h += `<button class="btn${done[agSel] ? " ok" : ""}" id="tog">${done[agSel] ? ic("check") + " Séance faite" : "Marquer comme faite"}</button>`;
   h += `</div></section>`;
   $("#detail").innerHTML = h;
   $("#tog") && ($("#tog").onclick = () => { toggleDone(agSel); viewAgenda(); });
@@ -585,12 +666,13 @@ function viewReglages() {
     "Sur Android (Chrome) : menu <b>⋮</b> puis <b>« Installer l'application »</b>."}
   <p class="small mut" style="margin-bottom:0">Une fois ouverte une première fois, l'appli marche sans connexion.</p></section>
   <section class="tile set"><div class="th">${bdg("info", "c-sky", "s")}<h3>À propos</h3></div><p class="small mut" style="margin-top:0">Version ${APP_VERSION}${CLASSE ? " (classe)" : ""} · ${nC} cartes${CLASSE ? "" : " · " + nQ + " questions"} · ${DB.fiches.length} fiches. Fiches reformulées à partir des cours et des corrigés, avec les numéros de pages ; ce qui ne vient pas des cours est marqué [proposition personnelle].</p>
-  <button class="btn sm" id="upd">${ic("refresh")} Rechercher une mise à jour</button></section>`;
+  <button class="btn sm" id="out">${ic("back")} Changer de compte (${esc(USER)})</button> <button class="btn sm" id="upd">${ic("refresh")} Rechercher une mise à jour</button></section>`;
   $("#exp").onclick = () => { $("#code").value = exportCode(); $("#code").select(); toast("Code prêt : copie-le"); };
   $("#copy").onclick = async () => { const v = $("#code").value || exportCode(); $("#code").value = v; try { await navigator.clipboard.writeText(v); toast("Code copié"); } catch (e) { $("#code").select(); document.execCommand("copy"); toast("Code copié"); } };
   $("#imp").onclick = () => { const v = $("#code").value; if (!v.trim()) { toast("Colle d'abord un code"); return; } if (!confirm("Remplacer la progression de cet appareil par celle du code ?")) return; try { const d = importCode(v); toast("Progression importée (" + (d ? d.slice(0, 10) : "") + ")"); setTimeout(() => location.hash = "#accueil", 600); } catch (e) { alert(e.message || "Code invalide"); } };
   V().querySelectorAll("[data-th]").forEach(b => b.onclick = () => { localStorage.setItem(PREFIX + "theme", b.dataset.th); if (b.dataset.th === "auto") delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = b.dataset.th; themeUI(); viewReglages(); });
   $("#inst") && ($("#inst").onclick = async () => { installEvt.prompt(); await installEvt.userChoice; installEvt = null; viewReglages(); });
+  $("#out").onclick = () => { if (confirm("Te déconnecter ? Ta progression reste enregistrée sur cet appareil.")) logout(); };
   $("#upd").onclick = async () => { try { const r = await navigator.serviceWorker.getRegistration(); await r?.update(); toast("Vérifié. Une mise à jour éventuelle s'appliquera au prochain lancement."); } catch (e) { toast("Impossible hors ligne"); } };
 }
 
@@ -626,7 +708,11 @@ setDock(store.get("dock", "left"));
 window.addEventListener("scroll", () => document.body.classList.toggle("scrolled", scrollY > 4), {passive: true});
 matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", themeUI);
 (async () => {
-  buildNav(); themeUI(); netState();
+  themeUI(); netState();
+  await login();
+  if (!ADMIN) { routes.accueil = viewAccueilAmi; }
+  buildNav();
+  $(".bt small").textContent = USER;
   try { await loadData(); } catch (e) { V().innerHTML = `<section class="tile">Impossible de charger les données. Ouvre l'appli une première fois avec une connexion internet.</section>`; return; }
   route();
   if ("serviceWorker" in navigator) {

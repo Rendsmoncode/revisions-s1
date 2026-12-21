@@ -1,9 +1,9 @@
 /* Service worker : met toute l'appli en cache pour qu'elle marche hors ligne.
    Changer VERSION à chaque mise à jour du contenu. */
-const VERSION = "rs1-v4.1.0";
+const VERSION = "rs1-v5.0.0";
 const FILES = [
   "./", "index.html", "manifest.webmanifest", "css/app.css", "js/app.js",
-  "data/index.json", "data/agenda.json", "data/fiches.json", "data/fin.json", "data/cdg.json", "data/msi.json",
+  "data/index.json", "data/prive.enc", "data/fiches.json", "data/fin.json", "data/cdg.json", "data/msi.json",
   "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "icons/apple-touch-icon.png", "assets/fonts/geist-latin.woff2", "assets/fonts/geist-latin-ext.woff2", "assets/fonts/instrument-serif-400-latin.woff2", "assets/fonts/instrument-serif-400-latin-ext.woff2", "assets/fonts/bricolage-grotesque-700-latin.woff2", "assets/fonts/bricolage-grotesque-700-latin-ext.woff2"
 ];
 self.addEventListener("install", e => {

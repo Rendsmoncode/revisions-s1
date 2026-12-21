@@ -476,3 +476,16 @@ main{max-width:1080px}
   #side.drag{cursor:grabbing;transition:none;box-shadow:0 20px 50px -15px rgba(30,20,5,.45);opacity:.95}
   #side:not(.drag){transition:box-shadow .2s}
 }
+
+/* v5 : écran de connexion */
+#login{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px;background:var(--bg);overflow:auto}
+#login .lg{width:min(380px,100%);display:flex;flex-direction:column;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:28px;box-shadow:var(--sh)}
+#login .logo{width:44px;height:44px;border-radius:14px}
+#login .logo svg path{stroke:var(--bg)}
+#login h1{margin:8px 0 0;font-family:"Bricolage Grotesque",var(--font);font-weight:700;font-size:2rem;letter-spacing:-.03em}
+#login p{margin:0;color:var(--mut)}
+#login .who{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+#login .who .btn{min-height:56px;font-size:1rem;background:var(--card2)}
+#login .lnk{background:none;border:0;padding:0;cursor:pointer;align-self:flex-start}
+#login .err{color:var(--ko);min-height:1.2em;font-size:.875rem}
+#login input{margin-top:4px}
