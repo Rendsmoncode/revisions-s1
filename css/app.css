@@ -377,6 +377,10 @@ table.hist tr:last-child td{border:0}
 @media print{#tabs,#top,#side{display:none}body{display:block;padding:0}.fiche{box-shadow:none}}
 
 
+@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:700;font-display:swap;src:url("../assets/fonts/bricolage-grotesque-700-latin.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:700;font-display:swap;src:url("../assets/fonts/bricolage-grotesque-700-latin-ext.woff2") format("woff2");
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 /* ================= v4 : structure façon Navia ================= */
 h1,h2,.sec,h3.sec,.head h2,.big-title{font-family:var(--serif);font-weight:400;letter-spacing:-.01em}
 .sec,h3.sec{font-size:1.625rem;margin:32px 4px 12px}
@@ -448,3 +452,27 @@ main{max-width:1080px}
 .fab{position:fixed;right:24px;bottom:24px;z-index:25;display:none;align-items:center;gap:10px;padding:12px 18px 12px 14px;border-radius:999px;background:var(--acc);color:var(--accink);text-decoration:none;font-weight:600;font-size:.9375rem;box-shadow:0 10px 30px -10px rgba(30,20,5,.5)}
 .fab .ico{width:18px;height:18px}
 @media (min-width:980px){body.home .fab{display:inline-flex}}
+
+/* v4.1 : titres de l'accueil + barre déplaçable (gauche, droite, haut, bas) */
+.hello h1,.panel .ph h2{font-family:"Bricolage Grotesque",var(--font);font-weight:700;letter-spacing:-.035em}
+.hello h1{font-size:2.5rem}
+.panel .ph h2{font-size:1.625rem}
+@media (min-width:980px){
+  body{display:block;padding:0 0 32px 96px}
+  #side{position:fixed;z-index:40;margin:0;height:auto;width:auto;max-height:calc(100vh - 28px);top:50%;left:14px;transform:translateY(-50%);padding:12px;gap:0;cursor:grab;touch-action:none;user-select:none}
+  #side .brand{padding:0 0 12px}
+  body.dock-right{padding:0 96px 32px 0}
+  body.dock-right #side{left:auto;right:14px}
+  body.dock-top{padding:84px 0 32px}
+  body.dock-bottom{padding:0 0 110px}
+  body.dock-top #side,body.dock-bottom #side{flex-direction:row;left:50%;transform:translateX(-50%);max-height:none;max-width:calc(100vw - 28px)}
+  body.dock-top #side{top:14px}
+  body.dock-bottom #side{top:auto;bottom:14px}
+  body.dock-top #sidenav,body.dock-bottom #sidenav{flex-direction:row}
+  body.dock-top .brand,body.dock-bottom .brand{padding:0 12px 0 0}
+  body.dock-top #sidenav hr,body.dock-bottom #sidenav hr{width:0;height:28px;margin:auto 8px;border-top:0;border-left:1px solid var(--line)}
+  body.dock-bottom .fab{bottom:96px}
+  body.dock-top #top{top:84px}
+  #side.drag{cursor:grabbing;transition:none;box-shadow:0 20px 50px -15px rgba(30,20,5,.45);opacity:.95}
+  #side:not(.drag){transition:box-shadow .2s}
+}

@@ -1,6 +1,6 @@
 /* Révisions S1 – appli de révision hors ligne (sans framework) – v2 */
 "use strict";
-const APP_VERSION = "4.0.0";
+const APP_VERSION = "4.1.0";
 /* Deux interfaces : « admin » (tout) et « classe » (fiches + ce qui a le plus de chances de tomber) */
 const CLASSE = window.RS1_MODE === "classe";
 const BASE = CLASSE ? "../" : "";
@@ -598,6 +598,31 @@ function viewReglages() {
 function netState() { $("#offline").hidden = navigator.onLine; }
 window.addEventListener("online", netState); window.addEventListener("offline", netState);
 window.addEventListener("hashchange", route);
+/* barre latérale déplaçable : on la tire vers un bord, elle s'y accroche */
+function setDock(d) { document.body.classList.remove("dock-left", "dock-right", "dock-top", "dock-bottom"); document.body.classList.add("dock-" + d); }
+setDock(store.get("dock", "left"));
+(() => {
+  const side = $("#side"); if (!side) return;
+  side.title = "Fais glisser la barre vers un bord de l'écran pour la déplacer";
+  let st = null, moved = false;
+  side.addEventListener("pointerdown", e => { if (e.button !== 0 || innerWidth < 980) return; st = {x: e.clientX, y: e.clientY}; moved = false; });
+  addEventListener("pointermove", e => {
+    if (!st) return;
+    const dx = e.clientX - st.x, dy = e.clientY - st.y;
+    if (!moved && Math.hypot(dx, dy) < 8) return;
+    if (!moved) { moved = true; side.classList.add("drag"); side.setPointerCapture?.(e.pointerId); }
+    side.style.translate = dx + "px " + dy + "px";
+  });
+  addEventListener("pointerup", e => {
+    if (!st) return; st = null;
+    if (!moved) return;
+    side.classList.remove("drag"); side.style.translate = "";
+    const x = e.clientX, y = e.clientY, W = innerWidth, H = innerHeight;
+    const d = [["left", x], ["right", W - x], ["top", y], ["bottom", H - y]].sort((a, b) => a[1] - b[1])[0][0];
+    setDock(d); store.set("dock", d);
+  });
+  side.addEventListener("click", e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+})();
 window.addEventListener("scroll", () => document.body.classList.toggle("scrolled", scrollY > 4), {passive: true});
 matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", themeUI);
 (async () => {
