@@ -1,6 +1,6 @@
 /* Révisions S1 – appli de révision hors ligne (sans framework) – v2 */
 "use strict";
-const APP_VERSION = "5.3.1";
+const APP_VERSION = "5.2.0";
 /* Deux interfaces : « admin » (tout) et « classe » (fiches + ce qui a le plus de chances de tomber) */
 const CLASSE = window.RS1_MODE === "classe";
 const BASE = CLASSE ? "../" : "";
@@ -60,7 +60,7 @@ const MATIC = {FIN:["fin","c-blue"], CDG:["cdg","c-violet"], MSI:["msi","c-green
 const bdg = (n, col = "", size = "") => `<span class="bdg ${col} ${size}">${ic(n)}</span>`;
 const matB = (m, size = "") => { const x = MATIC[m] || ["info", ""]; return bdg(x[0], x[1], size); };
 const PG = html => `<div class="pg">${ic("open")}<span>${html}</span></div>`;
-const LOGO = '<svg viewBox="-37 -24 74 48" aria-hidden="true"><path d="M-4.5,-5.5C-12,-13.5 -26,-19 -30.5,-12C-34,-5 -33,6 -29.5,12.5C-25,19.5 -12,13.5 -4.5,5.5L4.5,5.5C12,13.5 25,19.5 29.5,12.5C33,6 34,-5 30.5,-12C26,-19 12,-13.5 4.5,-5.5Z" fill="#d62828" style="stroke:#111;stroke-width:3;stroke-linejoin:round"/><path d="M-8,-1.5Q-16,-3.0 -22,-9.9M-8,1.5Q-16,3.0 -22,9.9M8,-1.5Q16,-3.0 22,-9.9M8,1.5Q16,3.0 22,9.9" fill="none" style="stroke:#111;stroke-width:.8;stroke-linecap:round"/><circle r="6.2" fill="#b51d1d" style="stroke:#111;stroke-width:2"/><text x="-19.5" y="6" text-anchor="middle" font-family="Archivo Black,sans-serif" font-size="17" fill="#fff" style="stroke:#111;stroke-width:3;paint-order:stroke;stroke-linejoin:round">R</text><text x="19.5" y="6" text-anchor="middle" font-family="Archivo Black,sans-serif" font-size="17" fill="#fff" style="stroke:#111;stroke-width:3;paint-order:stroke;stroke-linejoin:round">C</text></svg>';
+const LOGO = '<svg viewBox="0 0 24 24" fill="none" stroke="#0b0c14" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9 12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v5c3 2.5 8 2.5 11 0v-5"/><path d="M21.5 9v5"/></svg>';
 
 /* ---------- stockage local ---------- */
 let PREFIX = CLASSE ? "rs1c." : "rs1.";
