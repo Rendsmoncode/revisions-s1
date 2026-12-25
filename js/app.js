@@ -1,6 +1,6 @@
 /* Révisions S1 – appli de révision hors ligne (sans framework) – v2 */
 "use strict";
-const APP_VERSION = "5.4.2";
+const APP_VERSION = "5.5.0";
 /* Deux interfaces : « admin » (tout) et « classe » (fiches + ce qui a le plus de chances de tomber) */
 const CLASSE = window.RS1_MODE === "classe";
 const BASE = CLASSE ? "../" : "";
@@ -109,7 +109,7 @@ const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 const jLabel = j => j < 0 ? "Passé" : j === 0 ? "Jour J" : "J−" + j;
 
 /* ---------- navigation ---------- */
-const NAV = CLASSE ? [["accueil","Accueil","home","c-sky",1],["probables","Probables","flag","c-pink",1],["fiches","Fiches","book","c-violet",1],["cartes","Cartes","cards","c-green",1]] : [["accueil","Accueil","home","c-sky",1],["agenda","Agenda","cal","c-blue",1],["fiches","Fiches","book","c-violet",1],["cartes","Cartes","cards","c-green",1],["qcm","QCM","qcm","c-amber",1],["proba","Probabilités","flag","c-pink",0],["erreurs","Carnet d'erreurs","err","c-pink",0],["chrono","Chrono d'examen","clock","c-sky",0]];
+const NAV = CLASSE ? [["accueil","Accueil","home","c-sky",1],["probables","Probables","flag","c-pink",1],["fiches","Fiches","book","c-violet",1],["cartes","Cartes","cards","c-green",1]] : [["accueil","Accueil","home","c-sky",1],["agenda","Agenda","cal","c-blue",1],["fiches","Fiches","book","c-violet",1],["fil","Fil Finance","play","c-blue",1],["cartes","Cartes","cards","c-green",1],["qcm","QCM","qcm","c-amber",0],["proba","Probabilités","flag","c-pink",0],["erreurs","Carnet d'erreurs","err","c-pink",0],["chrono","Chrono d'examen","clock","c-sky",0]];
 function buildNav() {
   $("#sidenav").innerHTML = NAV.map(([r, l, i, c]) => `<a href="#${r}" data-r="${r}">${bdg(i, c, "s")}<span>${l}</span></a>`).join("") + `<hr><a href="#reglages" data-r="reglages">${bdg("gear", "", "s")}<span>Réglages</span></a>`;
   $("#tabs").innerHTML = NAV.filter(n => n[4]).map(([r, l, i]) => `<a href="#${r}" data-r="${r}">${ic(i)}<span>${l}</span></a>`).join("");
@@ -188,6 +188,7 @@ function viewAccueil() {
   // entraînement en cartes
   const tr = (href, i, c, name, sub, val, on) => `<a class="tr ${c}" href="${href}"><div class="top">${bdg(i, c, "s")}<span class="val${on ? " on" : ""}">${val}</span></div><b>${name}</b><span>${sub}</span></a>`;
   h += `<h3 class="sec">S'entraîner</h3><div class="train">`;
+  h += tr("#fil", "play", "c-blue", "Fil Finance", "apprendre en scrollant", "", false);
   h += tr("#proba", "flag", "c-pink", "Ce qui va tomber", "probabilités par sujet", "", false);
   h += tr("#cartes", "cards", "c-green", "Cartes mémoire", due ? "à revoir aujourd'hui" : `${cards.length} cartes`, due || "", due > 0);
   h += tr("#qcm", "qcm", "c-blue", "QCM", hist.length ? `moyenne sur ${hist.length} quiz` : "style des annales", avg == null ? "" : avg + " %", false);
@@ -356,6 +357,7 @@ function viewAccueilAmi() {
   h += `</div></section>`;
   const tr = (href, i, c, name, sub, val, on) => `<a class="tr ${c}" href="${href}"><div class="top">${bdg(i, c, "s")}<span class="val${on ? " on" : ""}">${val}</span></div><b>${name}</b><span>${sub}</span></a>`;
   h += `<h3 class="sec">S'entraîner</h3><div class="train">`;
+  h += tr("#fil", "play", "c-blue", "Fil Finance", "apprendre en scrollant", "", false);
   h += tr("#proba", "flag", "c-pink", "Ce qui va tomber", "probabilités par sujet", "", false);
   h += tr("#cartes", "cards", "c-green", "Cartes mémoire", due ? "à revoir aujourd'hui" : `${cards.length} cartes`, due || "", due > 0);
   h += tr("#qcm", "qcm", "c-blue", "QCM", hist.length ? `moyenne sur ${hist.length} quiz` : "style des annales", avg == null ? "" : avg + " %", false);
@@ -855,7 +857,7 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", themeUI)
 (async () => {
   themeUI(); netState();
   await login();
-  routes.proba = viewProba;
+  routes.proba = viewProba; routes.fil = viewFil;
   if (!ADMIN) { routes.accueil = viewAccueilAmi; }
   buildNav();
   $(".bt small").textContent = USER;

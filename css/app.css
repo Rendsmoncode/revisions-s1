@@ -515,3 +515,55 @@ main{max-width:1080px}
 /* v5.4 : logo en couleur */
 .logo{background:#111;box-shadow:none}
 .logo svg path{stroke:#fff}
+/* v5.5 : Fil Finance (clips façon TikTok) */
+body.filmode #tabs,body.filmode #side{display:none}
+.fil{position:fixed;inset:0;z-index:80;background:#0e0d0c;color:#f7f2e9}
+.ftop{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:linear-gradient(#0e0d0cee,#0e0d0c00)}
+.ftop b{font-weight:700}.fcnt{flex:1;font-size:.8rem;color:#a39b90}
+.fx-x{color:#f7f2e9;text-decoration:none;font-size:1.2rem;padding:2px 6px}
+.fbt{border:1px solid #3a3530;background:#1b1916;color:#f7f2e9;border-radius:999px;padding:6px 12px;font:inherit;font-size:.8rem;font-weight:600;cursor:pointer}
+.fbt.on{background:#f7f2e9;color:#111}
+.fsc{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none}
+.fsc::-webkit-scrollbar{display:none}
+.clip{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;justify-content:center;overflow:hidden}
+.cin{width:100%;max-width:460px;padding:calc(58px + env(safe-area-inset-top)) 74px calc(18px + env(safe-area-inset-bottom)) 18px;display:flex;flex-direction:column;gap:9px;overflow:hidden}
+.fic .cin{padding-right:18px;justify-content:center}
+.ctag{align-self:flex-start;font-size:.72rem;font-weight:700;letter-spacing:.02em;background:#5b8cff22;color:#8fb0ff;border-radius:999px;padding:4px 10px}
+.stage{width:100%;max-height:31vh;flex:none;background:#171513;border-radius:18px}
+.hook{font-family:"Bricolage Grotesque",var(--sans),sans-serif;font-weight:700;font-size:clamp(1.25rem,5.6vw,1.6rem);line-height:1.15;margin:2px 0 0;color:#fff}
+.lns{margin:0;padding-left:1.1em;font-size:.92rem;line-height:1.35;color:#ddd5ca}
+.lns li{margin:2px 0}
+.fbox{background:#f7f2e9;color:#111;border-radius:12px;padding:8px 12px;font-weight:650;font-size:.9rem;line-height:1.3}
+.exl,.trp,.fx{margin:0;font-size:.86rem;line-height:1.35;color:#ddd5ca}
+.exl b{color:#ffd166;margin-right:4px}.trp b{color:#ff6b5b;margin-right:4px}
+.srcl{margin:0;font-size:.72rem;color:#7d756b}
+.fx{color:#c9c1b6}
+.rail{position:absolute;right:max(10px,calc(50% - 230px + 8px));bottom:calc(90px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px}
+.rail button{display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;color:#f7f2e9;font:inherit;font-size:.66rem;font-weight:600;cursor:pointer}
+.rail svg{width:46px;height:46px;padding:11px;border-radius:50%;background:#ffffff1c;stroke:currentColor;fill:none;stroke-width:2}
+.rail button.on svg{background:#3ccf8e;color:#0e1f16}.rail button[data-a=rev].on svg{background:#ff6b5b;color:#fff}
+/* animations (rejouées quand le clip devient visible) */
+.stage *{transform-box:fill-box}
+.clip.on .a-up{transform-origin:bottom;animation:fUp .7s cubic-bezier(.2,.8,.2,1.2) var(--d,0s) both}
+.clip.on .a-fade{animation:fFade .5s ease var(--d,0s) both}
+.clip.on .a-pop{transform-origin:center;animation:fPop .55s cubic-bezier(.2,.9,.3,1.4) var(--d,0s) both}
+.clip.on .a-slide{animation:fSlide .5s ease var(--d,0s) both}
+.clip.on .a-draw{animation:fDraw 1.2s ease var(--d,0s) both}
+.clip.on .a-tilt{transform:rotate(12deg);animation:fTilt 2.6s ease-in-out .3s infinite alternate both}
+.clip.on .a-needle{animation:fNeedle 1.4s cubic-bezier(.3,1.4,.5,1) .2s both}
+.clip.on .a-spread{animation:fSpread .8s cubic-bezier(.2,.9,.3,1.3) var(--d,0s) both}
+.clip.on .a-back{animation:fBack 1.6s ease-in-out .3s both}.a-back{transform:translateX(-240px) scale(.86);opacity:0}
+.clip.on .a-in2{animation:fFade .4s ease 1.8s both}
+.clip.on .a-drop{animation:fDrop .7s cubic-bezier(.3,1.5,.5,1) 1s both}
+.clip.on .lns li{animation:fSlide .5s ease var(--d) both}
+@keyframes fUp{from{transform:scaleY(0)}}
+@keyframes fFade{from{opacity:0}}
+@keyframes fPop{from{transform:scale(0);opacity:0}}
+@keyframes fSlide{from{transform:translateX(-24px);opacity:0}}
+@keyframes fDraw{from{stroke-dashoffset:var(--l)}}
+@keyframes fTilt{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}
+@keyframes fNeedle{from{transform:rotate(-60deg)}}
+@keyframes fSpread{from{transform:translateY(0)}}
+@keyframes fBack{0%{transform:none;opacity:1}85%{opacity:1}100%{transform:translateX(-240px) scale(.86);opacity:0}}
+@keyframes fDrop{from{transform:translateY(-60px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.clip.on *{animation:none!important}}
