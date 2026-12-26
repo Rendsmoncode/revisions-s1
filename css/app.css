@@ -568,3 +568,38 @@ body.filmode #tabs,body.filmode #side{display:none}
 @keyframes fDrop{from{transform:translateY(-60px);opacity:0}}
 @media (prefers-reduced-motion:reduce){.clip.on *{animation:none!important}}
 .clip sup{font-size:.72em;line-height:0}
+/* v5.11 : Le ponçage (cours raconté en vidéo) */
+.pz{display:grid;gap:18px}
+.pzp{position:relative;background:#171513;color:#f7f2e9;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.pzs.clip{height:auto;display:block;overflow:visible;cursor:pointer}
+.pzs .stage{display:block;width:100%;max-height:none;border-radius:0;aspect-ratio:16/9}
+.pzsrc{padding:10px 14px 0;font-size:.72rem;font-weight:600;color:#a39b90}
+.pzsub{margin:0;padding:10px 14px 14px;font-size:.95rem;line-height:1.4;min-height:7.2em;color:#f7f2e9}
+.pzbig{position:absolute;left:50%;top:28.125vw;transform:translate(-50%,-50%);width:68px;height:68px;border:0;border-radius:50%;background:#f7f2e9;color:#111;cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 24px #0008}
+.pzbig[hidden],.pzq[hidden],.pzsrc[hidden]{display:none}
+.pzbig svg{width:32px;height:32px}
+.pzq{padding:0 14px 14px;display:grid;gap:8px}
+.pzq button{font:inherit;font-weight:600;font-size:.92rem;text-align:left;color:#f7f2e9;background:#2b2622;border:1px solid #4a433c;border-radius:12px;padding:11px 14px;cursor:pointer}
+.pzq button.ok{background:#3ccf8e;color:#0e1f16;border-color:#3ccf8e}.pzq button.ko{background:#ff6b5b;color:#1e0b08;border-color:#ff6b5b}
+.pzq .go{background:#f7f2e9;color:#111;text-align:center}.pzq p{margin:2px 0;font-size:.9rem;line-height:1.4}.pzq sup{font-size:.72em;line-height:0}
+.pzbar{display:flex;gap:3px;margin-top:10px}
+.pzbar i{height:16px;padding:5px 0;cursor:pointer;min-width:0;background:var(--line) content-box;border-radius:3px}
+.pzbar b{display:block;height:6px;border-radius:3px;background:#e5484d}
+.pzc{display:flex;align-items:center;gap:4px}
+.pzc button{border:0;background:none;color:inherit;font:inherit;font-weight:650;font-size:.85rem;min-width:42px;height:42px;border-radius:50%;cursor:pointer;display:grid;place-items:center}
+.pzc button:hover{background:var(--line)}.pzc svg{width:22px;height:22px}
+#pzt{flex:1;font-size:.8rem;opacity:.7;font-variant-numeric:tabular-nums}
+.pzh{font-size:1.2rem;line-height:1.25;margin:10px 0 4px}.pzd{margin:0;font-size:.86rem;line-height:1.45;opacity:.75}
+.pzch h3{margin:0 0 8px}
+.pzch button{display:flex;gap:12px;width:100%;text-align:left;border:0;background:none;color:inherit;font:inherit;font-weight:600;font-size:.93rem;padding:11px 10px;border-radius:10px;cursor:pointer}
+.pzch button span{min-width:2.8em;color:#2f6fed;font-variant-numeric:tabular-nums}
+.pzch button.on{background:color-mix(in srgb,currentColor 9%,transparent)}
+.pzch details{margin:10px 0;font-size:.85rem;line-height:1.5}
+.pzp:fullscreen{border-radius:0;justify-content:center;background:#0e0d0c}
+.pzp:fullscreen .stage{height:min(56.25vw,calc(100vh - 92px));background:#171513}
+.pzp:fullscreen .pzsub{min-height:0;text-align:center}
+.pzp:fullscreen .pzbig{top:42%}
+.pzp:fullscreen .pzq{position:absolute;left:12%;right:12%;bottom:12px;background:#0e0d0cee;border-radius:14px;padding:12px}
+@media (min-width:1000px){.pz{grid-template-columns:minmax(0,1fr) 300px}.pzsub{min-height:4.6em}}
+@media (min-width:640px){.pzbig{top:calc(50% - 45px)}}
+@keyframes pzSee{from{transform:rotate(0)}to{transform:rotate(var(--a))}}

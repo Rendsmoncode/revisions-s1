@@ -1,6 +1,6 @@
 /* Révisions S1 – appli de révision hors ligne (sans framework) – v2 */
 "use strict";
-const APP_VERSION = "5.10.0";
+const APP_VERSION = "5.11.0";
 /* Deux interfaces : « admin » (tout) et « classe » (fiches + ce qui a le plus de chances de tomber) */
 const CLASSE = window.RS1_MODE === "classe";
 const BASE = CLASSE ? "../" : "";
@@ -189,6 +189,7 @@ function viewAccueil() {
   const tr = (href, i, c, name, sub, val, on) => `<a class="tr ${c}" href="${href}"><div class="top">${bdg(i, c, "s")}<span class="val${on ? " on" : ""}">${val}</span></div><b>${name}</b><span>${sub}</span></a>`;
   h += `<h3 class="sec">S'entraîner</h3><div class="train">`;
   h += tr("#fil", "play", "c-blue", "Fil Finance", "apprendre en scrollant", "", false);
+  h += tr("#ponce", "play", "c-pink", "Le ponçage : les obligations", "le cours raconté en vidéo", "", false);
   h += tr("#proba", "flag", "c-pink", "Ce qui va tomber", "probabilités par sujet", "", false);
   h += tr("#cartes", "cards", "c-green", "Cartes mémoire", due ? "à revoir aujourd'hui" : `${cards.length} cartes`, due || "", due > 0);
   h += tr("#qcm", "qcm", "c-blue", "QCM", hist.length ? `moyenne sur ${hist.length} quiz` : "style des annales", avg == null ? "" : avg + " %", false);
@@ -358,6 +359,7 @@ function viewAccueilAmi() {
   const tr = (href, i, c, name, sub, val, on) => `<a class="tr ${c}" href="${href}"><div class="top">${bdg(i, c, "s")}<span class="val${on ? " on" : ""}">${val}</span></div><b>${name}</b><span>${sub}</span></a>`;
   h += `<h3 class="sec">S'entraîner</h3><div class="train">`;
   h += tr("#fil", "play", "c-blue", "Fil Finance", "apprendre en scrollant", "", false);
+  h += tr("#ponce", "play", "c-pink", "Le ponçage : les obligations", "le cours raconté en vidéo", "", false);
   h += tr("#proba", "flag", "c-pink", "Ce qui va tomber", "probabilités par sujet", "", false);
   h += tr("#cartes", "cards", "c-green", "Cartes mémoire", due ? "à revoir aujourd'hui" : `${cards.length} cartes`, due || "", due > 0);
   h += tr("#qcm", "qcm", "c-blue", "QCM", hist.length ? `moyenne sur ${hist.length} quiz` : "style des annales", avg == null ? "" : avg + " %", false);
@@ -857,7 +859,7 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", themeUI)
 (async () => {
   themeUI(); netState();
   await login();
-  routes.proba = viewProba; routes.fil = viewFil;
+  routes.proba = viewProba; routes.fil = viewFil; routes.ponce = viewPonce;
   if (!ADMIN) { routes.accueil = viewAccueilAmi; }
   buildNav();
   $(".bt small").textContent = USER;
