@@ -143,7 +143,7 @@ const pzDur = p => Math.max(3.5, p.t.length / 14.5);
 const PZT = PZL.reduce((a, p) => a.concat(a[a.length - 1] + pzDur(p)), [0]);
 const pzMn = s => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
 const pzSay = t => t.replace(/(\d) (?=\d{3})/g, "$1").replace(/AAA/g, "triple A").replace(/BBB/g, "triple B").replace(/BB plus/g, "double B plus").replace(/%/g, "pour cent").replace(/≈/g, "environ").replace(/…/g, ", ").replace(/LA phrase/, "la phrase").replace(/Trab/g, "trabe");
-let pzI = 0, pzOn = false, pzTk = 0, pzTm = null, pzMute = false, pzRate = 1;
+let pzI = 0, pzOn = false, pzTk = 0, pzTm = null, pzMute = false, pzRate = 1, pzU = null, pzWarn = false;
 function pzStop() { pzTk++; clearTimeout(pzTm); if ("speechSynthesis" in window) speechSynthesis.cancel(); }
 function viewPonce() {
   setTitle("Les obligations", false, "Le ponçage");
@@ -172,7 +172,21 @@ function viewPonce() {
   const end = tk => { if (tk !== pzTk) return; const p = PZL[pzI]; if (p.q) { pzOn = false; pzTk++; clearTimeout(pzTm); quiz(p); return; } if (pzI + 1 < PZL.length) go(pzI + 1, true); else { pzOn = false; ui(); } };
   const go = (i, on) => { pzStop(); pzOn = on; show(Math.max(0, Math.min(PZL.length - 1, i))); ui(); if (!on) { if (PZL[pzI].q) quiz(PZL[pzI]); return; }
     const tk = pzTk, p = PZL[pzI], ms = pzDur(p) * 1000 / pzRate;
-    if (synth && !pzMute) { const u = new SpeechSynthesisUtterance(pzSay(p.t)); u.lang = "fr-FR"; u.rate = pzRate * 1.05; const v = synth.getVoices().find(v => /^fr/i.test(v.lang)); if (v) u.voice = v; const t0 = Date.now(); u.onend = () => { if (tk !== pzTk) return; clearTimeout(pzTm); pzTm = setTimeout(() => end(tk), Date.now() - t0 < 700 ? ms : 450); }; u.onerror = () => { if (tk !== pzTk) return; clearTimeout(pzTm); pzTm = setTimeout(() => end(tk), ms); }; synth.speak(u); pzTm = setTimeout(() => { if (tk === pzTk) { synth.cancel(); end(tk); } }, ms * 2.5 + 4000); }
+    if (synth && !pzMute) {
+      const t0 = Date.now(), wait = (f, d) => { clearTimeout(pzTm); pzTm = setTimeout(() => { if (tk === pzTk) f(); }, d); };
+      const silent = () => { if (!pzWarn) { pzWarn = true; toast("La voix du téléphone ne répond pas : la vidéo continue avec les sous-titres."); } wait(() => end(tk), Math.max(800, ms - (Date.now() - t0))); };
+      const say = n => {
+        const u = pzU = new SpeechSynthesisUtterance(pzSay(p.t)); u.lang = "fr-FR"; u.rate = pzRate * 1.05; // pzU : référence gardée, sinon Android peut perdre la fin de lecture
+        const v = synth.getVoices().find(v => /^fr/i.test(v.lang)); if (v) u.voice = v;
+        let started = false; const ok = () => tk === pzTk && u === pzU;
+        u.onstart = () => { if (!ok()) return; started = true; wait(() => { synth.cancel(); end(tk); }, ms * 2 + 3000); };
+        u.onend = () => { if (ok()) { if (started && Date.now() - t0 > 700) wait(() => end(tk), 450); else silent(); } };
+        u.onerror = () => { if (ok()) silent(); };
+        try { synth.resume && synth.resume(); synth.speak(u); } catch (e) { return silent(); }
+        wait(() => { if (n) { synth.cancel(); say(n - 1); } else silent(); }, 1800);
+      };
+      wait(() => say(1), 80); // Android ignore une lecture lancée juste après un arrêt
+    }
     else pzTm = setTimeout(() => end(tk), ms); };
   const toggle = () => { if (pzOn) { pzStop(); pzOn = false; ui(); } else go(pzI, true); };
   $("#pzplay").onclick = $("#pzbig").onclick = $("#pzs").onclick = toggle;
