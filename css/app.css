@@ -567,3 +567,4 @@ body.filmode #tabs,body.filmode #side{display:none}
 @keyframes fBack{0%{transform:none;opacity:1}85%{opacity:1}100%{transform:translateX(-240px) scale(.86);opacity:0}}
 @keyframes fDrop{from{transform:translateY(-60px);opacity:0}}
 @media (prefers-reduced-motion:reduce){.clip.on *{animation:none!important}}
+.clip sup{font-size:.72em;line-height:0}
