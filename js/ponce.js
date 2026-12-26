@@ -143,8 +143,8 @@ const pzDur = p => Math.max(3.5, p.t.length / 14.5);
 const PZT = PZL.reduce((a, p) => a.concat(a[a.length - 1] + pzDur(p)), [0]);
 const pzMn = s => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
 const pzSay = t => t.replace(/(\d) (?=\d{3})/g, "$1").replace(/AAA/g, "triple A").replace(/BBB/g, "triple B").replace(/BB plus/g, "double B plus").replace(/%/g, "pour cent").replace(/≈/g, "environ").replace(/…/g, ", ").replace(/LA phrase/, "la phrase").replace(/Trab/g, "trabe");
-let pzI = 0, pzOn = false, pzTk = 0, pzTm = null, pzMute = false, pzRate = 1, pzU = null, pzWarn = false;
-function pzStop() { pzTk++; clearTimeout(pzTm); if ("speechSynthesis" in window) speechSynthesis.cancel(); }
+let pzI = 0, pzOn = false, pzTk = 0, pzTm = null, pzMute = false, pzRate = 1, pzU = null, pzWarn = false, pzClk = null;
+function pzStop() { pzTk++; clearTimeout(pzTm); clearInterval(pzClk); if ("speechSynthesis" in window) speechSynthesis.cancel(); }
 function viewPonce() {
   setTitle("Les obligations", false, "Le ponçage");
   pzStop(); pzOn = false;
@@ -155,7 +155,7 @@ function viewPonce() {
   V().innerHTML = `<div class="pz"><div class="pzl"><div class="pzp" id="pzp"><div class="pzs clip on" id="pzs"></div><span class="pzsrc" id="pzsrc"></span><p class="pzsub" id="pzsub"></p><div class="pzq" id="pzq" hidden></div><button class="pzbig" id="pzbig" aria-label="Lire">${sv2("play")}</button></div>
   <div class="pzbar" id="pzbar" role="group" aria-label="Avancement">${PZ.map((x, c) => `<i data-c="${c}" style="flex:${PZL.reduce((a, p) => a + (p.c === c ? pzDur(p) : 0), 0).toFixed(1)}"><b></b></i>`).join("")}</div>
   <div class="pzc"><button id="pzprev" aria-label="Plan précédent">${sv2("prev")}</button><button id="pzplay" aria-label="Lecture ou pause">${sv2("play")}</button><button id="pznext" aria-label="Plan suivant">${sv2("next")}</button><span id="pzt"></span><button id="pzrate" aria-label="Vitesse">×1</button><button id="pzvol" aria-label="Voix">${sv2("vol")}</button><button id="pzfull" aria-label="Plein écran">${sv2("full")}</button></div>
-  <h2 class="pzh">Les obligations : de la peau de chèvre à la faillite éclair</h2><p class="pzd">≈ ${Math.round(total / 60)} min · 10 chapitres · 8 mini-quiz. Les calculs viennent de ton cours (page affichée sous l’image). « Hors cours » = anecdote ou image pour retenir, à ne pas citer comme du cours.</p></div>
+  <h2 class="pzh">Les obligations : de la peau de chèvre à la faillite éclair</h2><p class="pzd">≈ ${Math.round(total / 60)} min · 10 chapitres · 8 mini-quiz. Les calculs viennent de ton cours (page affichée sous l’image). « Hors cours » = anecdote ou image pour retenir, à ne pas citer comme du cours. Version ${APP_VERSION}.</p></div>
   <div class="pzch"><h3>Chapitres</h3>${PZ.map(([t], c) => `<button data-c="${c}"><span>${pzMn(PZT[first(c)])}</span>${esc(t)}</button>`).join("")}
   <details><summary>Sources des anecdotes</summary><p>Digue de 1648 : <a href="https://news.yale.edu/2015/09/22/living-artifact-dutch-golden-age-yale-s-367-year-old-water-bond-still-pays-interest" target="_blank" rel="noopener">Yale News</a>. Autriche : <a href="https://www.home.saxo/en-hk/content/articles/bonds/the-most-infamous-bond-trade-18012024" target="_blank" rel="noopener">Saxo</a>, Bloomberg. SVB : <a href="https://www.federalreserve.gov/publications/2023-april-svb-executive-summary.htm" target="_blank" rel="noopener">Réserve fédérale</a>, Fortune. Emprunts russes : <a href="https://questions.assemblee-nationale.fr/dyn/10/questions/QANR5L10QE46934.pdf" target="_blank" rel="noopener">Assemblée nationale</a>. Bowie : <a href="https://en.wikipedia.org/wiki/Celebrity_bond" target="_blank" rel="noopener">Wikipédia</a>, Fortune.</p></details><a class="btn pri" href="#fiche/d15">Ouvrir la fiche Obligations</a></div></div>`;
   const synth = "speechSynthesis" in window ? speechSynthesis : null, ui = () => { $("#pzplay").innerHTML = sv2(pzOn ? "pause" : "play"); $("#pzbig").hidden = pzOn || !$("#pzq").hidden; };
@@ -171,7 +171,9 @@ function viewPonce() {
     q.onclick = e => { const b = e.target.closest("[data-k]"); if (b && !q.dataset.d) { q.dataset.d = 1; const ok = +b.dataset.k === p.q.r; b.classList.add(ok ? "ok" : "ko"); q.children[p.q.r].classList.add("ok"); q.insertAdjacentHTML("beforeend", `<p><b>${ok ? "Oui !" : "Non."}</b> ${filSup(p.q.e)}</p><button class="go">Continuer</button>`); } else if (e.target.closest(".go")) go(pzI + 1, true); }; delete q.dataset.d; };
   const end = tk => { if (tk !== pzTk) return; const p = PZL[pzI]; if (p.q) { pzOn = false; pzTk++; clearTimeout(pzTm); quiz(p); return; } if (pzI + 1 < PZL.length) go(pzI + 1, true); else { pzOn = false; ui(); } };
   const go = (i, on) => { pzStop(); pzOn = on; show(Math.max(0, Math.min(PZL.length - 1, i))); ui(); if (!on) { if (PZL[pzI].q) quiz(PZL[pzI]); return; }
-    const tk = pzTk, p = PZL[pzI], ms = pzDur(p) * 1000 / pzRate;
+    const tk = pzTk, p = PZL[pzI], ms = pzDur(p) * 1000 / pzRate, c0 = Date.now(), f = first(p.c), n = PZ[p.c][1].length, bar = V().querySelectorAll(".pzbar b")[p.c];
+    const tick = () => { const r = Math.min(1, (Date.now() - c0) / ms), el = $("#pzt"); if (tk !== pzTk || !el) return clearInterval(pzClk); el.textContent = pzMn(PZT[pzI] + r * pzDur(p)) + " / " + pzMn(total); bar.style.width = (pzI - f + r) / n * 100 + "%"; };
+    tick(); pzClk = setInterval(tick, 250);
     if (synth && !pzMute) {
       const t0 = Date.now(), wait = (f, d) => { clearTimeout(pzTm); pzTm = setTimeout(() => { if (tk === pzTk) f(); }, d); };
       const silent = () => { if (!pzWarn) { pzWarn = true; toast("La voix du téléphone ne répond pas : la vidéo continue avec les sous-titres."); } wait(() => end(tk), Math.max(800, ms - (Date.now() - t0))); };
@@ -189,7 +191,8 @@ function viewPonce() {
     }
     else pzTm = setTimeout(() => end(tk), ms); };
   const toggle = () => { if (pzOn) { pzStop(); pzOn = false; ui(); } else go(pzI, true); };
-  $("#pzplay").onclick = $("#pzbig").onclick = $("#pzs").onclick = toggle;
+  const safe = f => e => { try { f(e); } catch (x) { pzStop(); pzOn = false; $("#pzsub").textContent = "Erreur : " + x.message + " (envoie-moi une capture de cet écran)"; } };
+  $("#pzplay").onclick = $("#pzbig").onclick = $("#pzs").onclick = safe(toggle);
   $("#pzprev").onclick = () => go(pzI - 1, pzOn); $("#pznext").onclick = () => go(pzI + 1, pzOn || !!PZL[pzI].q);
   $("#pzrate").onclick = e => { pzRate = {1: 1.25, 1.25: 1.5, 1.5: .85, .85: 1}[pzRate]; e.target.textContent = "×" + String(pzRate).replace(".", ","); if (pzOn) go(pzI, true); };
   $("#pzvol").onclick = () => { pzMute = !pzMute; $("#pzvol").innerHTML = sv2(pzMute ? "mute" : "vol"); if (pzOn) go(pzI, true); };
