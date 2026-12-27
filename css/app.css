@@ -603,3 +603,6 @@ body.filmode #tabs,body.filmode #side{display:none}
 @media (min-width:1000px){.pz{grid-template-columns:minmax(0,1fr) 300px}.pzsub{min-height:4.6em}}
 @media (min-width:640px){.pzbig{top:calc(50% - 45px)}}
 @keyframes pzSee{from{transform:rotate(0)}to{transform:rotate(var(--a))}}
+
+.film{display:block;width:100%;aspect-ratio:16/9;border-radius:16px;background:#000}.film-a{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.film-er{margin:8px 0 0;font-weight:600}
+.pzd a{color:inherit}

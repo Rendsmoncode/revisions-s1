@@ -17,4 +17,4 @@ Fabrication (dans un dossier de travail, pas ici) :
 - Texte : `texte-voix.txt`. Voix : `film-voix.py` (crée `vx/`, payant, environ 4 000 crédits). Son : `film-son.py` (`film.wav`).
 - Image : `film.html` (un chapitre = une fonction C0 à C7, calée sur les phrases). `node film.js planche <dossier> t1 t2 ...` pour contrôler des images, `node film.js film <début> <fin> <sortie.mp4>` pour rendre un morceau (17 275 images, 24 morceaux, 4 processus, environ 9 min), puis assembler avec ffmpeg concat.
 - Les durées de la voix sont écrites dans `film.html` (DUR) et `film-son.py` (S) : les mettre à jour si la voix change.
-- Les MP4 et la voix ne sont pas dans le dépôt.
+- La version 720p est dans `video/obligations-v1.mp4` (page `js/film.js`, hors ligne dans le cache `rs1-video`). Nouvelle vidéo = nouveau nom de fichier. La version Full HD et la voix seule ne sont pas dans le dépôt.
