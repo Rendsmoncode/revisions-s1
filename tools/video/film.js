@@ -1,0 +1,7 @@
+// node rv.js planche <dossier> t1 t2 ...   |   node rv.js film <début> <fin> <sortie.mp4>
+const {chromium}=require('playwright'),fs=require('fs'),{spawn}=require('child_process');const [,,mode,...a]=process.argv;(async()=>{const br=await chromium.launch();const p=await br.newPage({viewport:{width:1920,height:1080}});p.on('pageerror',e=>{console.log('ERR',e.message);process.exitCode=1});await p.goto('file://'+__dirname+'/film.html');await p.evaluate(async()=>{await Promise.all([500,600,700].map(w=>document.fonts.load(w+' 50px G')).concat(document.fonts.load('700 50px B')));init()});
+const shot=async(t,q)=>Buffer.from((await p.evaluate(([t,q])=>{draw(t);return document.getElementById('c').toDataURL('image/jpeg',q)},[t,q])).slice(23),'base64');
+if(mode==='planche'){fs.mkdirSync(a[0],{recursive:true});for(const t of a.slice(1))fs.writeFileSync(`${a[0]}/${(+t).toFixed(2).padStart(7,'0')}.jpg`,await shot(+t,.85))}
+else if(mode==='fin')console.log(await p.evaluate(()=>JSON.stringify([END,SS])));
+else{const f=spawn('ffmpeg',['-y','-loglevel','error','-f','image2pipe','-c:v','mjpeg','-framerate','60','-i','-','-c:v','libx264','-preset','veryfast','-crf','22','-pix_fmt','yuv420p','-threads','1',a[2]],{stdio:['pipe','inherit','inherit']});for(let i=+a[0];i<+a[1];i++)if(!f.stdin.write(await shot(i/60,.93)))await new Promise(r=>f.stdin.once('drain',r));f.stdin.end();await new Promise(r=>f.on('close',r))}
+await br.close()})()

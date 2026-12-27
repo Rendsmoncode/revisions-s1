@@ -1,0 +1,36 @@
+# 1. 1648 (particules dorées sur noir)
+En 1648, aux Pays-Bas, une compagnie qui entretient une digue emprunte mille florins. Elle écrit sa promesse de payer sur une peau de chèvre.
+Presque quatre siècles plus tard, ce papier verse toujours des intérêts. En 2015, l'université de Yale est venue chercher les siens : cent trente-six euros.
+Ce document est une obligation. Voici ce que c'est, combien ça vaut, et comment ça a fait tomber une banque.
+# 2. Prêter (blanc épuré, formes géométriques bleues)
+Acheter une obligation, c'est prêter. Celui qui emprunte s'appelle l'émetteur. Tu n'es pas propriétaire de l'entreprise : elle te doit de l'argent, et ton intérêt est fixé d'avance.
+Prenons un titre de mille euros. C'est la valeur nominale. Tu le paies neuf cent quatre-vingt-dix : c'est le prix d'émission.
+Le taux nominal est de trois pour cent. Chaque année, tu touches donc trente euros : le coupon. Il se calcule toujours sur le nominal, jamais sur le prix payé.
+Au bout de cinq ans, on te rend mille dix euros. L'écart avec le prix d'émission, vingt euros, c'est la prime de remboursement.
+# 3. Taux et prix (liquides bleu et orange)
+Imagine maintenant que tu veuilles revendre. Ton obligation rapporte quatre pour cent. Mais les nouvelles, équivalentes, rapportent cinq.
+Au même prix, personne ne veut de la tienne. Tu dois la vendre moins cher. Quand les taux montent, le prix baisse. Quand les taux baissent, le prix monte.
+En 2020, l'Autriche emprunte sur cent ans, à moins d'un pour cent. Le titre grimpe jusqu'à cent trente-neuf. Puis les taux remontent, et il s'effondre à trente-trois. L'Autriche, elle, n'a jamais cessé de payer.
+# 4. La valeur (grille technique, vert néon)
+Alors, combien vaut une obligation ? Tout ce qu'il te reste à toucher, ramené à aujourd'hui.
+Il reste deux ans. Tu vas recevoir quatre, puis cent cinq : le dernier coupon, plus le remboursement. Le marché est à cinq pour cent.
+Quatre recule d'un an. Cent cinq recule de deux ans. On additionne : quatre-vingt-dix-neuf virgule zéro cinq.
+Le piège : on recule toujours avec le taux du marché. Le taux nominal, lui, ne sert qu'à calculer le coupon.
+# 5. Le Trab (dégradés violets, cadrans)
+Parfois, on connaît le prix, et on cherche le taux. C'est le taux de rendement actuariel brut : ce que tu gagnes vraiment, par an.
+On pose la même égalité : le prix payé, égale tout ce que je vais toucher, ramené à aujourd'hui. Mais cette fois, l'inconnue, c'est le taux.
+Un raccourci à retenir : émise au pair, et remboursée au pair, l'obligation a un rendement égal à son taux nominal. Aucun calcul.
+# 6. Risque de taux (rouge et noir, courbes sismiques)
+Une obligation passe pour un placement tranquille. Elle cache pourtant trois risques. Le premier, tu le connais : le risque de taux.
+Il se mesure avec la sensibilité. Si elle vaut moins trois, et que les taux montent d'un point, la valeur baisse d'environ trois pour cent. Elle est toujours négative.
+Mars 2023. La Silicon Valley Bank détient des milliards d'obligations réputées sûres. Les taux ont monté : elles valent moins. Quand ses clients retirent leur argent, elle doit vendre, à perte.
+En une seule journée, quarante-deux milliards de dollars de retraits sont demandés. Le lendemain, la banque est fermée.
+La leçon : si tu gardes ton titre jusqu'au bout, le risque de taux ne te touche pas. C'est vendre avant la fin qui fait mal.
+# 7. Défaut et liquidité (papier crème, encre)
+Deuxième risque : le défaut. L'émetteur ne paie plus. Avant 1917, plus d'un million et demi de Français prêtent à la Russie des tsars. Après la révolution, le nouveau pouvoir refuse de rembourser.
+Depuis, des agences notent les emprunteurs. Jusqu'à triple B moins, le risque est jugé faible. En dessous, c'est le high yield : un rendement plus élevé, parce que le risque l'est aussi.
+Troisième risque : la liquidité. Pourras-tu revendre vite, sans casser ton prix ?
+Pour le défaut et la liquidité, on te paie une prime. Pour le risque de taux, non.
+# 8. Final (retour des particules, toutes les couleurs)
+Retiens cinq choses. Acheter une obligation, c'est prêter. Le coupon se calcule sur le nominal. La valeur se calcule au taux du marché. La sensibilité est négative. Et le risque de taux n'est pas rémunéré.
+La peau de chèvre de 1648, elle, a traversé les guerres, les crises et les monnaies. Une simple promesse de payer. C'est exactement ça, une obligation.
